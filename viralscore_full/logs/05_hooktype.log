@@ -1,0 +1,73 @@
+[filter] Loai bo 0 dong 'unknown' topic. Con lai 5819 dong / 6 nganh nghe.
+
+[processing] Trich xuat Scale (shot_size) chu dao cho tung video...
+[filter] 63 video (1.1%) khong xac dinh duoc Scale ro rang (annotation thieu hoac chi co shot_size dang 'mixed') - loai khoi phan tich hook-type, van giu trong Feature Set C cho du bao Viral Score.
+
+=== Phan bo Hook Type (n=5756 video co Scale xac dinh) ===
+hook_type
+close_medium_narrated     3966
+close_medium_silent       1665
+wide_or_mixed_narrated      91
+wide_or_mixed_silent        34
+Name: count, dtype: int64
+
+Ty le %:
+hook_type
+close_medium_narrated     68.9
+close_medium_silent       28.9
+wide_or_mixed_narrated     1.6
+wide_or_mixed_silent       0.6
+Name: proportion, dtype: float64
+
+=== Phan bo Scale (shot_size chu dao) rieng, doi chieu voi Ling et al. 2022 ===
+dominant_shot
+medium    4764
+close      867
+wide       111
+pov         14
+Name: count, dtype: int64
+
+=== Viral Score trung binh theo Topic x Hook Type ===
+hook_type           close_medium_narrated  ...  wide_or_mixed_silent
+primary_topic                              ...                      
+beauty                              4.940  ...                 5.668
+fashion                             5.331  ...                 4.369
+food                                3.087  ...                 1.997
+health                              4.601  ...                 3.480
+mom_and_baby                        4.333  ...                 3.937
+tech_and_household                  3.141  ...                 7.492
+
+[6 rows x 4 columns]
+
+=== So luong video theo Topic x Hook Type ===
+hook_type           close_medium_narrated  ...  wide_or_mixed_silent
+primary_topic                              ...                      
+beauty                               1043  ...                    10
+fashion                               821  ...                     3
+food                                  162  ...                     1
+health                                828  ...                    13
+mom_and_baby                          610  ...                     6
+tech_and_household                    502  ...                     1
+
+[6 rows x 4 columns]
+
+=== Hook Type tot nhat cho tung nganh nghe (>= 30 video/nhom) ===
+                           best_hook_type  ... uplift_vs_topic_avg
+food                close_medium_narrated  ...               0.285
+beauty              close_medium_narrated  ...               0.224
+mom_and_baby        close_medium_narrated  ...               0.224
+health              close_medium_narrated  ...               0.142
+tech_and_household    close_medium_silent  ...               0.087
+fashion             close_medium_narrated  ...               0.044
+
+[6 rows x 5 columns]
+
+=== Kruskal-Wallis test: hook_type co anh huong dang ke den viral_score trong tung topic? ===
+  health: H=16.216, p=5.652e-05, significant=True
+  tech_and_household: H=0.268, p=0.6045, significant=False
+  beauty: H=20.247, p=6.806e-06, significant=True
+  mom_and_baby: H=40.268, p=2.214e-10, significant=True
+  fashion: H=1.418, p=0.2338, significant=False
+  food: H=9.106, p=0.002548, significant=True
+
+Da luu ket qua vao results/hooktype_*.csv

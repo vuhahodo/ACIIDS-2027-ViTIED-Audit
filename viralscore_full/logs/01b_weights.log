@@ -1,0 +1,28 @@
+Kiểm định độ nhạy trọng số — Random Forest + Feature Set A, GroupKFold(user_name)
+
+  [audit] vid_nshare thiếu 14.75% dòng — dùng median-impute train-only, gắn cờ has_missing_share
+  [winsorize] cap tại p99.0 (train) = 6788146.2
+  [winsorize] 59 dòng (1.01%) bị cắt về cap
+  [winsorize] 12 dòng (0.98%) bị cắt về cap
+original (1,3,5,7,4): GroupKFold CV Spearman=0.4684, Streaming Spearman=0.4212
+  [audit] vid_nshare thiếu 14.75% dòng — dùng median-impute train-only, gắn cờ has_missing_share
+  [winsorize] cap tại p99.0 (train) = 5957568.6
+  [winsorize] 59 dòng (1.01%) bị cắt về cap
+  [winsorize] 13 dòng (1.06%) bị cắt về cap
+uniform (1,1,1,1,1): GroupKFold CV Spearman=0.4658, Streaming Spearman=0.4198
+  [audit] vid_nshare thiếu 14.75% dòng — dùng median-impute train-only, gắn cờ has_missing_share
+  [winsorize] cap tại p99.0 (train) = 6426496.0
+  [winsorize] 59 dòng (1.01%) bị cắt về cap
+  [winsorize] 12 dòng (0.98%) bị cắt về cap
+share-dominant (1,2,3,10,3): GroupKFold CV Spearman=0.4672, Streaming Spearman=0.4186
+
+=== Tóm tắt ===
+                 weight_set  cv_spearman_groupkfold  stream_spearman
+       original (1,3,5,7,4)                0.468413         0.421245
+        uniform (1,1,1,1,1)                0.465827         0.419760
+share-dominant (1,2,3,10,3)                0.467213         0.418572
+
+Saved to results/weight_sensitivity.csv
+
+Diễn giải: nếu Spearman dao động trong khoảng hẹp (~0.02-0.05) giữa các bộ trọng số,
+thứ hạng model/feature-set được coi là ỔN ĐỊNH, không nhạy cảm với lựa chọn trọng số cụ thể.

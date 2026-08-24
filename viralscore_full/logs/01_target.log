@@ -1,0 +1,33 @@
+  [audit] vid_nshare thiếu 14.75% dòng — dùng median-impute train-only, gắn cờ has_missing_share
+
+[impute] Median vid_nshare (train, dùng cho cả train+stream) = 16.0
+  [winsorize] cap tại p99.0 (train) = 6788146.2
+  [winsorize] 59 dòng (1.01%) bị cắt về cap
+  [winsorize] 12 dòng (0.98%) bị cắt về cap
+
+=== Viral Score (train) ===
+count    5819.000000
+mean        4.459394
+std         2.345014
+min         0.005633
+25%         2.671304
+50%         4.710850
+75%         6.106765
+max        10.884379
+Name: viral_score, dtype: float64
+
+=== Viral Score (streaming) ===
+count    1227.000000
+mean        4.113633
+std         2.373574
+min         0.034575
+25%         2.328809
+50%         4.090335
+75%         5.787687
+max        10.056736
+Name: viral_score, dtype: float64
+
+Video cờ has_missing_share — train: 0, stream: 181
+Video cờ is_young_video   — train: 0, stream: 0
+
+Saved.

@@ -1,0 +1,19 @@
+Feature Set C shape (train): (5819, 33)
+
+Hook feature coverage (train, % non-zero/has-signal):
+  hook_has_speech: 70.4% non-zero, mean=0.704
+  hook_has_onscreen_text: 73.2% non-zero, mean=0.732
+  hook_has_music: 41.9% non-zero, mean=0.419
+  hook_has_sfx: 14.3% non-zero, mean=0.143
+  hook_has_ambient: 21.8% non-zero, mean=0.218
+  hook_has_voice: 79.5% non-zero, mean=0.795
+  hook_n_scene_changes: 98.3% non-zero, mean=4.119
+  hook_n_camera_moves: 23.6% non-zero, mean=0.418
+  hook_n_speech_segments: 70.4% non-zero, mean=3.052
+  hook_n_text_segments: 73.2% non-zero, mean=4.128
+  hook_speech_word_count: 70.4% non-zero, mean=14.961
+  hook_text_char_count: 73.2% non-zero, mean=113.030
+  hook_scene_change_rate: 98.3% non-zero, mean=0.824
+  hook_avg_words_per_speech_seg: 70.4% non-zero, mean=3.459
+
+Saved Feature Set C.

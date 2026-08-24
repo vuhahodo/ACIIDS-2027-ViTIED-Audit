@@ -1,0 +1,83 @@
+=== AUDIT: creator/video overlap train vs streaming ===
+  Train creators: 356 | Stream creators: 324
+  Creator overlap: 322 (99.4% of stream creators)
+  Video ID overlap: 0
+  Stream rows from overlapping creators: 1216/1227 (99.1%)
+  -> stream_spearman do 'du bao video moi cua creator da biet', KHONG phai cold-start creator moi.
+
+TF-IDF vocab size: 500, SVD components: 20, explained variance: 0.273
+[GroupKFold CV] LinearRegression on SetA_metadata...
+  GroupKFold CV Spearman=0.4192 | Stream Spearman=0.4150 | Gap=0.0043
+[GroupKFold CV] LinearRegression on SetC_metadata+hook...
+  GroupKFold CV Spearman=0.4256 | Stream Spearman=0.4527 | Gap=-0.0271
+[GroupKFold CV] LinearRegression on SetB_metadata+text (refit TF-IDF moi fold)...
+TF-IDF vocab size: 500, SVD components: 20, explained variance: 0.268
+TF-IDF vocab size: 500, SVD components: 20, explained variance: 0.271
+TF-IDF vocab size: 500, SVD components: 20, explained variance: 0.261
+TF-IDF vocab size: 500, SVD components: 20, explained variance: 0.261
+TF-IDF vocab size: 500, SVD components: 20, explained variance: 0.262
+  GroupKFold CV Spearman=0.4349 | Stream Spearman=0.4281 | Gap=0.0067
+[GroupKFold CV] RandomForest on SetA_metadata...
+  GroupKFold CV Spearman=0.4681 | Stream Spearman=0.4209 | Gap=0.0471
+[GroupKFold CV] RandomForest on SetC_metadata+hook...
+  GroupKFold CV Spearman=0.4914 | Stream Spearman=0.5007 | Gap=-0.0093
+[GroupKFold CV] RandomForest on SetB_metadata+text (refit TF-IDF moi fold)...
+TF-IDF vocab size: 500, SVD components: 20, explained variance: 0.268
+TF-IDF vocab size: 500, SVD components: 20, explained variance: 0.271
+TF-IDF vocab size: 500, SVD components: 20, explained variance: 0.261
+TF-IDF vocab size: 500, SVD components: 20, explained variance: 0.261
+TF-IDF vocab size: 500, SVD components: 20, explained variance: 0.262
+  GroupKFold CV Spearman=0.4696 | Stream Spearman=0.4565 | Gap=0.0131
+[GroupKFold CV] XGBoost on SetA_metadata...
+  GroupKFold CV Spearman=0.4569 | Stream Spearman=0.4338 | Gap=0.0231
+[GroupKFold CV] XGBoost on SetC_metadata+hook...
+  GroupKFold CV Spearman=0.4808 | Stream Spearman=0.5019 | Gap=-0.0211
+[GroupKFold CV] XGBoost on SetB_metadata+text (refit TF-IDF moi fold)...
+TF-IDF vocab size: 500, SVD components: 20, explained variance: 0.268
+TF-IDF vocab size: 500, SVD components: 20, explained variance: 0.271
+TF-IDF vocab size: 500, SVD components: 20, explained variance: 0.261
+TF-IDF vocab size: 500, SVD components: 20, explained variance: 0.261
+TF-IDF vocab size: 500, SVD components: 20, explained variance: 0.262
+  GroupKFold CV Spearman=0.4585 | Stream Spearman=0.4299 | Gap=0.0286
+[GroupKFold CV] LightGBM on SetA_metadata...
+  GroupKFold CV Spearman=0.4678 | Stream Spearman=0.4531 | Gap=0.0147
+[GroupKFold CV] LightGBM on SetC_metadata+hook...
+  GroupKFold CV Spearman=0.4856 | Stream Spearman=0.5093 | Gap=-0.0237
+[GroupKFold CV] LightGBM on SetB_metadata+text (refit TF-IDF moi fold)...
+TF-IDF vocab size: 500, SVD components: 20, explained variance: 0.268
+TF-IDF vocab size: 500, SVD components: 20, explained variance: 0.271
+TF-IDF vocab size: 500, SVD components: 20, explained variance: 0.261
+TF-IDF vocab size: 500, SVD components: 20, explained variance: 0.261
+TF-IDF vocab size: 500, SVD components: 20, explained variance: 0.262
+  GroupKFold CV Spearman=0.4645 | Stream Spearman=0.4773 | Gap=-0.0127
+[GroupKFold CV] CatBoost on SetA_metadata...
+  GroupKFold CV Spearman=0.4913 | Stream Spearman=0.4834 | Gap=0.0078
+[GroupKFold CV] CatBoost on SetC_metadata+hook...
+  GroupKFold CV Spearman=0.5084 | Stream Spearman=0.5326 | Gap=-0.0241
+[GroupKFold CV] CatBoost on SetB_metadata+text (refit TF-IDF moi fold)...
+TF-IDF vocab size: 500, SVD components: 20, explained variance: 0.268
+TF-IDF vocab size: 500, SVD components: 20, explained variance: 0.271
+TF-IDF vocab size: 500, SVD components: 20, explained variance: 0.261
+TF-IDF vocab size: 500, SVD components: 20, explained variance: 0.261
+TF-IDF vocab size: 500, SVD components: 20, explained variance: 0.262
+  GroupKFold CV Spearman=0.4869 | Stream Spearman=0.5197 | Gap=-0.0328
+
+=== FINAL RANKING (by streaming Spearman, GroupKFold-corrected) ===
+       feature_set            model  cv_spearman  stream_spearman  stream_pearson  stream_mae  stream_r2  generalization_gap
+SetC_metadata+hook         CatBoost     0.508444         0.532572        0.534287    1.637075   0.251210           -0.024128
+SetB_metadata+text         CatBoost     0.486921         0.519692        0.524341    1.705931   0.182379           -0.032771
+SetC_metadata+hook         LightGBM     0.485614         0.509303        0.513098    1.650572   0.223058           -0.023689
+SetC_metadata+hook          XGBoost     0.480842         0.501930        0.509220    1.664986   0.216756           -0.021088
+SetC_metadata+hook     RandomForest     0.491395         0.500654        0.504013    1.666211   0.193109           -0.009259
+     SetA_metadata         CatBoost     0.491262         0.483445        0.480528    1.703141   0.187561            0.007817
+SetB_metadata+text         LightGBM     0.464543         0.477258        0.480589    1.775298   0.102307           -0.012714
+SetB_metadata+text     RandomForest     0.469630         0.456533        0.432078    1.816346   0.062610            0.013097
+     SetA_metadata         LightGBM     0.467754         0.453058        0.443974    1.747220   0.139210            0.014696
+SetC_metadata+hook LinearRegression     0.425577         0.452705        0.431038    1.733702   0.181628           -0.027128
+     SetA_metadata          XGBoost     0.456924         0.433833        0.430026    1.769888   0.125791            0.023091
+SetB_metadata+text          XGBoost     0.458518         0.429935        0.440040    1.823272   0.055826            0.028583
+SetB_metadata+text LinearRegression     0.434850         0.428115        0.418064    1.745455   0.170301            0.006735
+     SetA_metadata     RandomForest     0.468077         0.420937        0.407782    1.798823   0.072814            0.047140
+     SetA_metadata LinearRegression     0.419246         0.414982        0.390745    1.784028   0.147137            0.004263
+
+Saved to results/model_comparison.csv

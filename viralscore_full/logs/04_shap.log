@@ -1,0 +1,28 @@
+=== Top 15 features by mean |SHAP| ===
+                 feature  mean_abs_shap
+        vid_duration_sec       0.597373
+           hashtag_count       0.336753
+topic_tech_and_household       0.196276
+           post_hour_cos       0.180114
+         log_music_nused       0.174422
+       music_originality       0.168529
+           topic_fashion       0.140508
+          hook_has_music       0.126126
+             music_nused       0.114914
+             caption_len       0.096526
+              topic_food       0.088146
+               post_hour       0.083269
+          hook_has_voice       0.063675
+            topic_beauty       0.059374
+    hook_text_char_count       0.057539
+
+=== Grouped SHAP importance (%) ===
+group
+Video/Content Technical    36.9
+Topic                      19.0
+Hook (5s đầu)              18.0
+Music                      15.7
+Timing                     10.4
+Name: mean_abs_shap, dtype: float64
+
+Saved SHAP figures and tables.

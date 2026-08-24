@@ -1,0 +1,34 @@
+feature,mean_abs_shap,group
+vid_duration_sec,0.5973734910747667,Video/Content Technical
+hashtag_count,0.3367526490546114,Video/Content Technical
+topic_tech_and_household,0.19627603231710394,Topic
+post_hour_cos,0.1801143902655316,Timing
+log_music_nused,0.17442167365575306,Music
+music_originality,0.1685290808690357,Music
+topic_fashion,0.14050773973480235,Topic
+hook_has_music,0.1261261805207208,Hook (5s đầu)
+music_nused,0.11491382200400196,Music
+caption_len,0.09652618390618006,Video/Content Technical
+topic_food,0.08814624820390383,Topic
+post_hour,0.08326923948708305,Timing
+hook_has_voice,0.06367531522604011,Hook (5s đầu)
+topic_beauty,0.05937383818463369,Topic
+hook_text_char_count,0.057539150098613594,Hook (5s đầu)
+topic_health,0.056427578061770886,Topic
+has_caption,0.04710440586913565,Video/Content Technical
+hook_n_speech_segments,0.046859731491459986,Hook (5s đầu)
+hook_avg_words_per_speech_seg,0.0449861579603728,Hook (5s đầu)
+hook_speech_word_count,0.04244501800958897,Hook (5s đầu)
+hook_has_ambient,0.0349806866000507,Hook (5s đầu)
+post_hour_sin,0.031766017686666995,Timing
+hook_n_text_segments,0.03007732978506498,Hook (5s đầu)
+hook_n_camera_moves,0.02794510051781152,Hook (5s đầu)
+hook_has_sfx,0.01667696180699651,Hook (5s đầu)
+topic_mom_and_baby,0.013478207675581718,Topic
+hook_scene_change_rate,0.012024593331529054,Hook (5s đầu)
+hook_n_scene_changes,0.009432298307982569,Hook (5s đầu)
+hook_has_speech,0.009201456077233149,Hook (5s đầu)
+post_day_num,0.006344744788617684,Timing
+hook_has_onscreen_text,0.0046959387757032935,Hook (5s đầu)
+is_weekend,0.0015447631355456782,Timing
+topic_unknown,0.0,Topic

@@ -1,0 +1,8 @@
+TF-IDF vocab size: 500, SVD components: 20, explained variance: 0.273
+
+Feature Set A shape: (5819, 19)
+Feature Set B shape: (5819, 39)
+
+Set A columns: ['caption_len', 'has_caption', 'hashtag_count', 'is_weekend', 'log_music_nused', 'music_nused', 'music_originality', 'post_day_num', 'post_hour', 'post_hour_cos', 'post_hour_sin', 'topic_beauty', 'topic_fashion', 'topic_food', 'topic_health', 'topic_mom_and_baby', 'topic_tech_and_household', 'topic_unknown', 'vid_duration_sec']
+
+Saved feature sets.
