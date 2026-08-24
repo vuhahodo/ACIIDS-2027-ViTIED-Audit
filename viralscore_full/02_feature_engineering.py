@@ -52,9 +52,6 @@ def build_feature_set_a(df):
 
     # Video technical
     feats['vid_duration_sec'] = pd.to_numeric(df['vid_duration_sec'], errors='coerce')
-    feats['hashtag_count'] = pd.to_numeric(df['hashtag_count'], errors='coerce').fillna(0)
-    feats['has_caption'] = df['vid_caption'].notna().astype(int)
-    feats['caption_len'] = df['vid_caption'].fillna('').apply(len)
 
     # Music signals
     feats['music_nused'] = pd.to_numeric(df['music_nused'], errors='coerce')
@@ -68,19 +65,6 @@ def build_feature_set_a(df):
     feats['is_weekend'] = feats['post_day_num'].isin([5,6]).astype(int)
     feats['post_hour_sin'] = np.sin(2*np.pi*feats['post_hour']/24)
     feats['post_hour_cos'] = np.cos(2*np.pi*feats['post_hour']/24)
-
-    # Topic (one-hot on primary topic, multi-label handled by first tag)
-    def first_topic(x):
-        try:
-            val = ast.literal_eval(x)
-            if isinstance(val, list) and len(val) > 0:
-                return val[0].lower()
-        except Exception:
-            pass
-        return 'unknown'
-    topics = df['topic'].apply(first_topic)
-    topic_dummies = pd.get_dummies(topics, prefix='topic')
-    feats = pd.concat([feats, topic_dummies], axis=1)
 
     return feats
 
@@ -111,16 +95,11 @@ def build_feature_set_b(df_train, df_stream, feats_train_a, feats_stream_a, n_co
     return feats_train_b, feats_stream_b
 
 if __name__ == '__main__':
-    train = pd.read_csv('/home/claude/viralscore/data/train_with_target.csv')
-    stream = pd.read_csv('/home/claude/viralscore/data/stream_with_target.csv')
+    train = pd.read_csv('d:/NCKH/DEFI2/data/train_with_target.csv')
+    stream = pd.read_csv('d:/NCKH/DEFI2/data/stream_with_target.csv')
 
     feats_train_a = build_feature_set_a(train)
     feats_stream_a = build_feature_set_a(stream)
-
-    # Align columns (topic dummies may differ between train/stream)
-    all_cols = sorted(set(feats_train_a.columns) | set(feats_stream_a.columns))
-    feats_train_a = feats_train_a.reindex(columns=all_cols, fill_value=0)
-    feats_stream_a = feats_stream_a.reindex(columns=all_cols, fill_value=0)
 
     feats_train_b, feats_stream_b = build_feature_set_b(train, stream, feats_train_a, feats_stream_a)
 
@@ -128,8 +107,8 @@ if __name__ == '__main__':
     print("Feature Set B shape:", feats_train_b.shape)
     print("\nSet A columns:", list(feats_train_a.columns))
 
-    feats_train_a.to_csv('/home/claude/viralscore/data/feats_train_a.csv', index=False)
-    feats_stream_a.to_csv('/home/claude/viralscore/data/feats_stream_a.csv', index=False)
-    feats_train_b.to_csv('/home/claude/viralscore/data/feats_train_b.csv', index=False)
-    feats_stream_b.to_csv('/home/claude/viralscore/data/feats_stream_b.csv', index=False)
+    feats_train_a.to_csv('d:/NCKH/DEFI2/data/feats_train_a.csv', index=False)
+    feats_stream_a.to_csv('d:/NCKH/DEFI2/data/feats_stream_a.csv', index=False)
+    feats_train_b.to_csv('d:/NCKH/DEFI2/data/feats_train_b.csv', index=False)
+    feats_stream_b.to_csv('d:/NCKH/DEFI2/data/feats_stream_b.csv', index=False)
     print("\nSaved feature sets.")

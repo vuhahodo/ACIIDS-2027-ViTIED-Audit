@@ -115,8 +115,8 @@ def first_topic(x):
     return 'unknown'
 
 if __name__ == '__main__':
-    train = pd.read_csv('/home/claude/viralscore/data/train_with_target.csv')
-    feats_c = pd.read_csv('/home/claude/viralscore/data/feats_train_c.csv')
+    train = pd.read_csv('d:/NCKH/DEFI2/data/train_with_target.csv')
+    feats_c = pd.read_csv('d:/NCKH/DEFI2/data/feats_train_c.csv')
 
     df = train[['viral_score', 'topic', 'hook']].copy()
     df['primary_topic'] = df['topic'].apply(first_topic)
@@ -191,11 +191,11 @@ if __name__ == '__main__':
 
     kw_df = pd.DataFrame(kw_results)
 
-    pivot_mean.to_csv('/home/claude/viralscore/results/hooktype_topic_mean_viralscore.csv')
-    pivot_count.to_csv('/home/claude/viralscore/results/hooktype_topic_counts.csv')
-    best_df.to_csv('/home/claude/viralscore/results/hooktype_best_per_topic.csv')
-    kw_df.to_csv('/home/claude/viralscore/results/hooktype_kruskal_test.csv', index=False)
+    pivot_mean.to_csv('d:/NCKH/DEFI2/viralscore_full/results/hooktype_topic_mean_viralscore.csv')
+    pivot_count.to_csv('d:/NCKH/DEFI2/viralscore_full/results/hooktype_topic_counts.csv')
+    best_df.to_csv('d:/NCKH/DEFI2/viralscore_full/results/hooktype_best_per_topic.csv')
+    kw_df.to_csv('d:/NCKH/DEFI2/viralscore_full/results/hooktype_kruskal_test.csv', index=False)
     df_valid[['primary_topic', 'hook_type', 'dominant_shot', 'hook_has_speech', 'viral_score']].to_csv(
-        '/home/claude/viralscore/results/hooktype_raw_assignments.csv', index=False)
+        'd:/NCKH/DEFI2/viralscore_full/results/hooktype_raw_assignments.csv', index=False)
 
     print("\nDa luu ket qua vao results/hooktype_*.csv")

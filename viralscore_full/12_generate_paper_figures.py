@@ -24,31 +24,33 @@ plt.rcParams.update({'font.size': 11})
 # ---------------------------------------------------------------------------
 df = pd.read_csv(f'{RESULTS_DIR}/model_comparison_creatordisjoint.csv')
 set_order = ['SetA_metadata', 'SetB_metadata+text', 'SetC_metadata+hook']
-set_label = {'SetA_metadata': 'Bộ A', 'SetB_metadata+text': 'Bộ B', 'SetC_metadata+hook': 'Bộ C'}
-model_order = ['CatBoost', 'LightGBM', 'XGBoost', 'RandomForest', 'LinearRegression']
-model_label = {'CatBoost': 'CatBoost', 'LightGBM': 'LightGBM', 'XGBoost': 'XGBoost',
-               'RandomForest': 'Random Forest', 'LinearRegression': 'Linear Regression'}
-colors = {'CatBoost': '#4C72B0', 'LightGBM': '#DD8452', 'XGBoost': '#55A868',
-          'RandomForest': '#C44E52', 'LinearRegression': '#8172B2'}
+set_label = {'SetA_metadata': 'Set A (content metadata)', 'SetB_metadata+text': 'Set B (content + text)',
+             'SetC_metadata+hook': 'Set C (content + hook)'}
+set_colors = {'SetA_metadata': '#4c72b0', 'SetB_metadata+text': '#dd8452', 'SetC_metadata+hook': '#55a868'}
+model_order = ['LinearRegression', 'RandomForest', 'XGBoost', 'LightGBM', 'CatBoost']
 
-fig, ax = plt.subplots(figsize=(10, 5.5))
-bar_width = 0.15
-x_base = range(len(set_order))
-for i, model in enumerate(model_order):
+fig, ax = plt.subplots(figsize=(9, 5.2))
+bar_width = 0.25
+x_base = range(len(model_order))
+for i, fs in enumerate(set_order):
     vals = []
-    for fs in set_order:
+    for model in model_order:
         row = df[(df.feature_set == fs) & (df.model == model)]
         vals.append(row['test_spearman'].values[0] if len(row) else 0)
-    xs = [x + (i - 2) * bar_width for x in x_base]
-    ax.bar(xs, vals, width=bar_width, label=model_label[model], color=colors[model])
+    xs = [x + (i - 1) * bar_width for x in x_base]
+    ax.bar(xs, vals, width=bar_width, label=set_label[fs], color=set_colors[fs], edgecolor='none')
 
 ax.set_xticks(list(x_base))
-ax.set_xticklabels([set_label[s] for s in set_order])
-ax.set_ylabel('Spearman kiểm định (tập creator-disjoint)')
-ax.set_title('So sánh 15 cấu hình mô hình trên tập kiểm định creator-disjoint')
-ax.legend(loc='lower right', ncol=2, fontsize=9)
-ax.set_ylim(0, 0.6)
-ax.grid(axis='y', alpha=0.3)
+ax.set_xticklabels(model_order, rotation=15)
+ax.set_ylim(0, 1.0)
+ax.set_yticks([i / 10 for i in range(0, 11, 2)])
+ax.set_ylabel('Spearman correlation (creator-disjoint test set)', fontsize=10)
+ax.set_title('So sánh hiệu năng dự báo Viral Score (tập kiểm định creator-disjoint)')
+ax.legend(frameon=True, loc='upper right')
+for spine in ['top', 'right']:
+    ax.spines[spine].set_visible(False)
+ax.grid(axis='y', linestyle='-', linewidth=0.5, color='#dddddd', alpha=0.8)
+ax.set_axisbelow(True)
 plt.tight_layout()
 plt.savefig(f'{OUT_DIR}/figure2_model_comparison.png', dpi=150, bbox_inches='tight')
 plt.close()

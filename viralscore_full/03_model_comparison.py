@@ -41,7 +41,7 @@ import xgboost as xgb
 from catboost import CatBoostRegressor
 
 import importlib.util
-spec = importlib.util.spec_from_file_location("feat_mod", "/home/claude/viralscore/scripts/02_feature_engineering.py")
+spec = importlib.util.spec_from_file_location("feat_mod", "d:/NCKH/DEFI2/viralscore_full/02_feature_engineering.py")
 feat_mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(feat_mod)
 
@@ -49,12 +49,12 @@ RANDOM_STATE = 42
 N_SPLITS = 5
 
 def load_all():
-    train = pd.read_csv('/home/claude/viralscore/data/train_with_target.csv')
-    stream = pd.read_csv('/home/claude/viralscore/data/stream_with_target.csv')
-    feats_train_a = pd.read_csv('/home/claude/viralscore/data/feats_train_a.csv')
-    feats_stream_a = pd.read_csv('/home/claude/viralscore/data/feats_stream_a.csv')
-    feats_train_c = pd.read_csv('/home/claude/viralscore/data/feats_train_c.csv')
-    feats_stream_c = pd.read_csv('/home/claude/viralscore/data/feats_stream_c.csv')
+    train = pd.read_csv('d:/NCKH/DEFI2/data/train_with_target.csv')
+    stream = pd.read_csv('d:/NCKH/DEFI2/data/stream_with_target.csv')
+    feats_train_a = pd.read_csv('d:/NCKH/DEFI2/data/feats_train_a.csv')
+    feats_stream_a = pd.read_csv('d:/NCKH/DEFI2/data/feats_stream_a.csv')
+    feats_train_c = pd.read_csv('d:/NCKH/DEFI2/data/feats_train_c.csv')
+    feats_stream_c = pd.read_csv('d:/NCKH/DEFI2/data/feats_stream_c.csv')
     return train, stream, feats_train_a, feats_stream_a, feats_train_c, feats_stream_c
 
 def audit_creator_overlap(train, stream):
@@ -183,5 +183,5 @@ if __name__ == '__main__':
     print("\n=== FINAL RANKING (by streaming Spearman, GroupKFold-corrected) ===")
     print(results_df.to_string(index=False))
 
-    results_df.to_csv('/home/claude/viralscore/results/model_comparison.csv', index=False)
+    results_df.to_csv('d:/NCKH/DEFI2/viralscore_full/results/model_comparison.csv', index=False)
     print("\nSaved to results/model_comparison.csv")

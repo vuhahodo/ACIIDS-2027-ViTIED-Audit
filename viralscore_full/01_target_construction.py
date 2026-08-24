@@ -28,8 +28,8 @@ MIN_EXISTTIME_HRS = 24.0  # video trẻ hơn ngưỡng này bị gắn cờ (kh�
 WINSOR_PCTL = 99.0        # cắt đuôi phân phối weighted_engagement tại percentile này (fit trên train)
 
 def load_data():
-    train = pd.read_csv('/home/claude/viralscore/data/training_data.csv')
-    stream = pd.read_csv('/home/claude/viralscore/data/streaming_data.csv')
+    train = pd.read_csv('d:/NCKH/DEFI2/data/training_data.csv')
+    stream = pd.read_csv('d:/NCKH/DEFI2/data/streaming_data.csv')
     return train, stream
 
 def build_viral_score(df, weights=None, winsor_cap=None, fit_winsor=False):
@@ -117,7 +117,7 @@ if __name__ == '__main__':
     print(f"Video cờ has_missing_share — train: {train['has_missing_share'].sum()}, stream: {stream['has_missing_share'].sum()}")
     print(f"Video cờ is_young_video   — train: {train['is_young_video'].sum()}, stream: {stream['is_young_video'].sum()}")
 
-    train.to_csv('/home/claude/viralscore/data/train_with_target.csv', index=False)
-    stream.to_csv('/home/claude/viralscore/data/stream_with_target.csv', index=False)
+    train.to_csv('d:/NCKH/DEFI2/data/train_with_target.csv', index=False)
+    stream.to_csv('d:/NCKH/DEFI2/data/stream_with_target.csv', index=False)
     print("\nSaved.")
 

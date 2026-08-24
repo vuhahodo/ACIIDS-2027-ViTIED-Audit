@@ -15,10 +15,10 @@ import matplotlib.pyplot as plt
 
 RANDOM_STATE = 42
 
-train = pd.read_csv('/home/claude/viralscore/data/train_with_target.csv')
-stream = pd.read_csv('/home/claude/viralscore/data/stream_with_target.csv')
-fa_tr = pd.read_csv('/home/claude/viralscore/data/feats_train_c.csv')
-fa_st = pd.read_csv('/home/claude/viralscore/data/feats_stream_c.csv')
+train = pd.read_csv('d:/NCKH/DEFI2/data/train_with_target.csv')
+stream = pd.read_csv('d:/NCKH/DEFI2/data/stream_with_target.csv')
+fa_tr = pd.read_csv('d:/NCKH/DEFI2/data/feats_train_c.csv')
+fa_st = pd.read_csv('d:/NCKH/DEFI2/data/feats_stream_c.csv')
 
 y_train = train['viral_score']
 y_stream = stream['viral_score']
@@ -56,7 +56,7 @@ def categorize(f):
         return 'Music'
     if f in ['user_nfollower','user_total_likes','log_user_nfollower','log_user_total_likes','user_like_per_follower']:
         return 'Creator Influence'
-    if f in ['vid_duration_sec','hashtag_count','has_caption','caption_len']:
+    if f in ['vid_duration_sec']:
         return 'Video/Content Technical'
     return 'Other'
 
@@ -70,7 +70,7 @@ print(group_pct)
 plt.figure(figsize=(10,7))
 shap.summary_plot(shap_values, X_stream_imp, show=False, max_display=15)
 plt.tight_layout()
-plt.savefig('/home/claude/viralscore/figures/shap_summary.png', dpi=150, bbox_inches='tight')
+plt.savefig('d:/NCKH/DEFI2/viralscore_full/paper_figures/shap_summary.png', dpi=150, bbox_inches='tight')
 plt.close()
 
 plt.figure(figsize=(8,5))
@@ -78,10 +78,10 @@ group_pct.plot(kind='barh', color='#4C72B0')
 plt.xlabel('SHAP contribution (%)')
 plt.title('Grouped feature importance for Viral Score prediction')
 plt.tight_layout()
-plt.savefig('/home/claude/viralscore/figures/shap_grouped.png', dpi=150, bbox_inches='tight')
+plt.savefig('d:/NCKH/DEFI2/viralscore_full/paper_figures/shap_grouped_bar.png', dpi=150, bbox_inches='tight')
 plt.close()
 
-importance_df.to_csv('/home/claude/viralscore/results/shap_feature_importance.csv', index=False)
-group_pct.to_csv('/home/claude/viralscore/results/shap_group_importance.csv')
+importance_df.to_csv('d:/NCKH/DEFI2/viralscore_full/results/shap_feature_importance.csv', index=False)
+group_pct.to_csv('d:/NCKH/DEFI2/viralscore_full/results/shap_group_importance.csv')
 
 print("\nSaved SHAP figures and tables.")

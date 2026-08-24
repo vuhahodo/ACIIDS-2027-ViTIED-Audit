@@ -15,9 +15,9 @@ import warnings
 warnings.filterwarnings('ignore')
 
 import sys
-sys.path.insert(0, '/home/claude/viralscore/scripts')
+sys.path.insert(0, 'd:/NCKH/DEFI2/viralscore_full')
 import importlib.util
-spec = importlib.util.spec_from_file_location("target_mod", "/home/claude/viralscore/scripts/01_target_construction.py")
+spec = importlib.util.spec_from_file_location("target_mod", "d:/NCKH/DEFI2/viralscore_full/01_target_construction.py")
 target_mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(target_mod)
 
@@ -38,10 +38,10 @@ def build_target_with_weights(train_raw, stream_raw, weights):
     return train['viral_score'], stream['viral_score']
 
 if __name__ == '__main__':
-    train_raw = pd.read_csv('/home/claude/viralscore/data/training_data.csv')
-    stream_raw = pd.read_csv('/home/claude/viralscore/data/streaming_data.csv')
-    feats_train_a = pd.read_csv('/home/claude/viralscore/data/feats_train_a.csv')
-    feats_stream_a = pd.read_csv('/home/claude/viralscore/data/feats_stream_a.csv')
+    train_raw = pd.read_csv('d:/NCKH/DEFI2/data/training_data.csv')
+    stream_raw = pd.read_csv('d:/NCKH/DEFI2/data/streaming_data.csv')
+    feats_train_a = pd.read_csv('d:/NCKH/DEFI2/data/feats_train_a.csv')
+    feats_stream_a = pd.read_csv('d:/NCKH/DEFI2/data/feats_stream_a.csv')
     groups = train_raw['user_name'].values
 
     imputer = SimpleImputer(strategy='median')
@@ -76,7 +76,7 @@ if __name__ == '__main__':
     results_df = pd.DataFrame(results)
     print("\n=== Tóm tắt ===")
     print(results_df.to_string(index=False))
-    results_df.to_csv('/home/claude/viralscore/results/weight_sensitivity.csv', index=False)
+    results_df.to_csv('d:/NCKH/DEFI2/viralscore_full/results/weight_sensitivity.csv', index=False)
     print("\nSaved to results/weight_sensitivity.csv")
     print("\nDiễn giải: nếu Spearman dao động trong khoảng hẹp (~0.02-0.05) giữa các bộ trọng số,")
     print("thứ hạng model/feature-set được coi là ỔN ĐỊNH, không nhạy cảm với lựa chọn trọng số cụ thể.")

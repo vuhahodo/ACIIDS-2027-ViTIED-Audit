@@ -124,10 +124,10 @@ def build_feature_set_c(df, feats_set_a):
     return pd.concat([feats_set_a, hook_df], axis=1)
 
 if __name__ == '__main__':
-    train = pd.read_csv('/home/claude/viralscore/data/train_with_target.csv')
-    stream = pd.read_csv('/home/claude/viralscore/data/stream_with_target.csv')
-    feats_train_a = pd.read_csv('/home/claude/viralscore/data/feats_train_a.csv')
-    feats_stream_a = pd.read_csv('/home/claude/viralscore/data/feats_stream_a.csv')
+    train = pd.read_csv('d:/NCKH/DEFI2/data/train_with_target.csv')
+    stream = pd.read_csv('d:/NCKH/DEFI2/data/stream_with_target.csv')
+    feats_train_a = pd.read_csv('d:/NCKH/DEFI2/data/feats_train_a.csv')
+    feats_stream_a = pd.read_csv('d:/NCKH/DEFI2/data/feats_stream_a.csv')
 
     feats_train_c = build_feature_set_c(train, feats_train_a)
     feats_stream_c = build_feature_set_c(stream, feats_stream_a)
@@ -139,6 +139,6 @@ if __name__ == '__main__':
         nonzero_pct = (feats_train_c[c] != 0).mean() * 100
         print(f"  {c}: {nonzero_pct:.1f}% non-zero, mean={feats_train_c[c].mean():.3f}")
 
-    feats_train_c.to_csv('/home/claude/viralscore/data/feats_train_c.csv', index=False)
-    feats_stream_c.to_csv('/home/claude/viralscore/data/feats_stream_c.csv', index=False)
+    feats_train_c.to_csv('d:/NCKH/DEFI2/data/feats_train_c.csv', index=False)
+    feats_stream_c.to_csv('d:/NCKH/DEFI2/data/feats_stream_c.csv', index=False)
     print("\nSaved Feature Set C.")

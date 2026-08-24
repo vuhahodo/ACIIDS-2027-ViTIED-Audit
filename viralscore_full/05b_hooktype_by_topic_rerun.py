@@ -1,6 +1,6 @@
 """
 Chay lai 05_hooktype_by_topic.py tren moi truong hien tai (khong con file trung gian
-/home/claude/viralscore/data/*.csv). Script nay tu chua: doc raw data, tinh lai target
+d:/NCKH/DEFI2/data/*.csv). Script nay tu chua: doc raw data, tinh lai target
 + Feature Set C (giong 06_coldstart_creator_split.py), roi ap dung dung logic phan loai
 hook-type + Kruskal-Wallis nhu 05_hooktype_by_topic.py GOC, tren dung TAP TRAIN nhu bai
 bao (khong gop voi stream) de doi chieu truc tiep voi Bang 4/5 da cong bo.

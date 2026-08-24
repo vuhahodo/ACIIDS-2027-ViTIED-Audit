@@ -10,7 +10,7 @@ health,close_medium_narrated,medium,1,0.0946041878244218
 health,wide_or_mixed_silent,wide,0,0.056423225170165
 health,close_medium_narrated,medium,1,0.0992249786613744
 health,close_medium_narrated,medium,1,0.3374036326052332
-health,close_medium_narrated,medium,1,0.0780528955147189
+health,close_medium_narrated,medium,1,0.078052895514719
 health,close_medium_silent,medium,0,1.6967621403873658
 health,close_medium_silent,medium,0,0.057816207506935
 health,close_medium_narrated,medium,1,1.6631303281594936
@@ -116,7 +116,7 @@ beauty,close_medium_narrated,medium,1,0.0355404376669735
 food,close_medium_narrated,medium,1,0.4443457519416411
 food,close_medium_silent,medium,0,1.5071976491288153
 beauty,wide_or_mixed_narrated,pov,1,0.0607938251585147
-tech_and_household,close_medium_narrated,medium,1,0.612039754183019
+tech_and_household,close_medium_narrated,medium,1,0.6120397541830189
 tech_and_household,close_medium_narrated,medium,1,0.5080250197558986
 tech_and_household,close_medium_silent,medium,0,1.2282289492222755
 mom_and_baby,close_medium_narrated,close,1,2.0659238835463825
@@ -147,7 +147,7 @@ mom_and_baby,close_medium_narrated,medium,1,0.405202451792291
 beauty,close_medium_narrated,medium,1,0.0113558315194515
 mom_and_baby,close_medium_narrated,medium,1,4.67100197310029
 beauty,close_medium_narrated,close,1,0.0056330691850892
-food,close_medium_narrated,medium,1,0.6684868732319489
+food,close_medium_narrated,medium,1,0.6684868732319488
 beauty,close_medium_narrated,medium,1,0.0115856634151748
 health,wide_or_mixed_narrated,wide,1,1.9918711427777809
 food,close_medium_narrated,close,1,0.2152320756541766
@@ -188,7 +188,7 @@ food,close_medium_narrated,medium,1,2.869664198625817
 beauty,close_medium_silent,close,0,0.1247617019462918
 health,close_medium_narrated,medium,1,0.4531900232267283
 beauty,close_medium_silent,close,0,0.1249346195363663
-mom_and_baby,close_medium_silent,medium,0,1.0059808041469231
+mom_and_baby,close_medium_silent,medium,0,1.005980804146923
 tech_and_household,wide_or_mixed_narrated,wide,1,0.5572457316091914
 beauty,close_medium_silent,medium,0,0.1227554669756122
 beauty,close_medium_silent,medium,0,1.3614070065199806
@@ -199,7 +199,7 @@ tech_and_household,close_medium_narrated,medium,1,0.7815837199512243
 beauty,wide_or_mixed_narrated,wide,1,2.085414766986839
 beauty,close_medium_narrated,medium,1,2.8416926973562084
 mom_and_baby,wide_or_mixed_narrated,wide,1,1.7223916537461486
-beauty,close_medium_narrated,close,1,0.1448399343382668
+beauty,close_medium_narrated,close,1,0.1448399343382667
 health,close_medium_narrated,medium,1,0.0789743653974931
 mom_and_baby,close_medium_narrated,close,1,0.7485716399358359
 mom_and_baby,close_medium_narrated,close,1,0.2603201010556624
@@ -213,8 +213,8 @@ beauty,close_medium_silent,close,0,2.544902900371155
 tech_and_household,close_medium_narrated,medium,1,5.433752445502245
 health,close_medium_narrated,medium,1,0.0963894109357412
 beauty,close_medium_narrated,medium,1,0.1213417283481693
-beauty,close_medium_silent,medium,0,0.9911367017184608
-health,close_medium_narrated,medium,1,0.1582352021298058
+beauty,close_medium_silent,medium,0,0.9911367017184606
+health,close_medium_narrated,medium,1,0.1582352021298059
 tech_and_household,close_medium_narrated,medium,1,3.141593156678175
 beauty,close_medium_narrated,medium,1,1.3802757293831818
 beauty,close_medium_silent,medium,0,0.036980029207224
@@ -242,7 +242,7 @@ food,close_medium_narrated,medium,1,3.4665291179708717
 beauty,close_medium_narrated,medium,1,1.7911627344556385
 health,close_medium_narrated,medium,1,3.101003937254372
 tech_and_household,close_medium_narrated,medium,1,3.2577474335574417
-tech_and_household,close_medium_narrated,medium,1,0.577471236438771
+tech_and_household,close_medium_narrated,medium,1,0.5774712364387711
 mom_and_baby,close_medium_narrated,medium,1,0.8254958662232504
 food,close_medium_narrated,medium,1,3.0388981737427176
 beauty,close_medium_silent,medium,0,2.326446638809966
@@ -277,7 +277,7 @@ mom_and_baby,close_medium_silent,medium,0,0.80819779516494
 mom_and_baby,wide_or_mixed_narrated,wide,1,3.091040802351181
 mom_and_baby,close_medium_narrated,medium,1,1.1734502540636251
 food,close_medium_narrated,medium,1,3.0266755810236274
-food,close_medium_silent,medium,0,0.5789423218435105
+food,close_medium_silent,medium,0,0.5789423218435106
 beauty,close_medium_narrated,medium,1,5.038934988332624
 mom_and_baby,close_medium_narrated,medium,1,3.448095538063435
 food,close_medium_narrated,close,1,0.5346775840466859
@@ -291,7 +291,7 @@ mom_and_baby,close_medium_narrated,medium,1,1.7931014657784154
 health,close_medium_narrated,medium,1,3.4461876989452693
 mom_and_baby,close_medium_narrated,medium,1,6.5610132088718665
 health,close_medium_narrated,medium,1,3.2013467789081407
-mom_and_baby,close_medium_silent,medium,0,0.3872002904978922
+mom_and_baby,close_medium_silent,medium,0,0.3872002904978923
 beauty,close_medium_silent,medium,0,2.810600248277225
 health,close_medium_narrated,medium,1,3.10780993476768
 mom_and_baby,close_medium_silent,medium,0,0.5349453644860515
@@ -326,7 +326,7 @@ health,close_medium_narrated,medium,1,3.1654993785906247
 mom_and_baby,close_medium_narrated,medium,1,2.4278108213409784
 health,close_medium_narrated,medium,1,3.630004045847902
 health,close_medium_narrated,medium,1,3.1772353727046987
-food,close_medium_silent,close,0,0.585765523077801
+food,close_medium_silent,close,0,0.5857655230778009
 mom_and_baby,close_medium_narrated,close,1,4.343421670068562
 beauty,close_medium_narrated,close,1,1.480313426147915
 mom_and_baby,close_medium_silent,close,0,3.4484029927345863
@@ -353,7 +353,7 @@ mom_and_baby,close_medium_narrated,medium,1,1.2108498618526249
 health,close_medium_silent,close,0,3.004506030791287
 food,close_medium_narrated,medium,1,3.5650594537134266
 beauty,close_medium_narrated,medium,1,2.545735582990286
-food,close_medium_silent,medium,0,0.3562826939130145
+food,close_medium_silent,medium,0,0.3562826939130144
 health,close_medium_narrated,medium,1,3.22391385800208
 mom_and_baby,close_medium_narrated,medium,1,5.645582439264972
 tech_and_household,close_medium_narrated,medium,1,3.7240923073710457
@@ -376,7 +376,7 @@ food,close_medium_silent,close,0,0.0836024723642278
 health,close_medium_narrated,medium,1,3.2357378255848683
 health,close_medium_narrated,medium,1,0.3040887477262672
 beauty,close_medium_narrated,medium,1,2.6291310422037792
-food,close_medium_silent,medium,0,0.375998204700806
+food,close_medium_silent,medium,0,0.3759982047008059
 mom_and_baby,close_medium_narrated,medium,1,1.6284431156551122
 mom_and_baby,close_medium_narrated,medium,1,3.847555428166205
 mom_and_baby,close_medium_silent,medium,0,1.3958354516449578
@@ -394,7 +394,7 @@ food,close_medium_narrated,close,1,2.5852754723221505
 food,close_medium_narrated,medium,1,2.747251059825548
 food,close_medium_narrated,medium,1,2.9930559939325057
 mom_and_baby,close_medium_narrated,medium,1,3.5090025461703656
-mom_and_baby,close_medium_silent,medium,0,0.589575489976101
+mom_and_baby,close_medium_silent,medium,0,0.5895754899761009
 mom_and_baby,close_medium_narrated,medium,1,1.1227677812808454
 food,close_medium_narrated,medium,1,0.0832490434306511
 tech_and_household,close_medium_narrated,medium,1,1.7210120543252196
@@ -421,7 +421,7 @@ mom_and_baby,close_medium_silent,medium,0,2.1696892579806915
 tech_and_household,close_medium_narrated,medium,1,3.595123075102497
 health,close_medium_narrated,medium,1,4.073742473682949
 health,close_medium_narrated,medium,1,1.9974596471393915
-health,close_medium_narrated,medium,1,1.4167469462910192
+health,close_medium_narrated,medium,1,1.4167469462910194
 mom_and_baby,close_medium_narrated,medium,1,1.409027624492845
 mom_and_baby,close_medium_silent,medium,0,1.193653235582397
 health,close_medium_silent,medium,0,3.859560570365279
@@ -442,7 +442,7 @@ beauty,close_medium_silent,medium,0,4.028918931340612
 health,close_medium_narrated,medium,1,1.9204676070819688
 mom_and_baby,close_medium_narrated,medium,1,2.5327655501610566
 mom_and_baby,close_medium_narrated,medium,1,2.181566678087812
-food,close_medium_silent,close,0,0.6546123385286678
+food,close_medium_silent,close,0,0.6546123385286677
 health,close_medium_narrated,medium,1,0.1172715576026516
 mom_and_baby,close_medium_narrated,medium,1,1.3738851679465691
 health,close_medium_narrated,medium,1,0.2448679751601574
@@ -458,7 +458,7 @@ health,close_medium_narrated,medium,1,4.319169676725845
 food,close_medium_narrated,medium,1,3.1494455746030483
 tech_and_household,close_medium_narrated,medium,1,7.46864007047985
 health,close_medium_narrated,medium,1,3.341671779850591
-mom_and_baby,wide_or_mixed_narrated,wide,1,2.816855649471235
+mom_and_baby,wide_or_mixed_narrated,wide,1,2.816855649471236
 beauty,close_medium_narrated,medium,1,0.2030850794402406
 health,close_medium_silent,medium,0,4.678275918579902
 tech_and_household,close_medium_silent,close,0,3.193542226108485
@@ -531,8 +531,8 @@ mom_and_baby,close_medium_narrated,medium,1,2.691716114805104
 mom_and_baby,close_medium_silent,medium,0,1.566255143495325
 tech_and_household,close_medium_narrated,close,1,0.0320374501339916
 food,close_medium_silent,close,0,0.5664640725596388
-beauty,close_medium_silent,medium,0,2.8046817907037647
-mom_and_baby,wide_or_mixed_silent,wide,0,0.669152262047671
+beauty,close_medium_silent,medium,0,2.804681790703765
+mom_and_baby,wide_or_mixed_silent,wide,0,0.6691522620476709
 tech_and_household,close_medium_silent,close,0,1.9942494208071264
 beauty,close_medium_silent,close,0,0.4506349557213353
 mom_and_baby,close_medium_narrated,medium,1,3.251083991057686
@@ -543,7 +543,7 @@ beauty,close_medium_silent,medium,0,0.4169139315340494
 tech_and_household,close_medium_silent,medium,0,1.5906416358922957
 beauty,close_medium_silent,medium,0,1.500064288831549
 mom_and_baby,close_medium_narrated,medium,1,0.5145762902425618
-beauty,close_medium_silent,close,0,0.5783286671111191
+beauty,close_medium_silent,close,0,0.578328667111119
 mom_and_baby,close_medium_narrated,medium,1,2.698608478098708
 beauty,close_medium_silent,medium,0,0.2335814541737592
 mom_and_baby,close_medium_silent,medium,0,1.434777597356178
@@ -574,7 +574,7 @@ health,close_medium_narrated,medium,1,2.8928864202948987
 food,close_medium_silent,medium,0,0.0850625677078412
 beauty,close_medium_silent,medium,0,0.162686796753502
 tech_and_household,close_medium_silent,close,0,1.9064587344583976
-beauty,close_medium_narrated,medium,1,0.0760814162796523
+beauty,close_medium_narrated,medium,1,0.0760814162796522
 tech_and_household,close_medium_silent,medium,0,0.0982306027958228
 tech_and_household,close_medium_narrated,medium,1,0.0370320845817322
 health,close_medium_narrated,medium,1,2.1810448653791994
@@ -584,7 +584,7 @@ health,close_medium_narrated,medium,1,5.125838287264107
 mom_and_baby,close_medium_silent,medium,0,2.7905855654781333
 tech_and_household,close_medium_silent,close,0,5.583611496130144
 tech_and_household,close_medium_narrated,medium,1,0.0888247612788835
-beauty,close_medium_narrated,close,1,0.4332788778839871
+beauty,close_medium_narrated,close,1,0.433278877883987
 tech_and_household,close_medium_narrated,medium,1,0.0468360981782159
 fashion,close_medium_silent,medium,0,2.2468186818893363
 health,close_medium_narrated,medium,1,5.316923960134977
@@ -595,7 +595,7 @@ health,close_medium_narrated,medium,1,3.806351791113627
 health,close_medium_silent,medium,0,5.384582500266863
 fashion,close_medium_narrated,medium,1,0.2791069540071103
 health,close_medium_narrated,medium,1,4.175196720138955
-tech_and_household,close_medium_narrated,medium,1,0.1224563742619934
+tech_and_household,close_medium_narrated,medium,1,0.1224563742619933
 mom_and_baby,close_medium_silent,medium,0,4.269180616645449
 fashion,close_medium_narrated,medium,1,4.566657037315684
 food,close_medium_narrated,medium,1,0.6398079048496783
@@ -623,7 +623,7 @@ health,close_medium_silent,medium,0,3.3310562025418657
 tech_and_household,close_medium_silent,medium,0,1.4993953409053375
 food,close_medium_silent,close,0,2.3780142575454324
 fashion,close_medium_narrated,medium,1,5.379639288919272
-beauty,close_medium_narrated,medium,1,0.6041099788858728
+beauty,close_medium_narrated,medium,1,0.6041099788858729
 food,close_medium_narrated,close,1,3.979775424612882
 fashion,close_medium_silent,medium,0,5.637544907826361
 health,close_medium_narrated,medium,1,0.3984504081846432
@@ -632,18 +632,18 @@ fashion,close_medium_narrated,medium,1,4.3086037487859095
 mom_and_baby,close_medium_narrated,medium,1,1.1906152759843924
 beauty,close_medium_silent,medium,0,0.1193492554842013
 mom_and_baby,close_medium_narrated,medium,1,4.543782543309336
-food,close_medium_narrated,medium,1,0.1528880988340601
+food,close_medium_narrated,medium,1,0.1528880988340602
 health,close_medium_narrated,medium,1,6.311986347305743
 health,close_medium_narrated,medium,1,3.711403348593684
 health,close_medium_narrated,medium,1,3.35941548395928
 health,close_medium_narrated,medium,1,4.374778007663696
 mom_and_baby,close_medium_narrated,medium,1,3.906277695770177
-food,close_medium_narrated,medium,1,0.3438541346743628
+food,close_medium_narrated,medium,1,0.3438541346743627
 health,close_medium_narrated,medium,1,4.269886330859347
 health,close_medium_narrated,medium,1,4.030949162337349
 beauty,close_medium_silent,medium,0,1.3229347253957913
 food,close_medium_narrated,medium,1,0.2381659398027295
-fashion,close_medium_narrated,medium,1,1.4265344141638243
+fashion,close_medium_narrated,medium,1,1.426534414163824
 health,wide_or_mixed_narrated,wide,1,3.951589424919333
 fashion,close_medium_narrated,medium,1,1.673967585002507
 mom_and_baby,close_medium_narrated,medium,1,3.8481601389497344
@@ -673,7 +673,7 @@ beauty,close_medium_narrated,medium,1,7.842451384908645
 beauty,close_medium_narrated,close,1,0.2533478601894131
 beauty,close_medium_silent,close,0,6.945969801648759
 mom_and_baby,close_medium_silent,medium,0,1.3789022985780413
-food,close_medium_silent,close,0,0.3428933944162179
+food,close_medium_silent,close,0,0.342893394416218
 health,close_medium_narrated,medium,1,4.367845635341896
 beauty,close_medium_narrated,medium,1,2.924227020563404
 health,close_medium_narrated,medium,1,4.05942370607916
@@ -690,7 +690,7 @@ food,close_medium_narrated,close,1,0.2137791712545444
 food,close_medium_silent,medium,0,4.735499793469324
 health,close_medium_narrated,medium,1,3.435498765516269
 beauty,close_medium_narrated,close,1,0.3088910364825181
-tech_and_household,close_medium_silent,close,0,1.0501663643159391
+tech_and_household,close_medium_silent,close,0,1.0501663643159396
 food,close_medium_silent,close,0,0.0864472512451241
 mom_and_baby,close_medium_narrated,medium,1,4.0190748938254
 beauty,close_medium_silent,close,0,3.070787270070571
@@ -708,11 +708,11 @@ health,close_medium_narrated,medium,1,5.262588900828456
 food,close_medium_narrated,medium,1,0.6490368231031909
 food,close_medium_narrated,close,1,0.1891957581448538
 fashion,close_medium_narrated,medium,1,1.768565715133377
-beauty,close_medium_narrated,medium,1,3.476006423070937
+beauty,close_medium_narrated,medium,1,3.4760064230709364
 health,close_medium_narrated,close,1,3.3703257894401086
 beauty,close_medium_narrated,medium,1,7.926553388230258
 mom_and_baby,close_medium_narrated,medium,1,7.294304778446868
-beauty,close_medium_silent,medium,0,2.785541578715597
+beauty,close_medium_silent,medium,0,2.7855415787155966
 health,close_medium_narrated,medium,1,2.3528701352868877
 food,close_medium_silent,close,0,0.066166085765677
 fashion,close_medium_narrated,close,1,5.419407327572806
@@ -735,9 +735,9 @@ tech_and_household,close_medium_narrated,medium,1,1.677664136302703
 beauty,close_medium_silent,close,0,0.2189969956744242
 beauty,close_medium_narrated,medium,1,4.731780802425535
 food,close_medium_narrated,medium,1,4.693767369776089
-food,close_medium_narrated,medium,1,0.6165145215886904
+food,close_medium_narrated,medium,1,0.6165145215886905
 health,close_medium_narrated,medium,1,0.5145113696840556
-tech_and_household,close_medium_narrated,medium,1,0.5384129870959329
+tech_and_household,close_medium_narrated,medium,1,0.538412987095933
 beauty,close_medium_narrated,medium,1,3.5448482792226343
 fashion,close_medium_narrated,medium,1,4.554284475126521
 mom_and_baby,close_medium_narrated,medium,1,1.963762041127099
@@ -762,7 +762,7 @@ food,close_medium_narrated,medium,1,3.707783810900901
 beauty,close_medium_narrated,medium,1,3.912035743753308
 mom_and_baby,close_medium_narrated,medium,1,3.895693619812109
 health,close_medium_narrated,medium,1,4.965119148985343
-food,close_medium_silent,medium,0,0.2560497990493446
+food,close_medium_silent,medium,0,0.2560497990493445
 tech_and_household,close_medium_silent,medium,0,0.2069313286512294
 mom_and_baby,close_medium_narrated,medium,1,5.443724188045506
 beauty,close_medium_narrated,close,1,0.1361423668502021
@@ -798,7 +798,7 @@ health,close_medium_narrated,medium,1,4.108010845771347
 tech_and_household,close_medium_silent,close,0,7.601590159044813
 health,close_medium_silent,medium,0,1.0159202225827697
 food,close_medium_silent,medium,0,0.3451535591497128
-tech_and_household,close_medium_narrated,close,1,0.5727897497502654
+tech_and_household,close_medium_narrated,close,1,0.5727897497502655
 mom_and_baby,close_medium_narrated,medium,1,2.308461903162893
 health,close_medium_narrated,medium,1,2.105029718959973
 beauty,close_medium_narrated,medium,1,7.890149124422288
@@ -826,7 +826,7 @@ food,close_medium_silent,medium,0,0.1227501829928073
 fashion,close_medium_narrated,medium,1,1.711929926994593
 health,close_medium_narrated,medium,1,3.9884398283021287
 fashion,close_medium_narrated,medium,1,4.727859953434567
-health,close_medium_narrated,medium,1,0.1782205253699284
+health,close_medium_narrated,medium,1,0.1782205253699285
 mom_and_baby,close_medium_narrated,medium,1,4.579662750890292
 health,close_medium_silent,medium,0,0.101932521281296
 fashion,close_medium_silent,medium,0,4.099657363438679
@@ -906,7 +906,7 @@ beauty,close_medium_narrated,medium,1,4.476699723100053
 beauty,close_medium_narrated,medium,1,4.075548504747064
 tech_and_household,close_medium_narrated,medium,1,1.809158451552648
 fashion,close_medium_narrated,medium,1,5.3767884148877725
-food,close_medium_narrated,medium,1,5.54551465438443
+food,close_medium_narrated,medium,1,5.545514654384429
 tech_and_household,close_medium_narrated,medium,1,0.7477842160337498
 tech_and_household,close_medium_narrated,medium,1,0.0480412371412732
 fashion,close_medium_narrated,medium,1,5.757055728903351
@@ -915,9 +915,9 @@ health,close_medium_narrated,medium,1,4.410840623289352
 tech_and_household,close_medium_silent,medium,0,0.8568936550370272
 health,close_medium_silent,medium,0,0.1930737648239872
 beauty,close_medium_narrated,close,1,5.711640459293304
-fashion,close_medium_narrated,medium,1,0.7954567431623611
+fashion,close_medium_narrated,medium,1,0.7954567431623613
 fashion,close_medium_narrated,medium,1,4.061110154880974
-fashion,close_medium_silent,medium,0,2.8289495741872703
+fashion,close_medium_silent,medium,0,2.8289495741872708
 beauty,close_medium_silent,medium,0,6.035760106606404
 beauty,close_medium_silent,close,0,0.1172193702780012
 tech_and_household,close_medium_silent,close,0,1.2511761592194708
@@ -933,11 +933,11 @@ health,close_medium_silent,medium,0,0.345640273286008
 mom_and_baby,close_medium_narrated,medium,1,4.578637465885759
 food,close_medium_silent,medium,0,0.7903026159405417
 health,close_medium_narrated,medium,1,3.325443262028582
-health,close_medium_silent,close,0,0.5453366856998213
+health,close_medium_silent,close,0,0.5453366856998212
 beauty,close_medium_narrated,medium,1,3.8816289516858857
 beauty,close_medium_narrated,medium,1,0.9872992210506386
 health,close_medium_silent,medium,0,0.6292344755831069
-tech_and_household,close_medium_narrated,medium,1,0.2324041685112448
+tech_and_household,close_medium_narrated,medium,1,0.2324041685112449
 beauty,close_medium_narrated,medium,1,6.44261017412989
 health,close_medium_narrated,medium,1,4.154956052205476
 health,close_medium_narrated,medium,1,3.0083172381932317
@@ -947,7 +947,7 @@ fashion,close_medium_narrated,medium,1,5.82547376359109
 tech_and_household,close_medium_silent,medium,0,1.3077308502260645
 health,close_medium_narrated,medium,1,0.3797676985488502
 fashion,close_medium_silent,medium,0,1.5975916241475565
-food,close_medium_silent,medium,0,1.4917855563868496
+food,close_medium_silent,medium,0,1.4917855563868494
 fashion,close_medium_narrated,medium,1,4.659767096228937
 beauty,close_medium_narrated,medium,1,2.3230424679768804
 fashion,close_medium_narrated,medium,1,7.523596489009109
@@ -1042,7 +1042,7 @@ beauty,close_medium_silent,medium,0,2.6928639989472023
 health,close_medium_narrated,medium,1,5.682908009511938
 mom_and_baby,close_medium_narrated,medium,1,4.522481521382024
 health,close_medium_narrated,medium,1,4.912139335645887
-beauty,close_medium_silent,medium,0,0.5133904096264462
+beauty,close_medium_silent,medium,0,0.5133904096264463
 beauty,close_medium_narrated,medium,1,3.7490174979410624
 tech_and_household,close_medium_narrated,medium,1,1.2160084074568571
 tech_and_household,close_medium_narrated,medium,1,1.2407351837262002
@@ -1087,7 +1087,7 @@ mom_and_baby,close_medium_narrated,close,1,3.0812299184824066
 mom_and_baby,close_medium_narrated,close,1,2.628635336160227
 beauty,close_medium_silent,medium,0,0.3787999532375055
 mom_and_baby,close_medium_narrated,close,1,0.6425304145296473
-health,close_medium_silent,medium,0,0.3729672429722242
+health,close_medium_silent,medium,0,0.3729672429722241
 beauty,close_medium_silent,medium,0,2.6578325877379982
 fashion,close_medium_silent,medium,0,0.502168469052866
 beauty,close_medium_silent,medium,0,3.0076661617577773
@@ -1159,9 +1159,9 @@ beauty,close_medium_silent,medium,0,6.491072740327009
 tech_and_household,close_medium_narrated,medium,1,1.0880760430442902
 mom_and_baby,close_medium_narrated,medium,1,4.69474287408415
 mom_and_baby,close_medium_narrated,medium,1,1.9321322542285235
-beauty,close_medium_narrated,close,1,0.4516944270831457
+beauty,close_medium_narrated,close,1,0.4516944270831456
 fashion,close_medium_silent,medium,0,4.003576292149398
-health,close_medium_silent,close,0,0.3417463257190971
+health,close_medium_silent,close,0,0.3417463257190972
 mom_and_baby,close_medium_narrated,medium,1,4.512553488610304
 fashion,close_medium_narrated,medium,1,4.9567875417741485
 health,close_medium_silent,medium,0,5.137770598249007
@@ -1258,7 +1258,7 @@ beauty,close_medium_silent,medium,0,0.5008119351582332
 health,close_medium_narrated,medium,1,4.5828255019975055
 health,close_medium_narrated,medium,1,4.4799598514761465
 health,close_medium_narrated,close,1,5.658834688310744
-food,close_medium_silent,medium,0,0.9421060314486994
+food,close_medium_silent,medium,0,0.9421060314486996
 mom_and_baby,close_medium_narrated,medium,1,4.4224542284141375
 mom_and_baby,close_medium_narrated,medium,1,5.276698161095251
 fashion,close_medium_silent,medium,0,2.002244541616093
@@ -1353,7 +1353,7 @@ fashion,close_medium_silent,medium,0,7.58544540394494
 health,close_medium_narrated,medium,1,4.765358747246963
 health,close_medium_narrated,medium,1,4.713988676852327
 health,close_medium_narrated,medium,1,4.016841049023696
-beauty,close_medium_silent,medium,0,0.3993397052797104
+beauty,close_medium_silent,medium,0,0.3993397052797103
 health,close_medium_narrated,medium,1,4.08946626472073
 beauty,close_medium_narrated,medium,1,3.5013708827426533
 beauty,close_medium_narrated,medium,1,4.64822184141388
@@ -1421,7 +1421,7 @@ health,close_medium_narrated,medium,1,4.961364658390554
 mom_and_baby,close_medium_narrated,medium,1,4.573357597167205
 food,close_medium_silent,medium,0,5.584583431539714
 beauty,close_medium_narrated,medium,1,4.806008741098016
-beauty,close_medium_narrated,medium,1,0.5153996252743874
+beauty,close_medium_narrated,medium,1,0.5153996252743875
 fashion,close_medium_narrated,medium,1,7.048121953895489
 fashion,close_medium_narrated,medium,1,6.446651102386816
 mom_and_baby,close_medium_narrated,close,1,4.755527688618897
@@ -1556,7 +1556,7 @@ fashion,close_medium_narrated,medium,1,1.7453660673962024
 mom_and_baby,close_medium_silent,medium,0,3.962720066654888
 beauty,close_medium_silent,medium,0,0.1912831161263245
 fashion,close_medium_narrated,medium,1,4.946594368601094
-mom_and_baby,close_medium_silent,medium,0,0.604198431156321
+mom_and_baby,close_medium_silent,medium,0,0.6041984311563211
 beauty,close_medium_narrated,close,1,5.713463481374055
 fashion,close_medium_narrated,medium,1,7.154647730565006
 beauty,close_medium_narrated,close,1,6.8016643175656455
@@ -1607,7 +1607,7 @@ beauty,close_medium_narrated,medium,1,7.310893434663415
 health,close_medium_narrated,medium,1,3.4197086429493844
 beauty,close_medium_narrated,medium,1,7.594829942572026
 fashion,close_medium_silent,medium,0,6.553984545891481
-fashion,close_medium_silent,medium,0,0.5007749802848646
+fashion,close_medium_silent,medium,0,0.5007749802848644
 mom_and_baby,wide_or_mixed_narrated,wide,1,0.4876933419624629
 mom_and_baby,close_medium_silent,medium,0,4.795320404117634
 beauty,close_medium_silent,close,0,0.188910215389734
@@ -1631,7 +1631,7 @@ beauty,close_medium_silent,medium,0,7.615174016999436
 fashion,close_medium_narrated,medium,1,5.973516427910343
 health,close_medium_narrated,medium,1,7.153838883525316
 beauty,close_medium_silent,medium,0,8.051145022544938
-beauty,close_medium_silent,close,0,2.1770470529842174
+beauty,close_medium_silent,close,0,2.177047052984218
 health,close_medium_narrated,close,1,4.192278305221513
 beauty,close_medium_narrated,medium,1,6.162016539339789
 beauty,close_medium_narrated,medium,1,7.925769527461667
@@ -1682,7 +1682,7 @@ fashion,close_medium_narrated,medium,1,6.144766244666081
 mom_and_baby,close_medium_narrated,medium,1,3.2865454321592598
 fashion,close_medium_narrated,medium,1,6.576228978392798
 mom_and_baby,close_medium_narrated,medium,1,4.108151582465344
-fashion,close_medium_narrated,medium,1,0.5320715201007546
+fashion,close_medium_narrated,medium,1,0.5320715201007548
 beauty,close_medium_silent,medium,0,3.8313737680728783
 fashion,close_medium_silent,medium,0,1.0446386613310816
 mom_and_baby,close_medium_silent,medium,0,4.904185663259276
@@ -1707,7 +1707,7 @@ mom_and_baby,close_medium_narrated,medium,1,0.4284604102493119
 food,close_medium_narrated,close,1,5.50830195354868
 tech_and_household,close_medium_narrated,medium,1,1.5360487291521292
 health,close_medium_silent,medium,0,0.7161634542200349
-fashion,close_medium_narrated,medium,1,0.6341293729114577
+fashion,close_medium_narrated,medium,1,0.6341293729114575
 beauty,close_medium_narrated,close,1,1.797757580336424
 beauty,close_medium_narrated,medium,1,4.456771903640643
 health,close_medium_narrated,close,1,5.152688164458207
@@ -1724,7 +1724,7 @@ food,close_medium_silent,medium,0,0.6622766019549072
 beauty,close_medium_silent,close,0,0.6475652338847466
 fashion,close_medium_silent,medium,0,4.655759457214186
 health,close_medium_narrated,medium,1,5.384036444331677
-beauty,close_medium_silent,medium,0,0.5417748955934196
+beauty,close_medium_silent,medium,0,0.5417748955934195
 fashion,close_medium_narrated,medium,1,2.844110985576209
 food,close_medium_narrated,medium,1,7.198182498072823
 health,close_medium_narrated,medium,1,5.50993502927709
@@ -1733,7 +1733,7 @@ mom_and_baby,close_medium_narrated,medium,1,4.617982350811607
 tech_and_household,close_medium_narrated,medium,1,2.6006272809236037
 beauty,close_medium_narrated,medium,1,4.586927422744657
 food,close_medium_narrated,medium,1,0.3401344639563015
-beauty,close_medium_narrated,medium,1,0.863785188406684
+beauty,close_medium_narrated,medium,1,0.8637851884066841
 fashion,close_medium_silent,medium,0,4.2605897465531575
 health,close_medium_narrated,medium,1,4.577038727518109
 health,close_medium_narrated,medium,1,5.291275997676388
@@ -1741,11 +1741,11 @@ tech_and_household,close_medium_narrated,close,1,1.606743875047
 fashion,close_medium_narrated,medium,1,0.7914234472372617
 beauty,close_medium_silent,close,0,0.2675854389391352
 health,close_medium_narrated,medium,1,5.120375670116122
-beauty,close_medium_silent,medium,0,0.4488318268122196
+beauty,close_medium_silent,medium,0,0.4488318268122197
 beauty,close_medium_silent,medium,0,8.847238452365755
 beauty,close_medium_narrated,medium,1,4.76276953405117
 food,close_medium_narrated,medium,1,3.1698382147843223
-health,close_medium_narrated,medium,1,1.0916207630640626
+health,close_medium_narrated,medium,1,1.0916207630640624
 fashion,close_medium_silent,medium,0,0.6291026233363577
 tech_and_household,close_medium_narrated,close,1,5.925119854288191
 fashion,close_medium_silent,medium,0,5.446293819367944
@@ -1753,7 +1753,7 @@ mom_and_baby,close_medium_narrated,medium,1,6.067525034673044
 mom_and_baby,close_medium_narrated,medium,1,5.638091193299554
 health,close_medium_narrated,medium,1,5.160264607497296
 fashion,close_medium_narrated,medium,1,6.0950983479429
-health,close_medium_narrated,close,1,4.854118184085816
+health,close_medium_narrated,close,1,4.8541181840858165
 food,close_medium_narrated,medium,1,0.5668394027070589
 health,close_medium_silent,medium,0,5.324749836309237
 food,close_medium_narrated,medium,1,4.378526225718365
@@ -1829,7 +1829,7 @@ fashion,close_medium_silent,medium,0,5.611836443083465
 beauty,close_medium_narrated,medium,1,1.3826318378005031
 fashion,close_medium_silent,medium,0,6.97096592352567
 health,close_medium_narrated,medium,1,5.499295846845552
-beauty,close_medium_narrated,close,1,3.4831673536405097
+beauty,close_medium_narrated,close,1,3.48316735364051
 health,close_medium_narrated,medium,1,4.1914223417286856
 beauty,close_medium_silent,close,0,7.441628626399579
 health,close_medium_narrated,medium,1,5.32986138501988
@@ -1843,7 +1843,7 @@ food,close_medium_narrated,medium,1,5.444283881092001
 fashion,close_medium_silent,medium,0,6.322054704982705
 mom_and_baby,close_medium_narrated,medium,1,4.836684830910432
 mom_and_baby,close_medium_narrated,medium,1,5.20945694933395
-food,close_medium_silent,medium,0,0.4104765167330975
+food,close_medium_silent,medium,0,0.4104765167330976
 health,close_medium_silent,medium,0,5.491117569726391
 fashion,close_medium_narrated,medium,1,3.2630338827770515
 beauty,close_medium_silent,medium,0,2.983371186211856
@@ -2047,7 +2047,7 @@ mom_and_baby,close_medium_narrated,medium,1,4.947427259757824
 fashion,close_medium_narrated,medium,1,4.286729239824219
 beauty,close_medium_silent,medium,0,7.492674976547991
 beauty,close_medium_narrated,medium,1,5.348427464628795
-food,close_medium_narrated,medium,1,0.8076344670714373
+food,close_medium_narrated,medium,1,0.8076344670714372
 fashion,close_medium_narrated,medium,1,6.112851757937632
 food,close_medium_narrated,medium,1,5.773276546333139
 tech_and_household,close_medium_narrated,medium,1,1.751061634757561
@@ -2071,7 +2071,7 @@ beauty,close_medium_narrated,medium,1,5.127976178990722
 health,close_medium_narrated,medium,1,6.597456230639321
 beauty,close_medium_narrated,medium,1,0.8260450509983179
 mom_and_baby,close_medium_silent,close,0,5.789337539277856
-beauty,close_medium_silent,medium,0,0.2876271755942142
+beauty,close_medium_silent,medium,0,0.2876271755942141
 mom_and_baby,close_medium_narrated,medium,1,4.333960957933009
 health,close_medium_narrated,medium,1,6.597555382715255
 fashion,close_medium_narrated,medium,1,3.243179367459255
@@ -2239,7 +2239,7 @@ tech_and_household,close_medium_silent,medium,0,7.1940949793559446
 health,close_medium_narrated,medium,1,5.592931680462391
 mom_and_baby,close_medium_silent,medium,0,4.8118457943369375
 beauty,close_medium_silent,medium,0,5.951714512051849
-fashion,close_medium_silent,close,0,1.045820712950694
+fashion,close_medium_silent,close,0,1.0458207129506942
 mom_and_baby,close_medium_narrated,medium,1,5.380407645818679
 fashion,close_medium_narrated,medium,1,3.417608315096023
 tech_and_household,close_medium_narrated,medium,1,6.8281124766414285
@@ -2482,7 +2482,7 @@ mom_and_baby,close_medium_narrated,close,1,2.093730265182022
 beauty,close_medium_narrated,close,1,4.9957470218509
 health,close_medium_narrated,medium,1,6.124582844496994
 health,close_medium_narrated,medium,1,5.8245977085456735
-tech_and_household,close_medium_narrated,medium,1,2.1201459488815178
+tech_and_household,close_medium_narrated,medium,1,2.120145948881518
 health,close_medium_narrated,medium,1,4.313699579825033
 beauty,close_medium_silent,medium,0,5.363987218476781
 beauty,close_medium_silent,medium,0,9.240805321282146
@@ -2740,7 +2740,7 @@ tech_and_household,close_medium_narrated,medium,1,2.8484740582678563
 mom_and_baby,close_medium_narrated,medium,1,5.30601694780541
 tech_and_household,close_medium_narrated,medium,1,1.644521536350323
 tech_and_household,close_medium_narrated,medium,1,4.663758488502615
-tech_and_household,close_medium_narrated,medium,1,1.0540492303695528
+tech_and_household,close_medium_narrated,medium,1,1.054049230369553
 mom_and_baby,close_medium_narrated,medium,1,4.434312100860335
 fashion,close_medium_narrated,medium,1,2.8656581473412985
 health,close_medium_narrated,medium,1,5.497812633650753
@@ -2886,7 +2886,7 @@ mom_and_baby,close_medium_narrated,medium,1,6.145468229716872
 fashion,close_medium_narrated,medium,1,4.307795003688636
 beauty,close_medium_silent,medium,0,2.9126802677428585
 health,close_medium_narrated,medium,1,5.826860490232086
-beauty,close_medium_narrated,medium,1,1.4645289552845235
+beauty,close_medium_narrated,medium,1,1.4645289552845238
 health,close_medium_narrated,close,1,5.6537340211326494
 health,close_medium_narrated,medium,1,3.4164016922812834
 health,close_medium_narrated,medium,1,6.078755109540495
@@ -2952,7 +2952,7 @@ beauty,close_medium_silent,medium,0,1.2533833543952833
 beauty,close_medium_narrated,medium,1,9.452338301370418
 health,close_medium_narrated,medium,1,5.741930478860295
 mom_and_baby,close_medium_narrated,medium,1,6.150748721860123
-beauty,close_medium_narrated,medium,1,2.803271235222047
+beauty,close_medium_narrated,medium,1,2.8032712352220464
 mom_and_baby,close_medium_narrated,medium,1,5.373741763896154
 health,close_medium_narrated,close,1,6.192294217067621
 tech_and_household,close_medium_narrated,medium,1,5.477603756473883
@@ -3122,7 +3122,7 @@ fashion,wide_or_mixed_silent,wide,0,1.5109052586989884
 fashion,close_medium_silent,medium,0,5.194403996521026
 fashion,close_medium_narrated,medium,1,5.029998178619712
 beauty,close_medium_silent,close,0,2.114440006395453
-beauty,close_medium_silent,medium,0,2.1251253528965712
+beauty,close_medium_silent,medium,0,2.125125352896571
 mom_and_baby,close_medium_narrated,medium,1,4.055068984988197
 fashion,close_medium_narrated,medium,1,4.871911994591559
 fashion,close_medium_narrated,close,1,6.231388558848948
@@ -3272,7 +3272,7 @@ mom_and_baby,close_medium_narrated,medium,1,2.149217968306248
 beauty,close_medium_narrated,close,1,4.808542253121715
 tech_and_household,close_medium_narrated,medium,1,2.2561010800052927
 tech_and_household,close_medium_narrated,medium,1,2.764832438477917
-tech_and_household,close_medium_silent,close,0,0.9657671618956032
+tech_and_household,close_medium_silent,close,0,0.965767161895603
 beauty,close_medium_silent,medium,0,2.608930641235033
 tech_and_household,close_medium_narrated,close,1,3.888125810559506
 beauty,close_medium_narrated,close,1,3.919241967369177
@@ -3419,7 +3419,7 @@ fashion,close_medium_narrated,medium,1,4.832803071305199
 beauty,close_medium_narrated,medium,1,4.148013653531194
 beauty,close_medium_narrated,medium,1,5.3980852594904185
 mom_and_baby,close_medium_narrated,medium,1,4.419168277748053
-beauty,close_medium_narrated,close,1,2.774008744449263
+beauty,close_medium_narrated,close,1,2.774008744449264
 tech_and_household,close_medium_narrated,medium,1,7.690558823424569
 fashion,close_medium_silent,medium,0,6.242198697270156
 tech_and_household,close_medium_silent,medium,0,6.405808812046394
@@ -3572,7 +3572,7 @@ tech_and_household,close_medium_narrated,close,1,1.7321015487245373
 health,close_medium_silent,medium,0,5.527534839403396
 fashion,close_medium_narrated,medium,1,6.5413771488072285
 mom_and_baby,close_medium_narrated,medium,1,5.663554769636075
-beauty,close_medium_narrated,close,1,1.5748616252085283
+beauty,close_medium_narrated,close,1,1.574861625208528
 beauty,close_medium_silent,medium,0,7.874073427578874
 beauty,close_medium_narrated,close,1,8.01168425605911
 fashion,close_medium_silent,medium,0,8.257086138652884
@@ -3725,7 +3725,7 @@ health,close_medium_narrated,medium,1,5.8787715581207
 mom_and_baby,close_medium_narrated,medium,1,6.432310129175388
 fashion,close_medium_narrated,medium,1,6.192041069918463
 fashion,close_medium_silent,medium,0,2.420519140068478
-tech_and_household,close_medium_narrated,medium,1,1.0117493624936105
+tech_and_household,close_medium_narrated,medium,1,1.0117493624936107
 beauty,close_medium_narrated,medium,1,5.24745247473363
 fashion,close_medium_narrated,medium,1,5.432139745996921
 beauty,close_medium_narrated,medium,1,9.115870855873045
@@ -3760,7 +3760,7 @@ fashion,close_medium_narrated,medium,1,3.648873280738936
 beauty,close_medium_silent,medium,0,6.844738458403836
 beauty,close_medium_narrated,medium,1,9.683847956456615
 fashion,close_medium_narrated,medium,1,4.401060790145437
-tech_and_household,close_medium_silent,close,0,1.421238092066861
+tech_and_household,close_medium_silent,close,0,1.4212380920668608
 beauty,close_medium_narrated,close,1,3.5731507263608817
 tech_and_household,close_medium_silent,medium,0,4.916535541433791
 health,close_medium_narrated,medium,1,5.813979779900749
@@ -3771,7 +3771,7 @@ food,wide_or_mixed_narrated,wide,1,5.0590917110104
 fashion,close_medium_silent,medium,0,4.883133077014892
 beauty,close_medium_silent,close,0,9.40344081293458
 fashion,close_medium_narrated,medium,1,3.99694445325589
-food,close_medium_silent,medium,0,0.6448645597377596
+food,close_medium_silent,medium,0,0.6448645597377595
 beauty,close_medium_narrated,medium,1,6.451331343407058
 mom_and_baby,close_medium_silent,medium,0,5.410023861271035
 beauty,close_medium_narrated,close,1,4.032225642049054
@@ -3831,7 +3831,7 @@ fashion,close_medium_narrated,medium,1,6.890280818240803
 beauty,close_medium_narrated,medium,1,7.436203853622008
 health,close_medium_narrated,medium,1,6.283182643262201
 food,close_medium_silent,medium,0,2.815216320493011
-beauty,close_medium_silent,medium,0,0.5267437277544627
+beauty,close_medium_silent,medium,0,0.5267437277544628
 beauty,close_medium_narrated,medium,1,5.081291169329173
 fashion,close_medium_silent,medium,0,4.795044943743236
 beauty,close_medium_narrated,close,1,3.895948903410737
@@ -4267,7 +4267,7 @@ beauty,close_medium_narrated,medium,1,8.146144492927398
 fashion,close_medium_narrated,medium,1,6.406986926781301
 tech_and_household,close_medium_narrated,medium,1,6.097685537763999
 beauty,close_medium_narrated,medium,1,5.777917738204443
-tech_and_household,close_medium_narrated,close,1,1.528484221837436
+tech_and_household,close_medium_narrated,close,1,1.5284842218374357
 fashion,close_medium_narrated,medium,1,7.8337527908345725
 fashion,close_medium_silent,medium,0,4.989447823562306
 tech_and_household,close_medium_silent,medium,0,2.4229215839562825
@@ -4278,10 +4278,10 @@ beauty,close_medium_silent,medium,0,4.963151984041486
 fashion,close_medium_narrated,medium,1,6.208623559533605
 beauty,close_medium_narrated,medium,1,7.494507689325221
 tech_and_household,close_medium_narrated,close,1,3.73776771784297
-beauty,close_medium_silent,medium,0,1.4881022140764704
+beauty,close_medium_silent,medium,0,1.48810221407647
 fashion,close_medium_narrated,medium,1,8.329009395713872
-beauty,close_medium_silent,medium,0,2.1848680211295552
-tech_and_household,close_medium_narrated,medium,1,3.469313949897213
+beauty,close_medium_silent,medium,0,2.184868021129556
+tech_and_household,close_medium_narrated,medium,1,3.4693139498972125
 beauty,close_medium_narrated,medium,1,6.748078312608274
 beauty,close_medium_silent,medium,0,8.658959889609338
 fashion,close_medium_silent,medium,0,3.223628598396504
@@ -4607,7 +4607,7 @@ beauty,close_medium_narrated,medium,1,7.936005188547263
 fashion,close_medium_silent,medium,0,8.034939335137377
 fashion,close_medium_silent,medium,0,3.766581511413356
 tech_and_household,close_medium_narrated,medium,1,3.3456785815742727
-mom_and_baby,close_medium_silent,medium,0,0.8367041580830428
+mom_and_baby,close_medium_silent,medium,0,0.8367041580830427
 beauty,close_medium_narrated,medium,1,8.495281354157314
 fashion,close_medium_narrated,close,1,2.9195459981965364
 beauty,close_medium_narrated,close,1,5.7570592220854495
@@ -4667,7 +4667,7 @@ beauty,close_medium_narrated,medium,1,3.471362647584722
 mom_and_baby,close_medium_narrated,medium,1,6.395403317937342
 fashion,close_medium_narrated,medium,1,3.4438857244977457
 health,close_medium_narrated,medium,1,5.286126754450914
-tech_and_household,close_medium_narrated,medium,1,2.1415954531215413
+tech_and_household,close_medium_narrated,medium,1,2.1415954531215418
 food,close_medium_silent,medium,0,6.934321677075864
 fashion,close_medium_silent,medium,0,5.643046447727279
 beauty,close_medium_narrated,medium,1,5.136732982131853
@@ -4826,7 +4826,7 @@ fashion,close_medium_narrated,medium,1,6.29226523900286
 beauty,close_medium_narrated,medium,1,3.763405272088632
 beauty,close_medium_silent,medium,0,5.715423060427208
 fashion,close_medium_silent,medium,0,4.553826945232896
-health,close_medium_narrated,medium,1,1.5516988300448846
+health,close_medium_narrated,medium,1,1.5516988300448844
 health,close_medium_narrated,medium,1,2.56595790810947
 beauty,close_medium_silent,medium,0,9.638253941173774
 beauty,close_medium_narrated,medium,1,3.346384118189244
@@ -4897,7 +4897,7 @@ fashion,close_medium_narrated,medium,1,2.1344770770769137
 tech_and_household,close_medium_narrated,medium,1,5.375370300743732
 fashion,close_medium_silent,medium,0,4.038604444003295
 tech_and_household,close_medium_narrated,medium,1,2.3093613567026887
-tech_and_household,close_medium_narrated,close,1,1.4494126096532112
+tech_and_household,close_medium_narrated,close,1,1.4494126096532114
 health,close_medium_silent,medium,0,4.8047374615224
 fashion,close_medium_silent,medium,0,7.169520884408254
 mom_and_baby,close_medium_silent,medium,0,7.330090124521821
@@ -4929,7 +4929,7 @@ health,close_medium_narrated,medium,1,1.6915167146960497
 beauty,close_medium_silent,close,0,3.0797742684824443
 beauty,close_medium_silent,medium,0,2.278264604713015
 mom_and_baby,close_medium_narrated,medium,1,2.491390776200467
-mom_and_baby,close_medium_silent,medium,0,0.4672111742769654
+mom_and_baby,close_medium_silent,medium,0,0.4672111742769653
 fashion,close_medium_narrated,medium,1,6.975670229406966
 tech_and_household,close_medium_narrated,close,1,3.883558812546165
 tech_and_household,close_medium_narrated,close,1,3.1464141395203056
@@ -4993,14 +4993,14 @@ beauty,close_medium_silent,medium,0,4.606649452298004
 fashion,close_medium_narrated,medium,1,1.861604834354167
 beauty,close_medium_narrated,medium,1,3.276221491423379
 mom_and_baby,close_medium_narrated,medium,1,6.889722398154476
-mom_and_baby,close_medium_narrated,medium,1,2.154755913734703
+mom_and_baby,close_medium_narrated,medium,1,2.154755913734704
 tech_and_household,close_medium_narrated,medium,1,4.837644087983858
 beauty,close_medium_narrated,medium,1,6.567100523483136
 fashion,close_medium_narrated,medium,1,9.694524346686237
 fashion,close_medium_silent,close,0,1.5388413801691672
 beauty,close_medium_narrated,close,1,2.645159148810342
 health,close_medium_narrated,medium,1,6.55226333126775
-mom_and_baby,close_medium_silent,medium,0,0.5106303398714092
+mom_and_baby,close_medium_silent,medium,0,0.5106303398714093
 fashion,close_medium_narrated,medium,1,3.8186794882224784
 beauty,close_medium_narrated,medium,1,1.0298012122645803
 beauty,close_medium_narrated,medium,1,8.301163922373593
@@ -5143,7 +5143,7 @@ tech_and_household,close_medium_narrated,medium,1,5.13558320051748
 tech_and_household,close_medium_narrated,medium,1,1.7732774112051066
 mom_and_baby,close_medium_silent,close,0,0.5953666163562731
 beauty,close_medium_narrated,close,1,0.6340755717908405
-mom_and_baby,close_medium_narrated,close,1,1.049734358958565
+mom_and_baby,close_medium_narrated,close,1,1.0497343589585648
 fashion,close_medium_silent,medium,0,5.963643861775819
 beauty,close_medium_narrated,close,1,3.5041902417715702
 fashion,close_medium_silent,medium,0,9.814012869334825
@@ -5167,7 +5167,7 @@ health,wide_or_mixed_narrated,wide,1,6.874363373626186
 beauty,close_medium_silent,medium,0,7.379909108991201
 food,close_medium_narrated,close,1,5.647937328504243
 fashion,close_medium_silent,medium,0,8.356445139516671
-beauty,close_medium_narrated,medium,1,0.5621748825451806
+beauty,close_medium_narrated,medium,1,0.5621748825451807
 tech_and_household,close_medium_narrated,medium,1,3.30973701217992
 fashion,close_medium_silent,medium,0,3.0613337112709287
 fashion,close_medium_silent,medium,0,3.888747881811808
@@ -5210,7 +5210,7 @@ fashion,close_medium_narrated,close,1,6.392989120650611
 health,close_medium_silent,medium,0,5.632271358668563
 mom_and_baby,close_medium_narrated,medium,1,1.9572161533368777
 beauty,close_medium_silent,medium,0,6.979683820302169
-tech_and_household,close_medium_narrated,close,1,2.170306427374104
+tech_and_household,close_medium_narrated,close,1,2.1703064273741037
 beauty,close_medium_silent,medium,0,6.678026019388822
 beauty,close_medium_silent,medium,0,5.754038103417792
 fashion,close_medium_silent,medium,0,7.156130073118515
@@ -5269,7 +5269,7 @@ food,close_medium_silent,medium,0,4.76562831549192
 beauty,close_medium_narrated,medium,1,5.886106519060716
 health,close_medium_narrated,medium,1,6.630791361583764
 health,close_medium_narrated,medium,1,6.631025885887949
-tech_and_household,close_medium_narrated,medium,1,1.4832192853673476
+tech_and_household,close_medium_narrated,medium,1,1.4832192853673478
 beauty,close_medium_silent,medium,0,7.930155628672698
 fashion,close_medium_narrated,medium,1,6.520393106485874
 beauty,close_medium_narrated,close,1,1.3084468512370515
@@ -5312,7 +5312,7 @@ beauty,close_medium_narrated,medium,1,3.208127574196567
 beauty,close_medium_silent,medium,0,8.170306486870906
 food,close_medium_silent,close,0,3.212275482847775
 tech_and_household,close_medium_narrated,close,1,3.0611443579707664
-mom_and_baby,close_medium_narrated,medium,1,1.0100207391833047
+mom_and_baby,close_medium_narrated,medium,1,1.0100207391833045
 fashion,close_medium_silent,medium,0,3.9313752317697888
 beauty,close_medium_silent,close,0,4.015881190889526
 beauty,close_medium_narrated,medium,1,6.824899449347736
@@ -5711,7 +5711,7 @@ fashion,close_medium_silent,medium,0,5.194109710590558
 fashion,close_medium_silent,medium,0,8.642736274396388
 fashion,close_medium_silent,medium,0,6.583082504879497
 fashion,close_medium_narrated,medium,1,6.04212085616707
-fashion,close_medium_narrated,medium,1,2.7988671911214063
+fashion,close_medium_narrated,medium,1,2.798867191121406
 fashion,close_medium_silent,medium,0,5.035820759653687
 fashion,close_medium_silent,medium,0,7.72883283507275
 fashion,close_medium_silent,medium,0,6.006454192209387

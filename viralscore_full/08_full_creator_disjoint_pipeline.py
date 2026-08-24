@@ -104,9 +104,6 @@ def build_feature_set_a(df):
     df = df.copy()
     feats = pd.DataFrame(index=df.index)
     feats['vid_duration_sec'] = pd.to_numeric(df['vid_duration_sec'], errors='coerce')
-    feats['hashtag_count'] = pd.to_numeric(df['hashtag_count'], errors='coerce').fillna(0)
-    feats['has_caption'] = df['vid_caption'].notna().astype(int)
-    feats['caption_len'] = df['vid_caption'].fillna('').apply(len)
     feats['music_nused'] = pd.to_numeric(df['music_nused'], errors='coerce')
     feats['log_music_nused'] = np.log1p(feats['music_nused'])
     feats['music_originality'] = df['music_originality'].map({True: 1, False: 0, 'True': 1, 'False': 0}).fillna(0)
@@ -116,9 +113,6 @@ def build_feature_set_a(df):
     feats['is_weekend'] = feats['post_day_num'].isin([5, 6]).astype(int)
     feats['post_hour_sin'] = np.sin(2 * np.pi * feats['post_hour'] / 24)
     feats['post_hour_cos'] = np.cos(2 * np.pi * feats['post_hour'] / 24)
-    topics = df['topic'].apply(first_topic)
-    topic_dummies = pd.get_dummies(topics, prefix='topic')
-    feats = pd.concat([feats, topic_dummies], axis=1)
     return feats
 
 
@@ -518,7 +512,7 @@ if __name__ == '__main__':
             return 'Timing'
         if f in ['music_nused', 'log_music_nused', 'music_originality']:
             return 'Music'
-        if f in ['vid_duration_sec', 'hashtag_count', 'has_caption', 'caption_len']:
+        if f in ['vid_duration_sec']:
             return 'Video/Content Technical'
         return 'Other'
 

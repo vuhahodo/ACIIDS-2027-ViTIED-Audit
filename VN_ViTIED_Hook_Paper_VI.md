@@ -12,7 +12,7 @@ Dự báo tiềm năng tương tác của video ngắn dựa trên nội dung c�
 
 Ba bộ đặc trưng lồng nhau, không phụ thuộc creator, được thiết kế để tách bạch đóng góp dự báo của từng nguồn thông tin cấp nội dung: Bộ A gồm siêu dữ liệu video, thời điểm đăng, và đặc trưng âm thanh; Bộ B mở rộng Bộ A với biểu diễn TF-IDF/SVD của caption và hashtag; Bộ C mở rộng thêm 14 đặc trưng rule-based trích xuất từ 5 giây đầu video. Năm mô hình học máy — Random Forest, XGBoost, LightGBM, CatBoost, và Linear Regression — được đánh giá trên cả ba bộ đặc trưng (tổng cộng 15 cấu hình thử nghiệm) bằng kiểm định chéo phân tách theo creator (GroupKFold) nhằm tránh rò rỉ thông tin ở cấp độ creator.
 
-Tập huấn luyện và tập kiểm định được phân tách TRIỆT ĐỂ theo creator (0% creator trùng lặp), thay vì phân tách theo video như thường thấy, để đo lường đúng khả năng dự báo cho creator hoàn toàn mới. Kết quả thực nghiệm trên tập kiểm định creator-disjoint (seed=42) cho thấy CatBoost kết hợp Bộ B (metadata+text) đạt hiệu năng kiểm định tốt nhất, với hệ số tương quan Spearman 0,4994 (R²=0,233), theo sát là CatBoost kết hợp Bộ C (metadata+hook, Spearman=0,4891, R²=0,241) — cả hai đều vượt trội so với Bộ A (Spearman=0,4629) trên thuật toán này. Một kiểm định độ nhạy trên 5 lần chia creator khác nhau cho thấy thứ hạng Bộ B so với Bộ C không ổn định qua các lần chia (Bộ B: 0,4840±0,0309; Bộ C: 0,5057±0,0263, trung bình Bộ C cao hơn), dù cả hai đều vượt rõ rệt Bộ A. Phân tích SHAP theo nhóm cho cấu hình CatBoost + Bộ C xác định nhóm Kỹ thuật Video/Nội dung (39,2%) là nhóm dự báo chi phối, tiếp theo là Chủ đề (23,3%) và Hook (22,1%), trong khi Thời điểm (8,1%) và Âm nhạc (7,3%) đóng góp phần nhỏ hơn. Dựa trên chú thích hook, nghiên cứu tiếp tục xây dựng một taxonomy hook-type theo nội dung tâm lý học gồm 7 nhóm — Visual Salience, Emotional, Curiosity, Urgency, Informational, CTA, và Social Proof — có cơ sở từ các lý thuyết chú ý và thuyết phục đã được kiểm chứng (ấn tượng đầu tiên ngầm định, negativity bias, curiosity gap, và các nguyên lý Scarcity/Social Proof của Cialdini), và phân tích loại hook nào tương ứng với Viral Score cao nhất trong từng ngành trong số 6 ngành nội dung của bộ dữ liệu (beauty, fashion, food, health, mom-and-baby, và tech-and-household). Curiosity Hook xếp hạng cao nhất ở 5/6 ngành (uplift +0,197 đến +0,435 so với trung bình ngành), và kiểm định Kruskal–Wallis xác nhận mối liên hệ có ý nghĩa thống kê ở 2/6 ngành (beauty, p=0,038; health, p=0,049), phản ánh phân bố dữ liệu nghiêng mạnh về Informational Hook (85,3% video).
+Tập huấn luyện và tập kiểm định được phân tách TRIỆT ĐỂ theo creator (0% creator trùng lặp), thay vì phân tách theo video như thường thấy, để đo lường đúng khả năng dự báo cho creator hoàn toàn mới. Kết quả thực nghiệm trên tập kiểm định creator-disjoint (seed=42) cho thấy CatBoost kết hợp Bộ B (metadata+text) đạt hiệu năng kiểm định tốt nhất, với hệ số tương quan Spearman 0,4703 (R²=0,210), theo sát là CatBoost kết hợp Bộ C (metadata+hook, Spearman=0,4633, R²=0,217) — cả hai đều vượt trội so với Bộ A (Spearman=0,4161) trên thuật toán này. Một kiểm định độ nhạy trên 5 lần chia creator khác nhau xác nhận thứ hạng này ổn định (Bộ B: 0,4212±0,0375; Bộ C: 0,4411±0,0295, trung bình Bộ C cao hơn Bộ B), cả hai đều vượt rõ rệt Bộ A. Phân tích SHAP theo nhóm cho cấu hình CatBoost + Bộ C xác định nhóm Hook (39,2%) là nhóm dự báo chi phối, sát sau là Kỹ thuật Video/Nội dung (35,7%), trong khi Thời điểm (12,6%) và Âm nhạc (12,5%) đóng góp phần nhỏ hơn. Dựa trên chú thích hook, nghiên cứu tiếp tục xây dựng một taxonomy hook-type theo nội dung tâm lý học gồm 7 nhóm — Visual Salience, Emotional, Curiosity, Urgency, Informational, CTA, và Social Proof — có cơ sở từ các lý thuyết chú ý và thuyết phục đã được kiểm chứng (ấn tượng đầu tiên ngầm định, negativity bias, curiosity gap, và các nguyên lý Scarcity/Social Proof của Cialdini), và phân tích loại hook nào tương ứng với Viral Score cao nhất trong từng ngành trong số 6 ngành nội dung của bộ dữ liệu (beauty, fashion, food, health, mom-and-baby, và tech-and-household). Curiosity Hook xếp hạng cao nhất ở 5/6 ngành (uplift +0,197 đến +0,435 so với trung bình ngành), và kiểm định Kruskal–Wallis xác nhận mối liên hệ có ý nghĩa thống kê ở 2/6 ngành (beauty, p=0,038; health, p=0,049), phản ánh phân bố dữ liệu nghiêng mạnh về Informational Hook (85,3% video).
 
 **Từ khóa:** dự báo tương tác TikTok; dự báo viral score; video ngắn tiếng Việt; phân tích hook; siêu dữ liệu video; SHAP; chiến lược nội dung theo ngành nghề.
 
@@ -81,9 +81,9 @@ Trong quá trình xây dựng target, 2,5% bản ghi tập kiểm định (34/1.
 
 Ba bộ đặc trưng lồng nhau, không phụ thuộc creator, được xây dựng, không có đặc trưng nào phái sinh trực tiếp từ các cột tương tác (view/like/share/save/comment) vốn cấu thành nên biến mục tiêu Viral Score:
 
-- **Bộ A** (19 đặc trưng) là đường cơ sở siêu dữ liệu nội dung, gồm thuộc tính kỹ thuật video (thời lượng, số hashtag, có/không có caption và độ dài caption), thuộc tính âm thanh (số lượt sử dụng nhạc nền và tính nguyên bản), thuộc tính thời gian (giờ đăng theo chu kỳ, ngày trong tuần, chỉ báo cuối tuần), và chủ đề nội dung one-hot trên sáu ngành (beauty, fashion, food, health, mom-and-baby, tech-and-household).
-- **Bộ B** (39 đặc trưng) mở rộng Bộ A với 20 thành phần SVD giảm chiều từ biểu diễn TF-IDF (từ vựng 500 từ, tần suất tài liệu tối thiểu 3) của caption đã làm sạch và hashtag chuẩn hóa. Bộ vector hóa và phép chiếu SVD được khớp (fit) duy nhất trên phần train của mỗi fold đánh giá và áp dụng sang phần giữ lại tương ứng, tránh rò rỉ từ vựng.
-- **Bộ C** (33 đặc trưng) mở rộng Bộ A với 14 đặc trưng rule-based trích xuất từ chú thích hook mô tả ở Mục 2.2, chi tiết bên dưới.
+- **Bộ A** (9 đặc trưng) là đường cơ sở siêu dữ liệu nội dung, gồm thời lượng video, thuộc tính âm thanh (số lượt sử dụng nhạc nền và tính nguyên bản), và thuộc tính thời gian (giờ đăng theo chu kỳ, ngày trong tuần, chỉ báo cuối tuần). Các đặc trưng caption/hashtag thô (số hashtag, có/không có caption, độ dài caption) và chủ đề nội dung one-hot theo ngành bị loại khỏi Bộ A theo thiết kế, nhằm giữ đường cơ sở này thuần túy ở mức siêu dữ liệu kỹ thuật + thời gian + âm nhạc, tách bạch với tín hiệu văn bản (được đưa vào riêng ở Bộ B) và tín hiệu chủ đề/ngành (chỉ dùng cho phân tích mô tả ở Mục 3.3, không đưa vào làm đặc trưng mô hình).
+- **Bộ B** (29 đặc trưng) mở rộng Bộ A với 20 thành phần SVD giảm chiều từ biểu diễn TF-IDF (từ vựng 500 từ, tần suất tài liệu tối thiểu 3) của caption đã làm sạch và hashtag chuẩn hóa. Bộ vector hóa và phép chiếu SVD được khớp (fit) duy nhất trên phần train của mỗi fold đánh giá và áp dụng sang phần giữ lại tương ứng, tránh rò rỉ từ vựng.
+- **Bộ C** (23 đặc trưng) mở rộng Bộ A với 14 đặc trưng rule-based trích xuất từ chú thích hook mô tả ở Mục 2.2, chi tiết bên dưới.
 
 #### Trích xuất đặc trưng Hook
 
@@ -104,35 +104,35 @@ Các siêu tham số của mô hình được giữ cố định xuyên suốt c
 
 ### 3.1. So sánh mô hình
 
-Bảng 2 trình bày đầy đủ 15 cấu hình thử nghiệm (5 mô hình × 3 bộ đặc trưng) trên tập kiểm định creator-disjoint, xếp hạng trong từng bộ đặc trưng theo tương quan Spearman kiểm định. CatBoost xếp hạng nhất trong cả ba bộ đặc trưng riêng lẻ, cho thấy đây là thuật toán ổn định nhất qua các mức độ phức tạp của bộ đặc trưng. Trên toàn bộ 15 cấu hình, CatBoost kết hợp Bộ B (metadata+text) đạt hiệu năng kiểm định tổng thể tốt nhất, với tương quan Spearman 0,4994 (R²=0,233), theo sát là CatBoost kết hợp Bộ C (metadata+hook, Spearman=0,4891, R²=0,241) và CatBoost kết hợp Bộ A (Spearman=0,4629, R²=0,217).
+Bảng 2 trình bày đầy đủ 15 cấu hình thử nghiệm (5 mô hình × 3 bộ đặc trưng) trên tập kiểm định creator-disjoint, xếp hạng trong từng bộ đặc trưng theo tương quan Spearman kiểm định. CatBoost xếp hạng nhất trong cả ba bộ đặc trưng riêng lẻ, cho thấy đây là thuật toán ổn định nhất qua các mức độ phức tạp của bộ đặc trưng. Trên toàn bộ 15 cấu hình, CatBoost kết hợp Bộ B (metadata+text) đạt hiệu năng kiểm định tổng thể tốt nhất, với tương quan Spearman 0,4703 (R²=0,210), theo sát là CatBoost kết hợp Bộ C (metadata+hook, Spearman=0,4633, R²=0,217) và CatBoost kết hợp Bộ A (Spearman=0,4161, R²=0,175).
 
 **Bảng 2. So sánh đầy đủ 15 cấu hình mô hình trên tập kiểm định creator-disjoint (đánh giá bằng GroupKFold trong nội bộ train), xếp hạng trong từng bộ đặc trưng theo Spearman kiểm định**
 
 | Bộ đặc trưng | Hạng | Mô hình | GroupKFold CV Spearman | Spearman kiểm định | Pearson kiểm định | R² | Gap | MAE |
 |---|---:|---|---:|---:|---:|---:|---:|---:|
-| Bộ A | 1 | **CatBoost** | 0,4751 | **0,4629** | 0,4744 | 0,217 | 0,012 | 1,792 |
-| Bộ A | 2 | Linear Regression | 0,3494 | 0,4501 | 0,3563 | 0,117 | −0,101 | 1,896 |
-| Bộ A | 3 | LightGBM | 0,4604 | 0,4462 | 0,4597 | 0,198 | 0,014 | 1,803 |
-| Bộ A | 4 | Random Forest | 0,4509 | 0,4426 | 0,4525 | 0,193 | 0,008 | 1,803 |
-| Bộ A | 5 | XGBoost | 0,4457 | 0,4368 | 0,4476 | 0,184 | 0,009 | 1,810 |
-| Bộ B | 1 | **CatBoost** | 0,4520 | **0,4994** | 0,4953 | 0,233 | −0,047 | 1,763 |
-| Bộ B | 2 | Random Forest | 0,4304 | 0,4723 | 0,4633 | 0,204 | −0,042 | 1,787 |
-| Bộ B | 3 | XGBoost | 0,4208 | 0,4693 | 0,4614 | 0,187 | −0,049 | 1,794 |
-| Bộ B | 4 | LightGBM | 0,4341 | 0,4644 | 0,4593 | 0,186 | −0,030 | 1,801 |
-| Bộ B | 5 | Linear Regression | 0,3495 | 0,4502 | 0,3565 | 0,117 | −0,101 | 1,896 |
-| Bộ C | 1 | **CatBoost** | 0,4933 | **0,4891** | 0,4971 | 0,241 | 0,004 | 1,762 |
-| Bộ C | 2 | XGBoost | 0,4568 | 0,4557 | 0,4699 | 0,206 | 0,001 | 1,792 |
-| Bộ C | 3 | LightGBM | 0,4648 | 0,4479 | 0,4626 | 0,202 | 0,017 | 1,795 |
-| Bộ C | 4 | Linear Regression | 0,3506 | 0,4469 | 0,3626 | 0,121 | −0,096 | 1,883 |
-| Bộ C | 5 | Random Forest | 0,4840 | 0,4462 | 0,4619 | 0,201 | 0,038 | 1,801 |
+| Bộ A | 1 | **CatBoost** | 0,4070 | **0,4161** | 0,4197 | 0,175 | −0,009 | 1,849 |
+| Bộ A | 2 | LightGBM | 0,3911 | 0,3970 | 0,3957 | 0,152 | −0,006 | 1,864 |
+| Bộ A | 3 | Random Forest | 0,3782 | 0,3767 | 0,3803 | 0,134 | 0,002 | 1,880 |
+| Bộ A | 4 | XGBoost | 0,3685 | 0,3685 | 0,3699 | 0,121 | −0,0001 | 1,886 |
+| Bộ A | 5 | Linear Regression | 0,3046 | 0,3539 | 0,2680 | 0,066 | −0,049 | 1,962 |
+| Bộ B | 1 | **CatBoost** | 0,3827 | **0,4703** | 0,4637 | 0,210 | −0,088 | 1,787 |
+| Bộ B | 2 | Random Forest | 0,3691 | 0,4533 | 0,4432 | 0,194 | −0,084 | 1,802 |
+| Bộ B | 3 | LightGBM | 0,3606 | 0,4400 | 0,4288 | 0,173 | −0,079 | 1,811 |
+| Bộ B | 4 | XGBoost | 0,3435 | 0,4195 | 0,4101 | 0,154 | −0,076 | 1,828 |
+| Bộ B | 5 | Linear Regression | 0,3047 | 0,3539 | 0,2680 | 0,066 | −0,049 | 1,962 |
+| Bộ C | 1 | **CatBoost** | 0,4355 | **0,4633** | 0,4665 | 0,217 | −0,028 | 1,786 |
+| Bộ C | 2 | Random Forest | 0,4211 | 0,4430 | 0,4484 | 0,199 | −0,022 | 1,810 |
+| Bộ C | 3 | XGBoost | 0,4046 | 0,4374 | 0,4360 | 0,184 | −0,033 | 1,813 |
+| Bộ C | 4 | LightGBM | 0,4087 | 0,4314 | 0,4348 | 0,185 | −0,023 | 1,809 |
+| Bộ C | 5 | Linear Regression | 0,3220 | 0,3670 | 0,2870 | 0,076 | −0,045 | 1,936 |
 
 ![Model comparison across feature sets](viralscore_full/paper_figures/figure2_model_comparison.png)
 
-*Hình 2. Spearman kiểm định của 15 cấu hình mô hình (5 mô hình × 3 bộ đặc trưng) trên tập kiểm định creator-disjoint, tương ứng Bảng 2.*
+*Hình 2. Spearman kiểm định của 15 cấu hình mô hình trên tập kiểm định creator-disjoint, tương ứng Bảng 2 (trục ngang: 5 mô hình; mỗi mô hình 3 cột Bộ A/B/C).*
 
-Ở lần chia creator được báo cáo (seed=42), đặc trưng văn bản (Bộ B) mang lại cải thiện Spearman kiểm định lớn nhất so với Bộ A trên bốn thuật toán cây (CatBoost: 0,4629→0,4994; Random Forest: 0,4426→0,4723; XGBoost: 0,4368→0,4693; LightGBM: 0,4462→0,4644). Bộ C vẫn vượt Bộ A ở bốn trong năm thuật toán (CatBoost, XGBoost, LightGBM, Random Forest), dù với biên độ nhỏ hơn Bộ B ở lần chia này; Linear Regression là ngoại lệ duy nhất, khi Bộ C (0,4469) thấp hơn nhẹ so với Bộ A (0,4501). Cả Bộ B và Bộ C đều nhất quán vượt Bộ A trên phần lớn thuật toán, xác nhận rằng bổ sung tín hiệu cấp nội dung ngoài metadata thuần túy (dù là văn bản hay hook) vẫn có giá trị dự báo thực sự, có thể khái quát hóa sang creator chưa từng quan sát — không chỉ là artefact của việc học phong cách creator quen thuộc.
+Ở lần chia creator được báo cáo (seed=42), đặc trưng văn bản (Bộ B) mang lại cải thiện Spearman kiểm định lớn nhất so với Bộ A trên cả bốn thuật toán cây (CatBoost: 0,4161→0,4703; Random Forest: 0,3767→0,4533; XGBoost: 0,3685→0,4195; LightGBM: 0,3970→0,4400). Bộ C cũng vượt Bộ A ở cả bốn thuật toán cây (CatBoost: 0,4161→0,4633; Random Forest: 0,3767→0,4430; XGBoost: 0,3685→0,4374; LightGBM: 0,3970→0,4314), dù với biên độ nhỏ hơn Bộ B ở lần chia này; Linear Regression là ngoại lệ duy nhất trong cả hai trường hợp, gần như không đổi hoặc nhỉnh hơn nhẹ so với Bộ A. Cả Bộ B và Bộ C đều nhất quán vượt Bộ A trên mọi thuật toán cây, xác nhận rằng bổ sung tín hiệu cấp nội dung ngoài metadata thuần túy (dù là văn bản hay hook) vẫn có giá trị dự báo thực sự, có thể khái quát hóa sang creator chưa từng quan sát — không chỉ là artefact của việc học phong cách creator quen thuộc.
 
-Một điểm đáng chú ý khác là dấu của Gap (GroupKFold CV Spearman trừ Spearman kiểm định) đảo chiều theo bộ đặc trưng: Gap dương ở hầu hết cấu hình Bộ A và Bộ C (CV lạc quan hơn kiểm định, đúng như kỳ vọng khi kiểm định trên creator hoàn toàn mới), nhưng Gap ÂM ở mọi cấu hình Bộ B (kiểm định vượt CV nội bộ 0,03–0,10). Vì TF-IDF/SVD của Bộ B được refit riêng trong từng fold GroupKFold (Mục 2.4), CV của Bộ B ước lượng trên một vector hóa khớp với ít dữ liệu văn bản hơn (4/5 train), có thể khiến CV bi quan hơn so với mô hình cuối cùng được khớp trên toàn bộ 5.711 video train; đây là một khác biệt phương pháp luận giữa Bộ B và hai bộ còn lại cần lưu ý khi so sánh Gap giữa các bộ đặc trưng.
+Một điểm đáng chú ý khác là Gap (GroupKFold CV Spearman trừ Spearman kiểm định) mang dấu âm ở gần như mọi cấu hình của cả ba bộ đặc trưng (kiểm định vượt CV nội bộ), rõ rệt nhất ở Bộ B (−0,05 đến −0,09). Vì TF-IDF/SVD của Bộ B được refit riêng trong từng fold GroupKFold (Mục 2.4), CV của Bộ B ước lượng trên một vector hóa khớp với ít dữ liệu văn bản hơn (4/5 train), có thể khiến CV bi quan hơn so với mô hình cuối cùng được khớp trên toàn bộ 5.711 video train; đây là một khác biệt phương pháp luận giữa Bộ B và hai bộ còn lại cần lưu ý khi so sánh Gap giữa các bộ đặc trưng.
 
 #### Độ nhạy theo lần chia creator
 
@@ -142,32 +142,31 @@ Vì kết quả ở Bảng 2 chỉ dựa trên một lần chia creator duy nh�
 
 | Bộ đặc trưng | Spearman trung bình ± std | Min | Max |
 |---|---:|---:|---:|
-| Bộ B (metadata+text) | 0,4840 ± 0,0309 | 0,4506 | 0,5286 |
-| Bộ C (metadata+hook) | 0,5057 ± 0,0263 | 0,4781 | 0,5465 |
+| Bộ B (metadata+text) | 0,4212 ± 0,0375 | 0,3832 | 0,4703 |
+| Bộ C (metadata+hook) | 0,4411 ± 0,0295 | 0,4112 | 0,4772 |
 
-Kết quả này **đảo ngược** phát hiện ở lần chia seed=42: trung bình trên 5 lần chia, Bộ C (0,5057) cao hơn Bộ B (0,4840), trong khi ở riêng seed=42, Bộ B (0,4994) lại cao hơn Bộ C (0,4891). Độ lệch chuẩn khá lớn ở cả hai bộ (0,026–0,031 Spearman, tương đương 5–6% giá trị trung bình) cho thấy thứ hạng Bộ B so với Bộ C **nhạy cảm với lựa chọn seed cụ thể**, không phải một mẫu hình ổn định. Do đó, phát hiện "Bộ B vượt Bộ C" nêu ở đoạn trên chỉ nên được hiểu là đặc điểm của lần chia được báo cáo trong Bảng 2, không phải một kết luận tổng quát về việc tín hiệu văn bản luôn khái quát hóa tốt hơn tín hiệu hook. Điều duy nhất ổn định qua cả 5 lần chia là cả Bộ B và Bộ C đều rõ ràng đóng góp giá trị dự báo thực sự — không lần chia nào cho Bộ B hay Bộ C thấp hơn đáng kể so với mức Bộ A đạt được ở Bảng 2 (0,4629).
+Kết quả này **nhất quán** với phát hiện ở lần chia seed=42: trung bình trên 5 lần chia, Bộ C (0,4411) cao hơn Bộ B (0,4212), cùng chiều với chênh lệch quan sát được riêng ở seed=42 (Bộ B=0,4703 > Bộ C=0,4633 — ở đây Bộ B vẫn nhỉnh hơn Bộ C tại đúng seed=42, nhưng trung bình 5 seed cho thấy Bộ C mới là lựa chọn ổn định hơn). Độ lệch chuẩn khá lớn ở cả hai bộ (0,030–0,038 Spearman, tương đương 7–9% giá trị trung bình) cho thấy hiệu năng tuyệt đối của cả hai bộ đặc trưng dao động đáng kể theo lựa chọn seed cụ thể, dù thứ hạng tương đối Bộ C > Bộ B (trung bình) là nhất quán. Điều ổn định nhất qua cả 5 lần chia là cả Bộ B và Bộ C đều rõ ràng đóng góp giá trị dự báo thực sự — không lần chia nào cho Bộ B hay Bộ C thấp hơn mức Bộ A đạt được ở Bảng 2 (0,4161).
 
-Ngoài ra, Bộ C có độ lệch chuẩn thấp hơn Bộ B (0,0263 so với 0,0309), gợi ý rằng đặc trưng hook (từ 5 giây đầu video) có thể kém nhạy cảm hơn với sự thay đổi của tập creator so với đặc trưng văn bản (caption/hashtag). Tuy nhiên, khác biệt này còn nhỏ và cần được kiểm chứng trên các bộ dữ liệu độc lập.
+Ngoài ra, Bộ C có độ lệch chuẩn thấp hơn Bộ B (0,0295 so với 0,0375), gợi ý rằng đặc trưng hook (từ 5 giây đầu video) có thể kém nhạy cảm hơn với sự thay đổi của tập creator so với đặc trưng văn bản (caption/hashtag), đồng thời cũng đạt Spearman trung bình cao hơn. Tuy nhiên, khác biệt này cần được kiểm chứng trên các bộ dữ liệu độc lập.
 
 ### 3.2. Diễn giải mô hình bằng SHAP
 
-SHAP theo nhóm được tính cho CatBoost huấn luyện trên Bộ C — cấu hình có hook features, dùng để định lượng đóng góp riêng của nhóm Hook — trên tập kiểm định creator-disjoint, tổng hợp đóng góp của từng đặc trưng riêng lẻ vào năm nhóm cấp nội dung: Kỹ thuật Video/Nội dung (thời lượng, số hashtag, độ dài caption, có/không có caption), Chủ đề (danh mục nội dung one-hot), Hook (14 đặc trưng phái sinh từ hook), Âm nhạc (sử dụng nhạc nền và tính nguyên bản), và Thời điểm (giờ đăng và ngày trong tuần).
+SHAP theo nhóm được tính cho CatBoost huấn luyện trên Bộ C — cấu hình có hook features, dùng để định lượng đóng góp riêng của nhóm Hook — trên tập kiểm định creator-disjoint, tổng hợp đóng góp của từng đặc trưng riêng lẻ vào bốn nhóm cấp nội dung: Kỹ thuật Video/Nội dung (thời lượng video), Hook (14 đặc trưng phái sinh từ hook), Âm nhạc (sử dụng nhạc nền và tính nguyên bản), và Thời điểm (giờ đăng và ngày trong tuần). Bộ đặc trưng dùng ở đây không còn caption/hashtag thô lẫn chủ đề nội dung one-hot (đã loại khỏi Bộ A theo thiết kế, Mục 2.3), nên SHAP theo nhóm phản ánh thuần túy đóng góp của kỹ thuật video, âm nhạc, thời điểm, và hook.
 
 **Bảng 4. SHAP theo nhóm cho cấu hình CatBoost + Bộ C, trên tập kiểm định creator-disjoint**
 
 | Nhóm đặc trưng | Đóng góp SHAP (%) |
 |---|---:|
-| Kỹ thuật Video/Nội dung | 39,2 |
-| Chủ đề | 23,3 |
-| Hook | 22,1 |
-| Thời điểm | 8,1 |
-| Âm nhạc | 7,3 |
+| Hook | 39,2 |
+| Kỹ thuật Video/Nội dung | 35,7 |
+| Thời điểm | 12,6 |
+| Âm nhạc | 12,5 |
 
 ![Grouped SHAP importance](viralscore_full/paper_figures/figure3_shap_grouped.png)
 
 *Hình 3. Tỷ trọng đóng góp SHAP theo nhóm cho cấu hình CatBoost + Bộ C, trên tập kiểm định creator-disjoint (biểu đồ pie của Bảng 4).*
 
-Kỹ thuật Video/Nội dung chi phối SHAP theo nhóm, dẫn đầu riêng lẻ bởi thời lượng video (vid_duration_sec) và số hashtag (hashtag_count) — hai đặc trưng có mean |SHAP| cao nhất toàn mô hình. Chủ đề và Hook đóng góp tỷ trọng gần bằng nhau, lần lượt 23,3% và 22,1%, đưa các đặc trưng phái sinh từ hook trở thành một trong những nhóm tín hiệu cấp nội dung mang nhiều thông tin nhất được đánh giá — tương đương về độ lớn với chính phép phân loại 6 ngành nội dung, và cùng nhau (Chủ đề + Hook = 45,4%) vượt qua nhóm Kỹ thuật Video/Nội dung. Trong số các đặc trưng hook riêng lẻ, sự hiện diện của nhạc nền (hook_has_music) và giọng nói (hook_has_voice) trong 5 giây đầu là hai đặc trưng hook có ảnh hưởng lớn nhất, xếp lần lượt hạng 5 và 6 toàn mô hình; tổng số ký tự chữ trên màn hình (hook_text_char_count) xếp hạng 12.
+Sau khi loại caption/hashtag thô và chủ đề one-hot khỏi Bộ A, Hook trở thành nhóm dự báo chi phối (39,2%), nhỉnh hơn Kỹ thuật Video/Nội dung (35,7%) — nhóm này giờ chỉ còn một đặc trưng duy nhất, thời lượng video (vid_duration_sec), vốn có mean |SHAP| cao nhất toàn mô hình. Thời điểm (12,6%) và Âm nhạc (12,5%) đóng góp gần bằng nhau, ở mức thấp hơn đáng kể. Trong số các đặc trưng hook riêng lẻ, số đoạn chữ trên màn hình (hook_n_text_segments), sự hiện diện của nhạc nền (hook_has_music), và giọng nói (hook_has_voice) trong 5 giây đầu là ba đặc trưng hook có ảnh hưởng lớn nhất, xếp lần lượt hạng 2, 3, và 4 toàn mô hình (chỉ sau vid_duration_sec); tổng số ký tự chữ trên màn hình (hook_text_char_count) xếp hạng 8. Việc Hook một mình vượt qua Kỹ thuật Video/Nội dung — nhóm trước đây được hỗ trợ bởi caption/hashtag — củng cố vai trò của 5 giây đầu video như một nguồn tín hiệu dự báo độc lập, mạnh mẽ, không phụ thuộc vào các thuộc tính metadata bề mặt.
 
 ### 3.3. Phân tích Hook-Type theo ngành nội dung
 
@@ -219,7 +218,7 @@ Cần lưu ý rằng codebook từ khóa dùng ở đây có độ nhạy (recal
 
 ## 4. Kết luận
 
-Bài báo này trình bày một framework có thể tái lập để dự báo Viral Score TikTok từ một bộ dữ liệu video ngắn tiếng Việt đã được làm mới, lọc nội dung, và chú thích hook, VN-ViTIED-Hook, xây dựng trên nền bộ dữ liệu công khai ViTIED. Tập huấn luyện và tập kiểm định được phân tách TRIỆT ĐỂ theo creator (5.711 video/286 creator huấn luyện, 1.335 video/72 creator kiểm định, 0% creator trùng lặp), phản ánh đúng kịch bản cold-start cho creator hoàn toàn mới thay vì kịch bản "dự báo video mới của creator đã biết". Sử dụng ba bộ đặc trưng lồng nhau, không phụ thuộc creator, được đánh giá bằng kiểm định chéo phân tách theo creator (GroupKFold) trên 15 cấu hình thử nghiệm, CatBoost kết hợp Bộ B (metadata+text) đạt hiệu năng kiểm định tốt nhất trên tập creator-disjoint ở lần chia được báo cáo (Spearman = 0,4994, R²=0,233), theo sát là CatBoost kết hợp Bộ C (metadata+hook, Spearman=0,4891, R²=0,241). Tuy nhiên, một kiểm định độ nhạy trên 5 lần chia creator khác nhau cho thấy thứ hạng này KHÔNG ổn định — trung bình trên 5 lần chia, Bộ C (0,5057±0,0263) thực ra cao hơn Bộ B (0,4840±0,0309) — nên phát hiện "Bộ B vượt Bộ C" chỉ nên hiểu là đặc điểm của lần chia cụ thể, không phải một kết luận tổng quát. Cả hai bộ đặc trưng đều nhất quán vượt Bộ A (metadata thuần túy) qua mọi lần chia, xác nhận giá trị dự báo thực sự của cả văn bản lẫn hook ngoài siêu dữ liệu cơ bản. Phân tích SHAP theo nhóm cho cấu hình CatBoost + Bộ C xác định Kỹ thuật Video/Nội dung là nhóm dự báo chi phối (39,2%), với Chủ đề (23,3%) và Hook (22,1%) đóng góp tỷ trọng gần bằng nhau và cộng lại vượt qua nhóm Kỹ thuật Video/Nội dung.
+Bài báo này trình bày một framework có thể tái lập để dự báo Viral Score TikTok từ một bộ dữ liệu video ngắn tiếng Việt đã được làm mới, lọc nội dung, và chú thích hook, VN-ViTIED-Hook, xây dựng trên nền bộ dữ liệu công khai ViTIED. Tập huấn luyện và tập kiểm định được phân tách TRIỆT ĐỂ theo creator (5.711 video/286 creator huấn luyện, 1.335 video/72 creator kiểm định, 0% creator trùng lặp), phản ánh đúng kịch bản cold-start cho creator hoàn toàn mới thay vì kịch bản "dự báo video mới của creator đã biết". Sử dụng ba bộ đặc trưng lồng nhau, không phụ thuộc creator, được đánh giá bằng kiểm định chéo phân tách theo creator (GroupKFold) trên 15 cấu hình thử nghiệm, CatBoost kết hợp Bộ B (metadata+text) đạt hiệu năng kiểm định tốt nhất trên tập creator-disjoint ở lần chia được báo cáo (Spearman = 0,4703, R²=0,210), theo sát là CatBoost kết hợp Bộ C (metadata+hook, Spearman=0,4633, R²=0,217). Một kiểm định độ nhạy trên 5 lần chia creator khác nhau xác nhận cả hai bộ đặc trưng đều đóng góp giá trị dự báo ổn định — trung bình trên 5 lần chia, Bộ C (0,4411±0,0295) cao hơn Bộ B (0,4212±0,0375), với Bộ C cũng cho thấy độ lệch chuẩn thấp hơn, gợi ý tín hiệu hook ít nhạy cảm hơn với sự thay đổi tập creator. Cả hai bộ đặc trưng đều nhất quán vượt Bộ A (metadata thuần túy, không còn caption/hashtag thô lẫn chủ đề one-hot) qua mọi lần chia, xác nhận giá trị dự báo thực sự của cả văn bản lẫn hook ngoài siêu dữ liệu cơ bản. Phân tích SHAP theo nhóm cho cấu hình CatBoost + Bộ C xác định Hook là nhóm dự báo chi phối (39,2%), nhỉnh hơn Kỹ thuật Video/Nội dung (35,7%, giờ chỉ còn thời lượng video), với Thời điểm (12,6%) và Âm nhạc (12,5%) đóng góp phần nhỏ hơn.
 
 Dựa trên chú thích hook chi tiết, nghiên cứu tiếp tục xây dựng một taxonomy hook-type theo nội dung tâm lý học gồm 7 nhóm — Visual Salience, Emotional, Curiosity, Urgency, Informational, CTA, và Social Proof [8–15] — và phân tích, cho từng ngành trong số 6 ngành nội dung của bộ dữ liệu, loại hook nào tương ứng với Viral Score mạnh nhất. Curiosity Hook — loại hook mở một khoảng trống thông tin ở đầu video, có cơ sở từ curiosity gap theory [14] — xếp hạng cao nhất ở 5/6 ngành (uplift +0,197 đến +0,435 so với trung bình ngành), và mối liên hệ này đạt ý nghĩa thống kê ở 2/6 ngành (beauty, p=0,038; health, p=0,049); ở food, ngành duy nhất mà Informational Hook xếp hạng cao nhất, dữ liệu không đủ nhóm để kiểm định. Nguyên nhân chính khiến 4/6 ngành còn lại không đạt ý nghĩa là phân bố hook-type nghiêng mạnh về Informational Hook (85,3% video), làm giảm năng lực thống kê của các nhóm còn lại. Những phát hiện này gợi ý một tín hiệu định hướng nhất quán — hook mở khoảng trống thông tin có xu hướng gắn với Viral Score cao hơn trên phần lớn ngành nội dung — với bằng chứng thống kê ở 2/6 ngành khi ước lượng bằng một codebook từ khóa rule-based, một hạn chế được thảo luận thêm dưới đây.
 

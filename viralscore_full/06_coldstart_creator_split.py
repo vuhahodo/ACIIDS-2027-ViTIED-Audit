@@ -30,7 +30,6 @@ mo rong sang cac cau hinh khac bang cach doi MODELS_TO_RUN / FEATURE_SETS_TO_RUN
 import pandas as pd
 import numpy as np
 import json
-import ast
 import warnings
 warnings.filterwarnings('ignore')
 
@@ -88,23 +87,10 @@ def finalize_viral_score(df, share_impute_value, winsor_cap=None, fit_winsor=Fal
     return df, winsor_cap
 
 
-def first_topic(x):
-    try:
-        val = ast.literal_eval(x)
-        if isinstance(val, list) and len(val) > 0:
-            return val[0].lower()
-    except Exception:
-        pass
-    return 'unknown'
-
-
 def build_feature_set_a(df):
     df = df.copy()
     feats = pd.DataFrame(index=df.index)
     feats['vid_duration_sec'] = pd.to_numeric(df['vid_duration_sec'], errors='coerce')
-    feats['hashtag_count'] = pd.to_numeric(df['hashtag_count'], errors='coerce').fillna(0)
-    feats['has_caption'] = df['vid_caption'].notna().astype(int)
-    feats['caption_len'] = df['vid_caption'].fillna('').apply(len)
     feats['music_nused'] = pd.to_numeric(df['music_nused'], errors='coerce')
     feats['log_music_nused'] = np.log1p(feats['music_nused'])
     feats['music_originality'] = df['music_originality'].map({True: 1, False: 0, 'True': 1, 'False': 0}).fillna(0)
@@ -114,9 +100,6 @@ def build_feature_set_a(df):
     feats['is_weekend'] = feats['post_day_num'].isin([5, 6]).astype(int)
     feats['post_hour_sin'] = np.sin(2 * np.pi * feats['post_hour'] / 24)
     feats['post_hour_cos'] = np.cos(2 * np.pi * feats['post_hour'] / 24)
-    topics = df['topic'].apply(first_topic)
-    topic_dummies = pd.get_dummies(topics, prefix='topic')
-    feats = pd.concat([feats, topic_dummies], axis=1)
     return feats
 
 
