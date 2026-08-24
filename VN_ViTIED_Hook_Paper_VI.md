@@ -12,7 +12,7 @@ Dự báo tiềm năng tương tác của video ngắn dựa trên nội dung c�
 
 Ba bộ đặc trưng lồng nhau, không phụ thuộc creator, được thiết kế để tách bạch đóng góp dự báo của từng nguồn thông tin cấp nội dung: Bộ A gồm siêu dữ liệu video, thời điểm đăng, và đặc trưng âm thanh; Bộ B mở rộng Bộ A với biểu diễn TF-IDF/SVD của caption và hashtag; Bộ C mở rộng thêm 14 đặc trưng rule-based trích xuất từ 5 giây đầu video. Năm mô hình học máy — Random Forest, XGBoost, LightGBM, CatBoost, và Linear Regression — được đánh giá trên cả ba bộ đặc trưng (tổng cộng 15 cấu hình thử nghiệm) bằng kiểm định chéo phân tách theo creator (GroupKFold) nhằm tránh rò rỉ thông tin ở cấp độ creator.
 
-Kết quả thực nghiệm trên tập kiểm định cho thấy CatBoost kết hợp Bộ C đạt hiệu năng tốt nhất, với hệ số tương quan Spearman trên tập kiểm định là 0,5326 (R²=0,251), vượt trội nhất quán so với Bộ A trên cả năm thuật toán học máy. Phân tích SHAP theo nhóm xác định nhóm Kỹ thuật Video/Nội dung (36,9%) là nhóm dự báo chi phối, tiếp theo là Chủ đề (19,0%) và Hook (18,0%), trong khi Âm nhạc (15,7%) và Thời điểm (10,4%) đóng góp phần nhỏ hơn. Dựa trên chú thích hook, nghiên cứu tiếp tục xây dựng một taxonomy hook-type có cơ sở từ codebook về shot scale của Ling và cộng sự (WebSci 2022), và phân tích loại hook nào tương ứng với Viral Score cao nhất trong từng ngành trong số 6 ngành nội dung của bộ dữ liệu (beauty, fashion, food, health, mom-and-baby, và tech-and-household). Kiểm định Kruskal–Wallis xác nhận mối liên hệ có ý nghĩa thống kê giữa hook-type và Viral Score ở 4/6 ngành, trong đó tổ hợp cỡ cảnh close-up/medium kết hợp có lời thoại cho kết quả tốt nhất ở beauty, health, mom-and-baby, và food.
+Tập huấn luyện và tập kiểm định được phân tách TRIỆT ĐỂ theo creator (0% creator trùng lặp), thay vì phân tách theo video như thường thấy, để đo lường đúng khả năng dự báo cho creator hoàn toàn mới. Kết quả thực nghiệm trên tập kiểm định creator-disjoint cho thấy CatBoost kết hợp Bộ B (metadata+text) đạt hiệu năng kiểm định tốt nhất, với hệ số tương quan Spearman 0,4994 (R²=0,233), theo sát là CatBoost kết hợp Bộ C (metadata+hook, Spearman=0,4891, R²=0,241) — cả hai đều vượt trội so với Bộ A (Spearman=0,4629) trên thuật toán này. Phân tích SHAP theo nhóm cho cấu hình CatBoost + Bộ C xác định nhóm Kỹ thuật Video/Nội dung (39,2%) là nhóm dự báo chi phối, tiếp theo là Chủ đề (23,3%) và Hook (22,1%), trong khi Thời điểm (8,1%) và Âm nhạc (7,3%) đóng góp phần nhỏ hơn. Dựa trên chú thích hook, nghiên cứu tiếp tục xây dựng một taxonomy hook-type theo nội dung tâm lý học gồm 7 nhóm — Visual Salience, Emotional, Curiosity, Urgency, Informational, CTA, và Social Proof — có cơ sở từ các lý thuyết chú ý và thuyết phục đã được kiểm chứng (ấn tượng đầu tiên ngầm định, negativity bias, curiosity gap, và các nguyên lý Scarcity/Social Proof của Cialdini), và phân tích loại hook nào tương ứng với Viral Score cao nhất trong từng ngành trong số 6 ngành nội dung của bộ dữ liệu (beauty, fashion, food, health, mom-and-baby, và tech-and-household). Curiosity Hook xếp hạng cao nhất ở 5/6 ngành (uplift +0,197 đến +0,435 so với trung bình ngành), và kiểm định Kruskal–Wallis xác nhận mối liên hệ có ý nghĩa thống kê ở 2/6 ngành (beauty, p=0,038; health, p=0,049), phản ánh phân bố dữ liệu nghiêng mạnh về Informational Hook (85,3% video).
 
 **Từ khóa:** dự báo tương tác TikTok; dự báo viral score; video ngắn tiếng Việt; phân tích hook; siêu dữ liệu video; SHAP; chiến lược nội dung theo ngành nghề.
 
@@ -24,14 +24,14 @@ Dự báo mức độ phổ biến của nội dung mạng xã hội đã đư�
 
 Vài giây đầu tiên của video ngắn, thường gọi là "hook", đã được cả nhà sáng tạo và hướng dẫn nền tảng công nhận không chính thức là yếu tố then chốt để giữ chân sự chú ý của người xem trước khi thuật toán đề xuất đánh giá tín hiệu tỷ lệ xem hết. Tuy nhiên, phân tích có hệ thống, theo từng ngành nội dung cụ thể, về loại hook nào hiệu quả nhất vẫn còn hạn chế, một phần vì các bộ dữ liệu quy mô lớn có chú thích hook chi tiết theo từng giây chưa phổ biến rộng rãi, và càng hiếm hơn đối với nội dung video ngắn tiếng Việt cụ thể.
 
-Nghiên cứu này giải quyết khoảng trống đó bằng VN-ViTIED-Hook, một bộ dữ liệu video ngắn tiếng Việt được xây dựng trên nền bộ dữ liệu công khai ViTIED [7]. ViTIED ban đầu được thu thập từ hơn 400 tài khoản KOL/KOC Việt Nam đã xác minh, thuộc sáu danh mục nội dung. Đối với nghiên cứu này, bộ dữ liệu được làm mới để phản ánh khả năng truy cập nội dung tính đến năm 2026 bằng cách loại bỏ các video có trang nguồn không còn truy cập được, lọc nội dung tiêu cực hoặc có hại bằng mô hình đa phương thức Seedance 2.0, và được bổ sung chú thích đa phương thức chi tiết theo từng giây cho 5 giây đầu mỗi video, bao gồm bằng chứng được xác minh độc lập về hình ảnh, chữ trên màn hình, lời thoại, và âm thanh. Chú thích cấp hook này cho phép cả (i) kỹ thuật đặc trưng hook rule-based cho dự báo Viral Score và (ii) một taxonomy hook-type, có cơ sở từ nghiên cứu trước đây về shot scale trong khả năng lan truyền TikTok [6], cho phân tích chiến lược nội dung theo ngành.
+Nghiên cứu này giải quyết khoảng trống đó bằng VN-ViTIED-Hook, một bộ dữ liệu video ngắn tiếng Việt được xây dựng trên nền bộ dữ liệu công khai ViTIED [7]. ViTIED ban đầu được thu thập từ hơn 400 tài khoản KOL/KOC Việt Nam đã xác minh, thuộc sáu danh mục nội dung. Đối với nghiên cứu này, bộ dữ liệu được làm mới để phản ánh khả năng truy cập nội dung tính đến năm 2026 bằng cách loại bỏ các video có trang nguồn không còn truy cập được, lọc nội dung tiêu cực hoặc có hại bằng mô hình đa phương thức Seedance 2.0, và được bổ sung chú thích đa phương thức chi tiết theo từng giây cho 5 giây đầu mỗi video, bao gồm bằng chứng được xác minh độc lập về hình ảnh, chữ trên màn hình, lời thoại, và âm thanh. Chú thích cấp hook này cho phép cả (i) kỹ thuật đặc trưng hook rule-based cho dự báo Viral Score và (ii) một taxonomy hook-type theo nội dung tâm lý học, có cơ sở từ các lý thuyết về ấn tượng đầu tiên, chú ý, và thuyết phục [8–14], cho phân tích chiến lược nội dung theo ngành.
 
 Đóng góp chính của bài báo gồm:
 
 - Giới thiệu VN-ViTIED-Hook, bộ dữ liệu TikTok tiếng Việt đã làm mới và lọc nội dung, được bổ sung chú thích đa phương thức chi tiết theo từng giây cho 5 giây đầu mỗi video.
 - Xây dựng một framework có thể tái lập để dự báo Viral Score TikTok từ đặc trưng cấp nội dung, không phụ thuộc creator, bao gồm một pipeline trích xuất đặc trưng hook an toàn chống rò rỉ, chuẩn hóa các schema JSON chú thích không đồng nhất.
-- Thực hiện so sánh có kiểm soát của năm mô hình học máy trên ba bộ đặc trưng lồng nhau, không phụ thuộc creator (tổng 15 cấu hình), được đánh giá bằng kiểm định chéo phân tách theo creator (GroupKFold) nhằm tránh rò rỉ ở cấp creator, và diễn giải hành vi mô hình bằng SHAP theo nhóm.
-- Xây dựng một taxonomy hook-type có cơ sở từ codebook về shot scale của Ling và cộng sự [6], và phân tích, cho từng ngành trong số 6 ngành nội dung của bộ dữ liệu, loại hook nào tương ứng với Viral Score mạnh nhất, cung cấp hướng dẫn chiến lược nội dung theo ngành có cơ sở kiểm định thống kê.
+- Thực hiện so sánh có kiểm soát của năm mô hình học máy trên ba bộ đặc trưng lồng nhau, không phụ thuộc creator (tổng 15 cấu hình), được đánh giá trên một tập kiểm định phân tách TRIỆT ĐỂ theo creator (0% creator trùng lặp giữa huấn luyện và kiểm định) kết hợp kiểm định chéo phân tách theo creator (GroupKFold) trong nội bộ huấn luyện, phản ánh đúng kịch bản cold-start cho creator hoàn toàn mới, và diễn giải hành vi mô hình bằng SHAP theo nhóm.
+- Xây dựng một taxonomy hook-type theo nội dung tâm lý học gồm 7 nhóm (Visual Salience, Emotional, Curiosity, Urgency, Informational, CTA, Social Proof), có cơ sở từ lý thuyết ấn tượng đầu tiên, curiosity gap, negativity bias, và các nguyên lý thuyết phục của Cialdini [8–14], và phân tích, cho từng ngành trong số 6 ngành nội dung của bộ dữ liệu, loại hook nào tương ứng với Viral Score mạnh nhất, cung cấp hướng dẫn chiến lược nội dung theo ngành có cơ sở kiểm định thống kê.
 
 Phần còn lại của bài báo được tổ chức như sau. Mục 2 mô tả phương pháp luận đề xuất, bao gồm xây dựng bộ dữ liệu, định nghĩa Viral Score, kỹ thuật đặc trưng, và giao thức đánh giá. Mục 3 trình bày kết quả thực nghiệm, bao gồm so sánh đầy đủ 15 cấu hình mô hình, diễn giải bằng SHAP, và phân tích hook-type theo ngành. Cuối cùng, Mục 4 kết luận bài báo và thảo luận hướng nghiên cứu tương lai.
 
@@ -47,21 +47,23 @@ Framework đề xuất gồm sáu giai đoạn: (1) làm mới bộ dữ liệu 
 
 ### 2.2. Bộ dữ liệu: VN-ViTIED-Hook
 
-Nghiên cứu này xây dựng trên bộ dữ liệu công khai ViTIED [7], một corpus tương tác nhà ảnh hưởng TikTok tiếng Việt thu thập từ hơn 400 tài khoản KOL/KOC đã xác minh, thuộc sáu danh mục nội dung: beauty, fashion, food, health, mom-and-baby, và tech-and-household. Để xây dựng VN-ViTIED-Hook, ba giai đoạn xử lý bổ sung được áp dụng lên các snapshot ViTIED gốc:
+Nghiên cứu này xây dựng trên bộ dữ liệu công khai ViTIED [7], một corpus tương tác nhà ảnh hưởng TikTok tiếng Việt thu thập từ hơn 400 tài khoản KOL/KOC đã xác minh, thuộc sáu danh mục nội dung: beauty, fashion, food, health, mom-and-baby, và tech-and-household. Snapshot ViTIED gốc dùng làm điểm xuất phát cho nghiên cứu này gồm 9.114 video. Để xây dựng VN-ViTIED-Hook, hai giai đoạn xử lý bổ sung được áp dụng tuần tự lên snapshot gốc này:
 
-1. **Làm mới khả năng truy cập.** Các video có trang nguồn không còn truy cập được tính đến năm 2026 bị loại bỏ, vì số liệu tương tác của nội dung đã bị xóa hoặc không thể truy cập không thể xác minh được so với nền tảng thực tế.
-2. **Lọc an toàn nội dung.** Mô hình đa phương thức Seedance 2.0 được sử dụng để sàng lọc và loại bỏ các video chứa nội dung tiêu cực, có hại, hoặc không phù hợp khác, đảm bảo bộ dữ liệu phù hợp cho phân tích học thuật.
-3. **Chú thích hook.** 5 giây đầu tiên của mỗi video còn lại được phân tích bởi một pipeline chú thích đa phương thức dựa trên LLM, sử dụng một prompt có cấu trúc đánh giá độc lập bốn phương thức — hình ảnh, chữ trên màn hình, lời thoại, và âm thanh — qua năm khoảng một giây (`0-1` đến `4-5`). Prompt chú thích áp đặt kỷ luật bằng chứng nghiêm ngặt: các phương thức được phân tích độc lập với nhau (ví dụ: không suy luận lời thoại từ chuyển động môi, và không suy luận âm thanh chỉ vì nguyên nhân hình ảnh khả dĩ của nó hiện diện), các trường không chắc chắn được để `null` thay vì đoán, và mỗi khoảng giây được chấm điểm theo một schema JSON cố định, đầy đủ, bao gồm chủ thể, vật thể, hành động, bối cảnh, cỡ cảnh, chuyển động camera, vị trí và nội dung chữ trên màn hình, lời thoại đã phiên âm kèm mức độ rõ ràng, và các mô tả âm thanh gồm sự hiện diện của giọng nói, nhạc, hiệu ứng âm thanh, và âm thanh môi trường.
+1. **Làm mới khả năng truy cập.** Các video có trang nguồn không còn truy cập được tính đến năm 2026 bị loại bỏ, vì số liệu tương tác của nội dung đã bị xóa hoặc không thể truy cập không thể xác minh được so với nền tảng thực tế. Bước này loại 1.345 video (14,8% của 9.114 video gốc), còn lại 7.769 video đưa vào bước 2.
+2. **Chú thích hook và lọc nội dung tiêu cực.** 5 giây đầu tiên của mỗi video còn lại (7.769 video) được phân tích bởi một pipeline chú thích đa phương thức dựa trên mô hình Seedance 2.0 Mini (`seed-2-0-mini-260428`), sử dụng một prompt có cấu trúc đánh giá độc lập bốn phương thức — hình ảnh, chữ trên màn hình, lời thoại, và âm thanh — qua năm khoảng một giây (`0-1` đến `4-5`). Prompt chú thích áp đặt kỷ luật bằng chứng nghiêm ngặt: các phương thức được phân tích độc lập với nhau (ví dụ: không suy luận lời thoại từ chuyển động môi, và không suy luận âm thanh chỉ vì nguyên nhân hình ảnh khả dĩ của nó hiện diện), các trường không chắc chắn được để `null` thay vì đoán, và mỗi khoảng giây được chấm điểm theo một schema JSON cố định, đầy đủ, bao gồm chủ thể, vật thể, hành động, bối cảnh, cỡ cảnh, chuyển động camera, vị trí và nội dung chữ trên màn hình, lời thoại đã phiên âm kèm mức độ rõ ràng, và các mô tả âm thanh gồm sự hiện diện của giọng nói, nhạc, hiệu ứng âm thanh, và âm thanh môi trường. Trong quá trình chú thích, Seedance 2.0 tự động phân loại và từ chối xử lý một số video là có nội dung tiêu cực; bước này loại 723 video (9,3% của 7.769 video đưa vào bước này), còn lại 7.046 video có chú thích hook đầy đủ.
 
-**Bảng 1. Số lượng bản ghi cấp video trong VN-ViTIED-Hook sau xử lý**
+Tổng cộng, hai giai đoạn xử lý loại bỏ 2.068 video (22,7% của 9.114 video gốc) khỏi snapshot ViTIED ban đầu, còn lại 7.046 video hình thành bộ dữ liệu VN-ViTIED-Hook cuối cùng.
 
-| Tập dữ liệu | Số video | Số creator |
-|---|---:|---:|
-| Tập huấn luyện | 5.819 | 356 |
-| Tập kiểm định | 1.227 | 324 |
-| **Tổng** | **7.046** | **356 duy nhất** |
+**Bảng 1. Số lượng video qua từng bước xử lý, từ snapshot ViTIED gốc đến bộ dữ liệu VN-ViTIED-Hook đã tăng cường chú thích hook**
 
-Trong số 324 creator ở tập kiểm định, 322 (99,4%) cũng xuất hiện trong tập huấn luyện, trong khi không có video cá nhân nào xuất hiện ở cả hai tập. Điều này phản ánh kịch bản "dự báo video mới của creator đã biết" thay vì kịch bản cold-start cho creator hoàn toàn mới, một phân biệt được thảo luận thêm ở Mục 4.
+| Bước | Video còn lại | Loại bỏ | Tỷ lệ loại |
+|---|---:|---:|---:|
+| ViTIED gốc | 9.114 | — | — |
+| Sau bước 1 (loại trang nguồn không còn truy cập) | 7.769 | 1.345 | 14,8% |
+| Sau bước 2 (chú thích Seedance 2.0 Mini; loại do nội dung tiêu cực) | 7.046 | 723 | 9,3% (trên phần còn lại sau bước 1) |
+| **Tổng** | **7.046** | **2.068** | **22,7%** |
+
+7.046 video của VN-ViTIED-Hook (358 creator duy nhất) được chia thành tập huấn luyện và tập kiểm định bằng cách phân tách TRIỆT ĐỂ theo creator (GroupShuffleSplit, 80/20 theo creator, seed=42): tập huấn luyện gồm 5.711 video của 286 creator, tập kiểm định gồm 1.335 video của 72 creator, đảm bảo KHÔNG có creator nào xuất hiện ở cả hai tập (0% creator trùng lặp). Cách chia này phản ánh đúng kịch bản cold-start — đánh giá khả năng dự báo cho một creator hoàn toàn mới mà mô hình chưa từng quan sát trong huấn luyện — thay vì kịch bản "dự báo video mới của creator đã biết" thường gặp khi chỉ phân tách theo video.
 
 #### Xây dựng Viral Score
 
@@ -73,13 +75,13 @@ $$
 
 Trong đó, q99 biểu thị giá trị percentile-99 của tử số tương tác có trọng số, ước lượng chỉ trên tập huấn luyện và áp dụng giống hệt cho tập kiểm định (Winsorization), giúp giới hạn ảnh hưởng của một số ít quan sát mega-viral cực đoan trong khi vẫn giữ nguyên toàn bộ mẫu huấn luyện. Phép biến đổi logarit tiếp tục giảm ảnh hưởng của độ lệch phải còn lại trong phân phối. Một kiểm định độ nhạy sử dụng hai bộ trọng số thay thế — trọng số đồng đều (1,1,1,1,1) và bộ trọng số thiên về share (1,2,3,10,3) — cho ra chênh lệch tương quan Spearman tối đa 0,004 giữa các bộ trọng số, cho thấy các phát hiện được báo cáo không nhạy cảm với lựa chọn trọng số cụ thể trong phạm vi này.
 
-Trong quá trình xây dựng target, 14,75% bản ghi tập kiểm định được phát hiện có giá trị thiếu thực sự (không phải bằng 0) ở số lượng share; các giá trị này được điền bằng trung vị của tập huấn luyện thay vì coi là 0, và được gắn cờ để kiểm toán ở các bước sau.
+Trong quá trình xây dựng target, 2,5% bản ghi tập kiểm định (34/1.335 video) được phát hiện có giá trị thiếu thực sự (không phải bằng 0) ở số lượng share; các giá trị này được điền bằng trung vị của tập huấn luyện thay vì coi là 0, và được gắn cờ để kiểm toán ở các bước sau.
 
 ### 2.3. Kỹ thuật đặc trưng
 
 Ba bộ đặc trưng lồng nhau, không phụ thuộc creator, được xây dựng, không có đặc trưng nào phái sinh trực tiếp từ các cột tương tác (view/like/share/save/comment) vốn cấu thành nên biến mục tiêu Viral Score:
 
-- **Bộ A** (19 đặc trưng) là đường cơ sở siêu dữ liệu nội dung, gồm thuộc tính kỹ thuật video (thời lượng, số hashtag, có/không có caption và độ dài caption), thuộc tính âm thanh (số lượt sử dụng nhạc nền và tính nguyên bản), thuộc tính thời gian (giờ đăng theo chu kỳ, ngày trong tuần, chỉ báo cuối tuần), và chủ đề nội dung one-hot trên sáu ngành trong Bảng 1.
+- **Bộ A** (19 đặc trưng) là đường cơ sở siêu dữ liệu nội dung, gồm thuộc tính kỹ thuật video (thời lượng, số hashtag, có/không có caption và độ dài caption), thuộc tính âm thanh (số lượt sử dụng nhạc nền và tính nguyên bản), thuộc tính thời gian (giờ đăng theo chu kỳ, ngày trong tuần, chỉ báo cuối tuần), và chủ đề nội dung one-hot trên sáu ngành (beauty, fashion, food, health, mom-and-baby, tech-and-household).
 - **Bộ B** (39 đặc trưng) mở rộng Bộ A với 20 thành phần SVD giảm chiều từ biểu diễn TF-IDF (từ vựng 500 từ, tần suất tài liệu tối thiểu 3) của caption đã làm sạch và hashtag chuẩn hóa. Bộ vector hóa và phép chiếu SVD được khớp (fit) duy nhất trên phần train của mỗi fold đánh giá và áp dụng sang phần giữ lại tương ứng, tránh rò rỉ từ vựng.
 - **Bộ C** (33 đặc trưng) mở rộng Bộ A với 14 đặc trưng rule-based trích xuất từ chú thích hook mô tả ở Mục 2.2, chi tiết bên dưới.
 
@@ -100,113 +102,95 @@ Năm mô hình học máy được đánh giá: Linear Regression, Random Forest
 
 ### 3.1. So sánh mô hình
 
-Bảng 2 trình bày đầy đủ 15 cấu hình thử nghiệm (5 mô hình × 3 bộ đặc trưng), xếp hạng trong từng bộ đặc trưng theo tương quan Spearman kiểm định. CatBoost kết hợp Bộ C đạt hiệu năng kiểm định tổng thể tốt nhất, với tương quan Spearman 0,5326 (R²=0,251), tiếp theo là CatBoost kết hợp Bộ B (0,5197). CatBoost xếp hạng nhất trong từng bộ đặc trưng riêng lẻ trong cả ba bộ, cho thấy đây là thuật toán ổn định nhất qua các mức độ phức tạp của bộ đặc trưng trong nghiên cứu này.
+Bảng 2 trình bày đầy đủ 15 cấu hình thử nghiệm (5 mô hình × 3 bộ đặc trưng) trên tập kiểm định creator-disjoint, xếp hạng trong từng bộ đặc trưng theo tương quan Spearman kiểm định. CatBoost xếp hạng nhất trong cả ba bộ đặc trưng riêng lẻ, cho thấy đây là thuật toán ổn định nhất qua các mức độ phức tạp của bộ đặc trưng. Trên toàn bộ 15 cấu hình, CatBoost kết hợp Bộ B (metadata+text) đạt hiệu năng kiểm định tổng thể tốt nhất, với tương quan Spearman 0,4994 (R²=0,233), theo sát là CatBoost kết hợp Bộ C (metadata+hook, Spearman=0,4891, R²=0,241) và CatBoost kết hợp Bộ A (Spearman=0,4629, R²=0,217).
 
-**Bảng 2. So sánh đầy đủ 15 cấu hình mô hình (đánh giá bằng GroupKFold), xếp hạng trong từng bộ đặc trưng theo Spearman kiểm định**
+**Bảng 2. So sánh đầy đủ 15 cấu hình mô hình trên tập kiểm định creator-disjoint (đánh giá bằng GroupKFold trong nội bộ train), xếp hạng trong từng bộ đặc trưng theo Spearman kiểm định**
 
 | Bộ đặc trưng | Hạng | Mô hình | GroupKFold CV Spearman | Spearman kiểm định | Pearson kiểm định | R² | Gap | MAE |
 |---|---:|---|---:|---:|---:|---:|---:|---:|
-| Bộ A | 1 | CatBoost | 0,4913 | 0,4834 | 0,4805 | 0,188 | 0,008 | 1,703 |
-| Bộ A | 2 | LightGBM | 0,4678 | 0,4531 | 0,4440 | 0,139 | 0,015 | 1,747 |
-| Bộ A | 3 | XGBoost | 0,4569 | 0,4338 | 0,4300 | 0,126 | 0,023 | 1,770 |
-| Bộ A | 4 | Random Forest | 0,4681 | 0,4209 | 0,4078 | 0,073 | 0,047 | 1,799 |
-| Bộ A | 5 | Linear Regression | 0,4192 | 0,4150 | 0,3907 | 0,147 | 0,004 | 1,784 |
-| Bộ B | 1 | CatBoost | 0,4869 | 0,5197 | 0,5243 | 0,182 | −0,033 | 1,706 |
-| Bộ B | 2 | LightGBM | 0,4645 | 0,4773 | 0,4806 | 0,102 | −0,013 | 1,775 |
-| Bộ B | 3 | Random Forest | 0,4696 | 0,4565 | 0,4321 | 0,063 | 0,013 | 1,816 |
-| Bộ B | 4 | XGBoost | 0,4585 | 0,4299 | 0,4400 | 0,056 | 0,029 | 1,823 |
-| Bộ B | 5 | Linear Regression | 0,4349 | 0,4281 | 0,4181 | 0,170 | 0,007 | 1,746 |
-| Bộ C | 1 | CatBoost | 0,5084 | 0,5326 | 0,5343 | 0,251 | −0,024 | 1,637 |
-| Bộ C | 2 | LightGBM | 0,4856 | 0,5093 | 0,5131 | 0,223 | −0,024 | 1,651 |
-| Bộ C | 3 | XGBoost | 0,4808 | 0,5019 | 0,5092 | 0,217 | −0,021 | 1,665 |
-| Bộ C | 4 | Random Forest | 0,4914 | 0,5007 | 0,5040 | 0,193 | −0,009 | 1,666 |
-| Bộ C | 5 | Linear Regression | 0,4256 | 0,4527 | 0,4310 | 0,182 | −0,027 | 1,734 |
+| Bộ A | 1 | CatBoost | 0,4751 | 0,4629 | 0,4744 | 0,217 | 0,012 | 1,792 |
+| Bộ A | 2 | Linear Regression | 0,3494 | 0,4501 | 0,3563 | 0,117 | −0,101 | 1,896 |
+| Bộ A | 3 | LightGBM | 0,4604 | 0,4462 | 0,4597 | 0,198 | 0,014 | 1,803 |
+| Bộ A | 4 | Random Forest | 0,4509 | 0,4426 | 0,4525 | 0,193 | 0,008 | 1,803 |
+| Bộ A | 5 | XGBoost | 0,4457 | 0,4368 | 0,4476 | 0,184 | 0,009 | 1,810 |
+| Bộ B | 1 | CatBoost | 0,4520 | 0,4994 | 0,4953 | 0,233 | −0,047 | 1,763 |
+| Bộ B | 2 | Random Forest | 0,4304 | 0,4723 | 0,4633 | 0,204 | −0,042 | 1,787 |
+| Bộ B | 3 | XGBoost | 0,4208 | 0,4693 | 0,4614 | 0,187 | −0,049 | 1,794 |
+| Bộ B | 4 | LightGBM | 0,4341 | 0,4644 | 0,4593 | 0,186 | −0,030 | 1,801 |
+| Bộ B | 5 | Linear Regression | 0,3495 | 0,4502 | 0,3565 | 0,117 | −0,101 | 1,896 |
+| Bộ C | 1 | CatBoost | 0,4933 | 0,4891 | 0,4971 | 0,241 | 0,004 | 1,762 |
+| Bộ C | 2 | XGBoost | 0,4568 | 0,4557 | 0,4699 | 0,206 | 0,001 | 1,792 |
+| Bộ C | 3 | LightGBM | 0,4648 | 0,4479 | 0,4626 | 0,202 | 0,017 | 1,795 |
+| Bộ C | 4 | Linear Regression | 0,3506 | 0,4469 | 0,3626 | 0,121 | −0,096 | 1,883 |
+| Bộ C | 5 | Random Forest | 0,4840 | 0,4462 | 0,4619 | 0,201 | 0,038 | 1,801 |
 
-Một mẫu hình đáng chú ý là sự cải thiện hiệu năng xếp hạng kiểm định khi chuyển từ Bộ A sang Bộ C. Với 4 trong 5 thuật toán — CatBoost, LightGBM, Linear Regression, và Random Forest — Spearman kiểm định tuân theo thứ tự đơn điệu Bộ A nhỏ hơn Bộ B nhỏ hơn Bộ C. XGBoost là ngoại lệ duy nhất, khi Bộ B (0,4299) cho kết quả thấp hơn nhẹ so với Bộ A (0,4338); dù vậy Bộ C vẫn là cấu hình tốt nhất của XGBoost (0,5019). Trên cả năm thuật toán, mức cải thiện từ Bộ A sang Bộ C dao động từ khoảng 0,02 (Random Forest, 0,4209 lên 0,5007) đến 0,09 (CatBoost, 0,4834 lên 0,5326), cho thấy đặc trưng hook đóng góp một tín hiệu dự báo có thể đo lường được và tương đối nhất quán ngoài siêu dữ liệu thuần túy, dù đặc trưng văn bản trung gian ở Bộ B không cải thiện được mọi thuật toán riêng lẻ.
+Một mẫu hình khác với kỳ vọng ban đầu xuất hiện dưới đánh giá creator-disjoint: đặc trưng văn bản (Bộ B) — chứ không phải đặc trưng hook (Bộ C) — mang lại cải thiện Spearman kiểm định lớn nhất so với Bộ A trên bốn thuật toán cây (CatBoost: 0,4629→0,4994; Random Forest: 0,4426→0,4723; XGBoost: 0,4368→0,4693; LightGBM: 0,4462→0,4644). Bộ C vẫn vượt Bộ A ở bốn trong năm thuật toán (CatBoost, XGBoost, LightGBM, Random Forest), dù với biên độ nhỏ hơn nhiều so với Bộ B; Linear Regression là ngoại lệ duy nhất, khi Bộ C (0,4469) thấp hơn nhẹ so với Bộ A (0,4501). Nói cách khác, dưới một tập kiểm định thực sự không có creator trùng lặp, tín hiệu văn bản (caption/hashtag) khái quát hóa sang creator mới tốt hơn tín hiệu hook rule-based — trái với quan sát trên thiết lập creator-overlap trước đây, nơi Bộ C luôn dẫn đầu. Dù vậy, cả Bộ B và Bộ C đều nhất quán vượt Bộ A trên phần lớn thuật toán, xác nhận rằng bổ sung tín hiệu cấp nội dung ngoài metadata thuần túy (dù là văn bản hay hook) vẫn có giá trị dự báo thực sự, có thể khái quát hóa sang creator chưa từng quan sát — không chỉ là artefact của việc học phong cách creator quen thuộc.
 
-Trên cả năm thuật toán, các mô hình cây tổng hợp (Random Forest, XGBoost, LightGBM, CatBoost) vượt trội hơn Linear Regression trên Bộ A và Bộ C, khẳng định cấu trúc phi tuyến có ý nghĩa trong mối quan hệ giữa đặc trưng cấp nội dung và Viral Score. Khoảng cách tổng quát hóa nhìn chung nhỏ và, với phần lớn cấu hình Bộ B và Bộ C, mang giá trị âm — nghĩa là hiệu năng kiểm định vượt nhẹ hiệu năng GroupKFold cross-validation. Điều này nhất quán với thực tế rằng dù GroupKFold phân tách creator nghiêm ngặt trong các fold nội bộ của tập huấn luyện, 99,4% creator ở tập kiểm định đã được quan sát trong quá trình huấn luyện (Mục 2.2), mang lại cho đánh giá kiểm định một lợi thế nhẹ mà các fold nội bộ phân tách theo creator của GroupKFold không có.
+Một điểm đáng chú ý khác là dấu của Gap (GroupKFold CV Spearman trừ Spearman kiểm định) đảo chiều theo bộ đặc trưng: Gap dương ở hầu hết cấu hình Bộ A và Bộ C (CV lạc quan hơn kiểm định, đúng như kỳ vọng khi kiểm định trên creator hoàn toàn mới), nhưng Gap ÂM ở mọi cấu hình Bộ B (kiểm định vượt CV nội bộ 0,03–0,10). Vì TF-IDF/SVD của Bộ B được refit riêng trong từng fold GroupKFold (Mục 2.4), CV của Bộ B ước lượng trên một vector hóa khớp với ít dữ liệu văn bản hơn (4/5 train), có thể khiến CV bi quan hơn so với mô hình cuối cùng được khớp trên toàn bộ 5.711 video train; đây là một khác biệt phương pháp luận giữa Bộ B và hai bộ còn lại cần lưu ý khi so sánh Gap giữa các bộ đặc trưng.
 
 ### 3.2. Diễn giải mô hình bằng SHAP
 
-SHAP theo nhóm được tính cho CatBoost huấn luyện trên Bộ C — cấu hình tốt nhất — trên tập kiểm định, tổng hợp đóng góp của từng đặc trưng riêng lẻ vào năm nhóm cấp nội dung: Kỹ thuật Video/Nội dung (thời lượng, số hashtag, độ dài caption, có/không có caption), Chủ đề (danh mục nội dung one-hot), Hook (14 đặc trưng phái sinh từ hook), Âm nhạc (sử dụng nhạc nền và tính nguyên bản), và Thời điểm (giờ đăng và ngày trong tuần).
+SHAP theo nhóm được tính cho CatBoost huấn luyện trên Bộ C — cấu hình có hook features, dùng để định lượng đóng góp riêng của nhóm Hook — trên tập kiểm định creator-disjoint, tổng hợp đóng góp của từng đặc trưng riêng lẻ vào năm nhóm cấp nội dung: Kỹ thuật Video/Nội dung (thời lượng, số hashtag, độ dài caption, có/không có caption), Chủ đề (danh mục nội dung one-hot), Hook (14 đặc trưng phái sinh từ hook), Âm nhạc (sử dụng nhạc nền và tính nguyên bản), và Thời điểm (giờ đăng và ngày trong tuần).
 
-**Bảng 3. SHAP theo nhóm cho cấu hình CatBoost + Bộ C**
+**Bảng 3. SHAP theo nhóm cho cấu hình CatBoost + Bộ C, trên tập kiểm định creator-disjoint**
 
 | Nhóm đặc trưng | Đóng góp SHAP (%) |
 |---|---:|
-| Kỹ thuật Video/Nội dung | 36,9 |
-| Chủ đề | 19,0 |
-| Hook | 18,0 |
-| Âm nhạc | 15,7 |
-| Thời điểm | 10,4 |
+| Kỹ thuật Video/Nội dung | 39,2 |
+| Chủ đề | 23,3 |
+| Hook | 22,1 |
+| Thời điểm | 8,1 |
+| Âm nhạc | 7,3 |
 
-Kỹ thuật Video/Nội dung chi phối SHAP theo nhóm, dẫn đầu riêng lẻ bởi thời lượng video và số hashtag. Chủ đề và Hook đóng góp tỷ trọng gần bằng nhau, lần lượt 19,0% và 18,0%, đưa các đặc trưng phái sinh từ hook trở thành một trong những nhóm tín hiệu cấp nội dung mang nhiều thông tin nhất được đánh giá — tương đương về độ lớn với chính phép phân loại 6 ngành nội dung. Trong số các đặc trưng hook riêng lẻ, tổng số ký tự chữ trên màn hình trong 5 giây đầu (hook_text_char_count) là đặc trưng hook có ảnh hưởng lớn nhất, xuất hiện trong top-15 đặc trưng có ảnh hưởng lớn nhất tính riêng lẻ trên toàn mô hình.
+Kỹ thuật Video/Nội dung chi phối SHAP theo nhóm, dẫn đầu riêng lẻ bởi thời lượng video (vid_duration_sec) và số hashtag (hashtag_count) — hai đặc trưng có mean |SHAP| cao nhất toàn mô hình. Chủ đề và Hook đóng góp tỷ trọng gần bằng nhau, lần lượt 23,3% và 22,1%, đưa các đặc trưng phái sinh từ hook trở thành một trong những nhóm tín hiệu cấp nội dung mang nhiều thông tin nhất được đánh giá — tương đương về độ lớn với chính phép phân loại 6 ngành nội dung, và cùng nhau (Chủ đề + Hook = 45,4%) vượt qua nhóm Kỹ thuật Video/Nội dung. Trong số các đặc trưng hook riêng lẻ, sự hiện diện của nhạc nền (hook_has_music) và giọng nói (hook_has_voice) trong 5 giây đầu là hai đặc trưng hook có ảnh hưởng lớn nhất, xếp lần lượt hạng 5 và 6 toàn mô hình; tổng số ký tự chữ trên màn hình (hook_text_char_count) xếp hạng 12.
 
 ### 3.3. Phân tích Hook-Type theo ngành nội dung
 
 #### Xây dựng taxonomy
 
-Taxonomy hook-type dùng trong phân tích này có cơ sở từ codebook do Ling và cộng sự phát triển [6], nhóm nghiên cứu này đã gán nhãn thủ công 400 video TikTok và xác định thực nghiệm hai thuộc tính cấp sản xuất có liên hệ mang tính hệ thống với khả năng lan truyền: (F.2) **cỡ cảnh (shot scale)** — dựa theo định nghĩa loại shot trong tài liệu film studies [8,9], video được gán nhãn close-up, medium shot, hoặc long/wide shot, trong đó close-up và medium shot xuất hiện với tỷ lệ lớn hơn ở nhóm video viral so với long/wide shot; và (F.3) **góc nhìn (point of view)** — góc nhìn thứ nhất, thứ hai, hoặc thứ ba, trong đó góc nhìn thứ hai (nhân vật nói trực tiếp với người xem trước camera) xuất hiện ở 70% video viral trong mẫu của họ so với 60% ở video non-viral.
+Taxonomy hook-type dùng trong phân tích này gồm 7 nhóm nội dung tâm lý học — **Visual Salience, Emotional, Curiosity, Urgency, Informational, CTA**, và **Social Proof** — tổng hợp từ nhiều nguồn nghiên cứu độc lập về ấn tượng đầu tiên, giọng điệu ngôn ngữ, và chiến lược thuyết phục (bảng ánh xạ đầy đủ và cơ sở khoa học chi tiết từng nhóm được cung cấp trong tài liệu kỹ thuật hook_type.md đi kèm mã nguồn). Visual Salience Hook có cơ sở từ nghiên cứu ấn tượng đầu tiên ngầm định (implicit first impression) hình thành trong 10 giây đầu tiếp xúc hình ảnh [8]. Emotional Hook — gộp cả cực tính cảm xúc âm (tiêu cực, phóng đại, cảnh báo), vì negativity bias về bản chất là một dạng valence âm của phản ứng cảm xúc chứ không phải cơ chế tách biệt [14] — có cơ sở từ phân loại giọng điệu ngôn ngữ (linguistic tone) trên hơn 46.000 video TikTok [9]. Curiosity Hook — gộp cả kể chuyện/lời hứa kết quả, vì cả hai cùng vận hành theo curiosity gap theory [13] — tạo khoảng trống thông tin thôi thúc xem tiếp. Urgency Hook và Social Proof Hook có cơ sở từ hai nguyên lý thuyết phục độc lập, đã kiểm chứng rộng rãi của Cialdini: Scarcity và Social Proof [12]. Informational Hook là nhãn giọng điệu thông tin/trực diện — nhóm chiếm đa số áp đảo (96,8%) trong phân loại tone NLP gốc [9] — và CTA Hook là lời kêu gọi hành động trực tiếp [9,10].
 
-VN-ViTIED-Hook không có nhãn point-of-view gán thủ công có thể so sánh trực tiếp với Ling và cộng sự [6]. Do đó, nghiên cứu này xấp xỉ chiều point-of-view bằng sự hiện diện của lời thoại đã phiên âm trong hook (hook_has_speech) làm đại diện gần đúng cho cách trình bày trực diện, góc nhìn thứ hai — nhất quán với chính định nghĩa của Ling và cộng sự về góc nhìn thứ hai là "nhân vật nói với người xem trước camera". Đây là một xấp xỉ, KHÔNG phải nhãn point-of-view gán thủ công chính xác, và hạn chế này được nêu rõ như một giới hạn của phân tích. Chiều cỡ cảnh được trích xuất trực tiếp từ trường shot_size ghi nhận trong chú thích hook (Mục 2.2), chuẩn hóa về bốn nhóm (close, medium, wide, pov) và tổng hợp thành một cỡ cảnh chủ đạo duy nhất cho mỗi video qua năm khoảng một giây của nó; các video không xác định được một cỡ cảnh chủ đạo rõ ràng (1,1% tập huấn luyện, thường do cỡ cảnh thay đổi nhanh trong hook) bị loại khỏi riêng phân tích này, trong khi vẫn là một phần của đặc trưng hook dùng ở Mục 3.1–3.2.
-
-Kết hợp hai chiều này tạo ra bốn loại hook: **close/medium + có lời thoại** (cỡ cảnh thuận lợi theo Ling và cộng sự, kết hợp cách trình bày trực diện dựa trên lời thoại), **close/medium + không lời thoại** (cỡ cảnh thuận lợi nhưng không có lời thoại), **wide/mixed + có lời thoại** (có lời thoại nhưng cỡ cảnh kém thuận lợi hơn), và **wide/mixed + không lời thoại** (không đạt cả hai yếu tố). Toàn bộ mã phân loại được cung cấp trong script đính kèm.
+VN-ViTIED-Hook không có nhãn hook-type nội dung gán thủ công. Do đó, nghiên cứu này dùng một codebook từ khóa tiếng Việt (không dấu hóa để khớp rộng hơn các biến thể chính tả) áp dụng lên văn bản quan sát được trong hook — lời thoại đã phiên âm và chữ trên màn hình, gộp qua cả 5 khoảng giây — cộng với một tín hiệu thị giác riêng cho Visual Salience Hook (mô tả hình ảnh có nhắc đến ánh mắt/hướng nhìn trực diện, kết hợp cỡ cảnh close hoặc medium). Đây là MỘT XẤP XỈ rule-based, KHÔNG phải nhãn gán thủ công hay phân loại bằng mô hình ngôn ngữ lớn, và hạn chế này được nêu rõ ở Mục 4. Mỗi video được gán DUY NHẤT một nhãn hook-type, theo thứ tự ưu tiên từ tín hiệu từ vựng hẹp/đặc trưng nhất (Urgency, CTA, Curiosity, Social Proof, Emotional) đến tín hiệu thị giác (Visual Salience), và cuối cùng là nhãn mặc định khi không phát hiện tín hiệu nào khác (Informational) — phản ánh đúng vai trò "nhóm mặc định" của Informational trong tài liệu tham khảo gốc [9]. Toàn bộ mã phân loại được cung cấp trong script đính kèm.
 
 #### Kết quả theo ngành
 
-Toàn bộ 5.819 video tập huấn luyện đều có nhãn ngành nội dung hợp lệ trên sáu ngành trong Bảng 1; không có video nào bị loại vì "unclassified". Trong số đó, 5.756 video (98,9%) xác định được một cỡ cảnh chủ đạo và được giữ lại cho phân tích này. Phân phối kết quả nghiêng mạnh về cỡ cảnh close/medium (97,9% video đã phân loại), nhất quán với mức độ phổ biến chung của khung hình close-up và medium trong video dọc dạng ngắn, và với phát hiện của Ling và cộng sự rằng khung hình close-up/medium phổ biến ở cả nội dung TikTok viral lẫn non-viral [6].
+Trong số 5.711 video tập huấn luyện, 5.701 video (99,8%) có nhãn ngành nội dung hợp lệ và được đưa vào phân tích này (10 video "unknown" bị loại). Toàn bộ 5.701 video đều xác định được đúng một nhãn hook-type; không có video nào bị loại thêm (khác với taxonomy dựa trên cỡ cảnh trước đây, vì Informational Hook đóng vai trò nhãn mặc định thay vì để trống). Phân bố nghiêng mạnh về Informational Hook (4.865 video, 85,3%), tiếp theo là Curiosity Hook (626 video, 11,0%), Emotional Hook (107 video, 1,9%), Urgency Hook (53 video, 0,9%), Social Proof Hook (38 video, 0,7%), Visual Salience Hook (6 video, 0,1%), và CTA Hook (6 video, 0,1%). Mức độ nghiêng này nhất quán về hướng với phân loại giọng điệu ngôn ngữ trên video TikTok tổng quát, nơi hook mang tone thông tin cũng chiếm đa số áp đảo (96,8%) so với hook cảm xúc (3,2%) [9], củng cố hiệu lực bên ngoài (external validity) của codebook từ khóa dùng trong nghiên cứu này dù được xây dựng độc lập với dữ liệu đó. Vì năm trong bảy nhóm (CTA, Visual Salience, Social Proof, Urgency, và Emotional ở phần lớn ngành) có quá ít video để đạt ngưỡng tối thiểu 30 video/ô, phân tích "loại hook tốt nhất theo ngành" bên dưới chủ yếu so sánh Curiosity Hook với Informational Hook — hai nhóm duy nhất đạt ngưỡng mẫu ở mọi ngành.
 
-**Bảng 4. Loại hook hiệu quả nhất theo từng ngành nội dung (tập huấn luyện, tối thiểu 30 video mỗi ô hook-type/ngành)**
+**Bảng 4. Loại hook nội dung hiệu quả nhất theo từng ngành (tập huấn luyện creator-disjoint, tối thiểu 30 video mỗi ô hook-type/ngành)**
 
 | Ngành | Loại hook tốt nhất | Viral Score trung bình (tốt nhất) | n | Viral Score trung bình toàn ngành | Uplift so với trung bình ngành |
 |---|---|---:|---:|---:|---:|
-| Food | Close/medium + có lời thoại | 3,087 | 162 | 2,802 | +0,285 |
-| Beauty | Close/medium + có lời thoại | 4,940 | 1.043 | 4,715 | +0,224 |
-| Mom-and-baby | Close/medium + có lời thoại | 4,333 | 610 | 4,109 | +0,224 |
-| Health | Close/medium + có lời thoại | 4,601 | 828 | 4,459 | +0,142 |
-| Tech-and-household | Close/medium + không lời thoại | 3,258 | 132 | 3,171 | +0,087 |
-| Fashion | Close/medium + có lời thoại | 5,331 | 821 | 5,287 | +0,044 |
+| Beauty | Curiosity Hook | 4,941 | 161 | 4,506 | +0,435 |
+| Health | Curiosity Hook | 4,475 | 112 | 4,166 | +0,310 |
+| Fashion | Curiosity Hook | 5,476 | 146 | 5,225 | +0,251 |
+| Tech-and-household | Curiosity Hook | 3,231 | 65 | 3,007 | +0,223 |
+| Mom-and-baby | Curiosity Hook | 4,448 | 117 | 4,252 | +0,197 |
+| Food | Informational Hook | 2,882 | 311 | 2,922 | −0,040 |
 
-Kiểm định Kruskal–Wallis được thực hiện trong từng ngành để đánh giá liệu hook-type có liên hệ có ý nghĩa thống kê với Viral Score hay không. Mối liên hệ có ý nghĩa thống kê (p<0,05) ở 4/6 ngành — mom-and-baby (p=2,21×10⁻¹⁰), beauty (p=6,81×10⁻⁶), health (p=5,65×10⁻⁵), và food (p=2,55×10⁻³) — nhưng không ở tech-and-household (p=0,604) hay fashion (p=0,234), và sự không-có-ý-nghĩa này được báo cáo rõ ràng thay vì bị che khuất bởi thứ hạng trong Bảng 4.
+Kiểm định Kruskal–Wallis được thực hiện trong từng ngành có ít nhất hai nhóm hook-type đạt ngưỡng mẫu tối thiểu. Food chỉ có một nhóm (Informational Hook, n=311) đạt ngưỡng 30 video — nhóm lớn thứ hai ở food là Curiosity Hook với chỉ 25 video — nên bị loại khỏi kiểm định này. Trong 5 ngành còn lại, mối liên hệ có ý nghĩa thống kê (p<0,05) ở beauty (p=0,038) và health (p=0,049); không có ý nghĩa ở tech-and-household (p=0,404), fashion (p=0,168), và mom-and-baby (p=0,432), và sự không-có-ý-nghĩa này được báo cáo rõ ràng thay vì bị che khuất bởi thứ hạng trong Bảng 4.
 
-**Bảng 5. Kiểm định Kruskal–Wallis cho liên hệ giữa hook-type và Viral Score, theo ngành**
+**Bảng 5. Kiểm định Kruskal–Wallis cho liên hệ giữa hook-type nội dung và Viral Score, theo ngành**
 
 | Ngành | Thống kê H | Giá trị p | Có ý nghĩa ở mức 0,05 |
 |---|---:|---:|---|
-| Mom-and-baby | 40,268 | 2,21×10⁻¹⁰ | Có |
-| Beauty | 20,247 | 6,81×10⁻⁶ | Có |
-| Health | 16,216 | 5,65×10⁻⁵ | Có |
-| Food | 9,106 | 2,55×10⁻³ | Có |
-| Tech-and-household | 0,268 | 0,604 | Không |
-| Fashion | 1,418 | 0,234 | Không |
+| Beauty | 6,564 | 0,038 | Có |
+| Health | 3,862 | 0,049 | Có |
+| Tech-and-household | 0,696 | 0,404 | Không |
+| Fashion | 1,903 | 0,168 | Không |
+| Mom-and-baby | 1,679 | 0,432 | Không |
+| Food | — | — | Không đủ nhóm để kiểm định |
 
-Tổ hợp cỡ cảnh close-up hoặc medium với cách trình bày có lời thoại (narrated) là loại hook xếp hạng cao nhất ở 5/6 ngành, và mối liên hệ này có ý nghĩa thống kê ở 4 trong số đó: beauty, health, mom-and-baby, và food. Điều này nhất quán về hướng với cả hai thuộc tính mà Ling và cộng sự [6] xác định là thuận lợi cho khả năng lan truyền — cỡ cảnh close/medium và (theo cách xấp xỉ ở đây) trình bày trực diện với người xem — giờ được quan sát trong một bộ dữ liệu tiếng Việt, phân đoạn theo ngành, thay vì bộ dữ liệu đa hashtag, đa ngôn ngữ ban đầu được nghiên cứu. Tech-and-household là ngành duy nhất mà loại hook không lời thoại xếp hạng tốt nhất, dù mối liên hệ không có ý nghĩa thống kê ở ngành này, nên thứ hạng này không nên được diễn giải quá mức. Fashion cho thấy mức uplift nhỏ nhất và cũng không có ý nghĩa thống kê, gợi ý rằng hook-type có thể ít quan trọng hơn đối với ngành này so với các yếu tố cấp nội dung khác không được nắm bắt trong taxonomy này.
+Curiosity Hook xếp hạng cao nhất ở 5/6 ngành, nhất quán về hướng với curiosity gap theory [13] — mở một khoảng trống thông tin ở đầu video có xu hướng gắn với Viral Score cao hơn trung bình ngành trên phần lớn danh mục nội dung của bộ dữ liệu. Mối liên hệ này đạt ý nghĩa thống kê ở 2/6 ngành (beauty, health). Nguyên nhân khả dĩ khiến 4/6 ngành còn lại không đạt ý nghĩa là sự phân bố lệch mạnh về Informational Hook (85,3%): dù là nhóm lớn thứ hai, cỡ mẫu của Curiosity Hook ở từng ngành (65–161 video) vẫn nhỏ hơn nhiều so với các ô của taxonomy dựa trên cỡ cảnh trước đây (vốn chia dữ liệu thành các nhóm cân bằng hơn), làm giảm năng lực thống kê (statistical power) của kiểm định Kruskal–Wallis. Food là ngành duy nhất không đủ số nhóm hook-type đạt ngưỡng mẫu để kiểm định, và cũng là ngành duy nhất mà Informational Hook — chứ không phải Curiosity Hook — xếp hạng cao nhất, dù bản thân uplift ở đây âm nhẹ (−0,040), cho thấy hook-type nội dung ít mang tính phân biệt đối với ngành này trong dữ liệu hiện có.
 
-### 3.4. Độ nhạy Cold-Start: Holdout Phân Tách Triệt Để Theo Creator
-
-Như đã nêu ở Mục 2.2, 99,4% creator trong tập kiểm định của đánh giá chính cũng xuất hiện trong tập huấn luyện, nghĩa là các giá trị Spearman kiểm định báo cáo ở Bảng 2 đo lường khả năng dự báo một video mới từ một creator ĐÃ được quan sát, chứ không phải hiệu năng trên creator hoàn toàn chưa từng gặp. Để định lượng mức độ chồng lấp này làm phóng đại kết quả báo cáo, chúng tôi xây dựng một holdout phân tách triệt để theo creator: gộp tập huấn luyện và tập kiểm định lại rồi chia lại ở cấp creator (80% trong số 358 creator duy nhất cho huấn luyện, 20% cho kiểm định, dùng GroupShuffleSplit), đảm bảo KHÔNG có creator nào trùng giữa hai phía. Việc chia này được lặp lại trên 5 lần chia creator ngẫu nhiên khác nhau (seed 42-46) để tránh rút ra kết luận từ một lần chia đơn lẻ có thể mang tính may rủi, và được đánh giá bằng cùng Bộ đặc trưng C và các cấu hình mô hình như ở Bảng 2.
-
-**Bảng 6. Spearman kiểm định theo thiết lập gốc (creator chồng lấp) so với holdout cold-start phân tách triệt để theo creator (Bộ C, trung bình trên 5 lần chia creator)**
-
-| Mô hình | Thiết lập gốc (creator chồng lấp) | Cold-start (phân tách creator), trung bình ± std | Mức giảm tuyệt đối | Mức giảm tương đối |
-|---|---:|---:|---:|---:|
-| CatBoost | 0,5326 | 0,4895 ± 0,0209 | 0,0431 | 8,1% |
-| LightGBM | 0,5093 | 0,4615 ± 0,0330 | 0,0478 | 9,4% |
-| XGBoost | 0,5019 | 0,4624 ± 0,0303 | 0,0395 | 7,9% |
-| Random Forest | 0,5009 | 0,4771 ± 0,0359 | 0,0238 | 4,7% |
-| Linear Regression | 0,3722 | 0,3999 ± 0,0593 | -0,0277 | -7,4% |
-
-Với CatBoost, cấu hình hiệu năng tốt nhất, Spearman kiểm định giảm từ 0,5326 xuống 0,4895 (giảm tương đối 8,1%) khi creator được phân tách triệt để giữa huấn luyện và kiểm định. Ba mô hình tree-ensemble còn lại cho mức giảm tương đối tương tự (4,7-9,4%), trong khi Linear Regression, do bản chất không phải tree/ensemble, biến động nhiều hơn và trong mẫu này thậm chí hơi được lợi dưới thiết lập phân tách thay vì bị phạt. Độ lệch chuẩn vừa phải nhưng nhất quán giữa các lần chia creator (0,02-0,06 Spearman) cũng cho thấy một lần chia creator ngẫu nhiên đơn lẻ có thể tự nó làm dịch chuyển ước lượng một lượng đáng kể, càng củng cố giá trị của việc lặp lại phép chia thay vì chỉ báo cáo một holdout.
-
-Kết quả này xác nhận rằng kết quả nổi bật ở Bảng 2 đo lường một bài toán dễ hơn phần nào so với dự báo cold-start hoàn toàn, dù mức suy giảm là vừa phải (dưới 10% tương đối cho mọi mô hình tree-ensemble) chứ không nghiêm trọng, và CatBoost kết hợp Bộ C vẫn là mô hình mạnh nhất dưới cả hai chế độ đánh giá. Chúng tôi báo cáo đây là một hạn chế tường minh, đã định lượng, thay vì chỉ là một lưu ý định tính, và khuyến nghị dùng Bảng 6 — chứ không chỉ Bảng 2 — khi ước lượng hiệu năng kỳ vọng trên nội dung từ các creator mà mô hình chưa từng quan sát trước đó.
+Cần lưu ý rằng codebook từ khóa dùng ở đây có độ nhạy (recall) hạn chế: chỉ 14,7% video được gán vào một trong sáu nhóm hook-type "không mặc định". Phần lớn tín hiệu hook nội dung tinh tế hơn — cảm xúc ngầm định qua giọng điệu, biểu cảm khuôn mặt, hoặc urgency ngụ ý không dùng từ khóa tường minh — không được nắm bắt và bị gộp vào Informational Hook theo mặc định. Hạn chế này, cùng với năng lực thống kê hạn chế do phân bố lệch, được thảo luận thêm ở Mục 4.
 
 ## 4. Kết luận
 
-Bài báo này trình bày một framework có thể tái lập để dự báo Viral Score TikTok từ một bộ dữ liệu video ngắn tiếng Việt đã được làm mới, lọc nội dung, và chú thích hook, VN-ViTIED-Hook, xây dựng trên nền bộ dữ liệu công khai ViTIED. Sử dụng ba bộ đặc trưng lồng nhau, không phụ thuộc creator, được đánh giá bằng kiểm định chéo phân tách theo creator (GroupKFold) trên 15 cấu hình thử nghiệm, CatBoost kết hợp bộ đặc trưng nội dung đầy đủ cộng hook (Bộ C) đạt hiệu năng kiểm định tốt nhất (Spearman = 0,5326), xếp hạng nhất trong từng bộ trong số ba bộ đặc trưng và thể hiện mẫu hình cải thiện đơn điệu Bộ A nhỏ hơn Bộ B nhỏ hơn Bộ C ở 4/5 thuật toán được đánh giá. Vì 99,4% creator trong tập kiểm định đã được quan sát trong huấn luyện, chúng tôi định lượng thêm hiệu năng dưới một holdout cold-start phân tách triệt để theo creator (Mục 3.4): Spearman kiểm định của CatBoost giảm 8,1% (từ 0,5326 xuống 0,4895) khi loại bỏ hoàn toàn chồng lấp creator — mức suy giảm vừa phải nhưng không thể bỏ qua, nên được dùng thay vì chỉ dùng con số nổi bật khi ước lượng hiệu năng kỳ vọng trên creator hoàn toàn mới. Phân tích SHAP theo nhóm xác định Kỹ thuật Video/Nội dung là nhóm dự báo chi phối (36,9%), với Chủ đề và Hook đóng góp tỷ trọng gần bằng nhau, đáng kể (lần lượt 19,0% và 18,0%).
+Bài báo này trình bày một framework có thể tái lập để dự báo Viral Score TikTok từ một bộ dữ liệu video ngắn tiếng Việt đã được làm mới, lọc nội dung, và chú thích hook, VN-ViTIED-Hook, xây dựng trên nền bộ dữ liệu công khai ViTIED. Tập huấn luyện và tập kiểm định được phân tách TRIỆT ĐỂ theo creator (5.711 video/286 creator huấn luyện, 1.335 video/72 creator kiểm định, 0% creator trùng lặp), phản ánh đúng kịch bản cold-start cho creator hoàn toàn mới thay vì kịch bản "dự báo video mới của creator đã biết". Sử dụng ba bộ đặc trưng lồng nhau, không phụ thuộc creator, được đánh giá bằng kiểm định chéo phân tách theo creator (GroupKFold) trên 15 cấu hình thử nghiệm, CatBoost kết hợp Bộ B (metadata+text) đạt hiệu năng kiểm định tốt nhất trên tập creator-disjoint (Spearman = 0,4994, R²=0,233), theo sát là CatBoost kết hợp Bộ C (metadata+hook, Spearman=0,4891, R²=0,241). Khác với kỳ vọng ban đầu, tín hiệu văn bản (Bộ B) khái quát hóa sang creator mới tốt hơn tín hiệu hook rule-based (Bộ C) trên phần lớn thuật toán; dù vậy cả hai bộ đặc trưng đều nhất quán vượt Bộ A (metadata thuần túy), xác nhận giá trị dự báo thực sự của cả văn bản lẫn hook ngoài siêu dữ liệu cơ bản. Phân tích SHAP theo nhóm cho cấu hình CatBoost + Bộ C xác định Kỹ thuật Video/Nội dung là nhóm dự báo chi phối (39,2%), với Chủ đề (23,3%) và Hook (22,1%) đóng góp tỷ trọng gần bằng nhau và cộng lại vượt qua nhóm Kỹ thuật Video/Nội dung.
 
-Dựa trên chú thích hook chi tiết, nghiên cứu tiếp tục xây dựng một taxonomy hook-type có cơ sở từ codebook về cỡ cảnh và góc nhìn của Ling và cộng sự [6], và phân tích, cho từng ngành trong số 6 ngành nội dung của bộ dữ liệu, loại hook nào tương ứng với Viral Score mạnh nhất. Tổ hợp cỡ cảnh close/medium và cách trình bày có lời thoại — hai thuộc tính mà Ling và cộng sự phát hiện là thuận lợi cho khả năng lan truyền trong một mẫu TikTok tổng quát — là loại hook xếp hạng cao nhất và có ý nghĩa thống kê ở beauty, health, mom-and-baby, và food, trong khi không cho thấy liên hệ có ý nghĩa ở fashion và tech-and-household. Những phát hiện này gợi ý rằng chiến lược trình bày hook không tối ưu một cách phổ quát trên mọi danh mục nội dung, và hướng dẫn theo ngành cụ thể có thể mang tính hành động thực tế hơn cho nhà sáng tạo so với một khuyến nghị chung cho toàn nền tảng.
+Dựa trên chú thích hook chi tiết, nghiên cứu tiếp tục xây dựng một taxonomy hook-type theo nội dung tâm lý học gồm 7 nhóm — Visual Salience, Emotional, Curiosity, Urgency, Informational, CTA, và Social Proof [8–14] — và phân tích, cho từng ngành trong số 6 ngành nội dung của bộ dữ liệu, loại hook nào tương ứng với Viral Score mạnh nhất. Curiosity Hook — loại hook mở một khoảng trống thông tin ở đầu video, có cơ sở từ curiosity gap theory [13] — xếp hạng cao nhất ở 5/6 ngành (uplift +0,197 đến +0,435 so với trung bình ngành), và mối liên hệ này đạt ý nghĩa thống kê ở 2/6 ngành (beauty, p=0,038; health, p=0,049); ở food, ngành duy nhất mà Informational Hook xếp hạng cao nhất, dữ liệu không đủ nhóm để kiểm định. Nguyên nhân chính khiến 4/6 ngành còn lại không đạt ý nghĩa là phân bố hook-type nghiêng mạnh về Informational Hook (85,3% video), làm giảm năng lực thống kê của các nhóm còn lại. Những phát hiện này gợi ý một tín hiệu định hướng nhất quán — hook mở khoảng trống thông tin có xu hướng gắn với Viral Score cao hơn trên phần lớn ngành nội dung — với bằng chứng thống kê ở 2/6 ngành khi ước lượng bằng một codebook từ khóa rule-based, một hạn chế được thảo luận thêm dưới đây.
 
-Hướng nghiên cứu tương lai sẽ tìm hiểu mã hóa ngữ nghĩa đầy đủ nội dung mô tả hook bằng ngôn ngữ tự nhiên thay vì chỉ đếm rule-based, thay thế đại diện point-of-view dựa trên lời thoại bằng nhãn point-of-view được xác minh thủ công hoặc tự động nhất quán với codebook gốc của Ling và cộng sự, mở rộng taxonomy thành tổ hợp đầy đủ giữa cỡ cảnh, góc nhìn, và sự hiện diện của chữ theo codebook gốc đầy đủ, thu hẹp khoảng cách cold-start được xác định ở Mục 3.4 (ví dụ qua pretraining không phụ thuộc creator hoặc meta-learning), và xem xét liệu các mẫu hình theo ngành được xác định ở đây có khái quát hóa được sang các corpus video ngắn không phải tiếng Việt hay không.
+Hướng nghiên cứu tương lai sẽ tìm hiểu thay thế codebook từ khóa rule-based dùng cho taxonomy hook-type nội dung bằng phân loại dựa trên mô hình ngôn ngữ lớn hoặc embedding ngữ nghĩa, nhằm nắm bắt tín hiệu cảm xúc/tò mò/urgency ngụ ý không dùng từ khóa tường minh và giảm tỷ lệ gán mặc định vào Informational Hook hiện ở mức 85,3%; kiểm định độ tin cậy liên đánh giá viên (inter-rater reliability) giữa nhãn rule-based và nhãn gán thủ công trên một mẫu con; mở rộng sang gán nhãn đa nhãn (multi-label) thay vì một nhãn duy nhất mỗi video, vì một hook trên thực tế có thể đồng thời mang nhiều đặc điểm tâm lý học; lặp lại đánh giá trên nhiều lần chia creator ngẫu nhiên khác nhau để định lượng phương sai của kết quả gắn với một lần chia cụ thể (nghiên cứu này chỉ báo cáo một lần chia creator duy nhất, seed=42); tìm hiểu vì sao tín hiệu văn bản (Bộ B) vượt tín hiệu hook (Bộ C) dưới đánh giá creator-disjoint dù xu hướng ngược lại trên thiết lập creator-overlap, ví dụ qua kết hợp cả hai bộ đặc trưng; và xem xét liệu các mẫu hình theo ngành được xác định ở đây có khái quát hóa được sang các corpus video ngắn không phải tiếng Việt hay không.
 
 ## Lời cảm ơn
 
@@ -221,11 +205,16 @@ Bài báo này được hỗ trợ bởi Đại học Đà Nẵng, Trường Đ�
 5. Kaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). Leakage in data mining: Formulation, detection, and avoidance. ACM Transactions on Knowledge Discovery from Data, 6(4), Article 15.
 6. Ling, C., Blackburn, J., De Cristofaro, E., & Stringhini, G. (2022). Slapping cats, bopping heads, and Oreo shakes: Understanding indicators of virality in TikTok short videos. In Proceedings of the 14th ACM Web Science Conference 2022 (WebSci '22) (pp. 164-173). ACM.
 7. Ho, M. N., Duong, N. T.-H., Le, P. N.-T., Nguyen, A. T.-H., & Do, T.-H. (2025). ViTIED: A Vietnamese TikTok influencer engagement dataset and big data-driven predictive framework. In 2025 RIVF International Conference on Computing and Communication Technologies (RIVF).
-8. Arijon, D. (1991). Grammar of the Film Language. Silman-James Press.
-9. Tsingalis, I., Vretos, N., Nikolaidis, N., & Pitas, I. (2012). SVM-based shot type classification of movie content. In Proceedings of the 2012 Mediterranean Electrotechnical Conference (MELECON).
-10. Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. In Advances in Neural Information Processing Systems 30.
-11. Chen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. In Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (pp. 785-794).
-12. Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., & Liu, T.-Y. (2017). LightGBM: A highly efficient gradient boosting decision tree. In Advances in Neural Information Processing Systems 30.
-13. Prokhorenkova, L., Gusev, G., Vorobev, A., Dorogush, A. V., & Gulin, A. (2018). CatBoost: Unbiased boosting with categorical features. In Advances in Neural Information Processing Systems 31.
-14. Breiman, L. (2001). Random forests. Machine Learning, 45(1), 5-32.
-15. Kruskal, W. H., & Wallis, W. A. (1952). Use of ranks in one-criterion variance analysis. Journal of the American Statistical Association, 47(260), 583-621.
+8. Ngo, T. K. T., Paramita, W., & Nguyen, T. H. (2025). Love at the first sight, does it truly exist? Examining the formation of implicit first impression on a new product image. Cogent Business & Management, 12(1), 2462270.
+9. Mishra, S. (2025). The science of the first three seconds: An empirical analysis of emotional tone, rhetorical style, and category norms in viral TikTok hooks. Harrisburg University of Science and Technology.
+10. Zhang, K., Zhang, P., Hill, S., & Awadelkarim, A. (2026). Decoding the hook: A multimodal LLM framework for analyzing the hooking period of video ads. arXiv:2602.22299.
+11. Anggraeni, F., & Rofiah, C. (2024). First "3 second" impression of TikTok marketing strategy. Journal of Economics, Finance and Management Studies, 7(5), 3004-3020.
+12. Cialdini, R. B. (1984). Influence: The psychology of persuasion. HarperCollins.
+13. Loewenstein, G. (1994). The psychology of curiosity: A review and reinterpretation. Psychological Bulletin, 116(1), 75-98.
+14. Rozin, P., & Royzman, E. B. (2001). Negativity bias, negativity dominance, and contagion. Personality and Social Psychology Review, 5(4), 296-320.
+15. Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. In Advances in Neural Information Processing Systems 30.
+16. Chen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. In Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (pp. 785-794).
+17. Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., & Liu, T.-Y. (2017). LightGBM: A highly efficient gradient boosting decision tree. In Advances in Neural Information Processing Systems 30.
+18. Prokhorenkova, L., Gusev, G., Vorobev, A., Dorogush, A. V., & Gulin, A. (2018). CatBoost: Unbiased boosting with categorical features. In Advances in Neural Information Processing Systems 31.
+19. Breiman, L. (2001). Random forests. Machine Learning, 45(1), 5-32.
+20. Kruskal, W. H., & Wallis, W. A. (1952). Use of ranks in one-criterion variance analysis. Journal of the American Statistical Association, 47(260), 583-621.

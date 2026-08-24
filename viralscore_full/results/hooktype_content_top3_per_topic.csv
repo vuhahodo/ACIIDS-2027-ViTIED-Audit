@@ -1,0 +1,13 @@
+primary_topic,rank,hook_type,mean_viral_score,n,topic_overall_mean_vs,uplift_vs_topic_avg
+health,1,Curiosity Hook,4.886,148,4.46,0.426
+health,2,Informational Hook,4.405,822,4.46,-0.055
+tech_and_household,1,Curiosity Hook,3.596,69,3.18,0.416
+tech_and_household,2,Informational Hook,3.113,557,3.18,-0.067
+fashion,1,Curiosity Hook,5.518,139,5.271,0.248
+fashion,2,Informational Hook,5.245,1220,5.271,-0.025
+beauty,1,Curiosity Hook,5.017,183,4.729,0.289
+beauty,2,Informational Hook,4.712,1478,4.729,-0.017
+beauty,3,Emotional Hook,4.307,30,4.729,-0.421
+mom_and_baby,1,Curiosity Hook,4.289,117,4.115,0.175
+mom_and_baby,2,Informational Hook,4.07,614,4.115,-0.045
+food,1,Informational Hook,2.754,268,2.809,-0.055
