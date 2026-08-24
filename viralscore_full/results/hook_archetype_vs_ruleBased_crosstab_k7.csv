@@ -1,0 +1,8 @@
+rule_based_7nhom,cta_dominant,curiosity_dominant,emotional_dominant,informational_dominant,narrative_long,social_proof_dominant,urgency_dominant
+CTA Hook,3,0,1,0,2,0,0
+Curiosity Hook,104,34,138,33,106,96,117
+Emotional Hook,12,2,42,4,17,20,10
+Informational Hook,733,348,739,476,834,506,859
+Social Proof Hook,4,2,13,1,8,6,4
+Urgency Hook,8,3,10,2,16,3,11
+Visual Salience Hook,3,0,1,0,3,2,1
