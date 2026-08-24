@@ -120,11 +120,10 @@ def build_feature_set_a(df):
 # Feature Set B (TF-IDF/SVD)
 # ---------------------------------------------------------------------------
 
-def build_feature_set_b(df_train, df_test, feats_train_a, feats_test_a, n_components=20):
-    text_train = (df_train['vid_desc_clean'].fillna('') + ' ' + df_train['vid_hashtags_normalized'].fillna(''))
-    text_test = (df_test['vid_desc_clean'].fillna('') + ' ' + df_test['vid_hashtags_normalized'].fillna(''))
-
-    tfidf = TfidfVectorizer(max_features=500, min_df=3, token_pattern=r"[^\s,']+")
+def _fit_transform_text_svd(text_train, text_test, index_train, index_test,
+                             prefix, n_components, max_features=500, min_df=3):
+    """Fit TF-IDF + TruncatedSVD on a single text channel (train only), transform test."""
+    tfidf = TfidfVectorizer(max_features=max_features, min_df=min_df, token_pattern=r"[^\s,']+")
     tfidf_train = tfidf.fit_transform(text_train)
     tfidf_test = tfidf.transform(text_test)
 
@@ -133,12 +132,33 @@ def build_feature_set_b(df_train, df_test, feats_train_a, feats_test_a, n_compon
     svd_train = svd.fit_transform(tfidf_train)
     svd_test = svd.transform(tfidf_test)
 
-    svd_cols = [f'text_svd_{i}' for i in range(n_comp)]
-    svd_train_df = pd.DataFrame(svd_train, columns=svd_cols, index=feats_train_a.index)
-    svd_test_df = pd.DataFrame(svd_test, columns=svd_cols, index=feats_test_a.index)
+    cols = [f'{prefix}_svd_{i}' for i in range(n_comp)]
+    train_df = pd.DataFrame(svd_train, columns=cols, index=index_train)
+    test_df = pd.DataFrame(svd_test, columns=cols, index=index_test)
+    return train_df, test_df
 
-    feats_train_b = pd.concat([feats_train_a, svd_train_df], axis=1)
-    feats_test_b = pd.concat([feats_test_a, svd_test_df], axis=1)
+
+def build_feature_set_b(df_train, df_test, feats_train_a, feats_test_a, n_components=10):
+    """Set A + TF-IDF/SVD text signals from caption and hashtags, fit as two SEPARATE
+    channels (caption_svd_*, hashtag_svd_*) instead of one concatenated channel, so
+    their predictive contribution can be distinguished. n_components is per channel
+    (default 10+10=20, same total dimensionality as the previous single-channel version)."""
+    caption_train = df_train['vid_desc_clean'].fillna('')
+    caption_test = df_test['vid_desc_clean'].fillna('')
+    hashtag_train = df_train['vid_hashtags_normalized'].fillna('')
+    hashtag_test = df_test['vid_hashtags_normalized'].fillna('')
+
+    caption_train_df, caption_test_df = _fit_transform_text_svd(
+        caption_train, caption_test, feats_train_a.index, feats_test_a.index,
+        prefix='caption', n_components=n_components
+    )
+    hashtag_train_df, hashtag_test_df = _fit_transform_text_svd(
+        hashtag_train, hashtag_test, feats_train_a.index, feats_test_a.index,
+        prefix='hashtag', n_components=n_components
+    )
+
+    feats_train_b = pd.concat([feats_train_a, caption_train_df, hashtag_train_df], axis=1)
+    feats_test_b = pd.concat([feats_test_a, caption_test_df, hashtag_test_df], axis=1)
     return feats_train_b, feats_test_b
 
 

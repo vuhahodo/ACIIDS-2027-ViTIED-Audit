@@ -68,29 +68,51 @@ def build_feature_set_a(df):
 
     return feats
 
-def build_feature_set_b(df_train, df_stream, feats_train_a, feats_stream_a, n_components=20):
-    """Set A + TF-IDF/SVD text signals from caption + hashtags. Fit on train only."""
-    text_train = (df_train['vid_desc_clean'].fillna('') + ' ' + df_train['vid_hashtags_normalized'].fillna(''))
-    text_stream = (df_stream['vid_desc_clean'].fillna('') + ' ' + df_stream['vid_hashtags_normalized'].fillna(''))
-
-    tfidf = TfidfVectorizer(max_features=500, min_df=3, token_pattern=r"[^\s,']+")
+def _fit_transform_text_svd(text_train, text_stream, index_train, index_stream,
+                             prefix, n_components, max_features=500, min_df=3):
+    """Fit TF-IDF + TruncatedSVD on a single text channel (train only), transform stream.
+    Returns (train_df, stream_df) with columns '{prefix}_svd_0..n'."""
+    tfidf = TfidfVectorizer(max_features=max_features, min_df=min_df, token_pattern=r"[^\s,']+")
     tfidf_train = tfidf.fit_transform(text_train)
     tfidf_stream = tfidf.transform(text_stream)
 
-    n_comp = min(n_components, tfidf_train.shape[1]-1, tfidf_train.shape[0]-1)
+    n_comp = min(n_components, tfidf_train.shape[1] - 1, tfidf_train.shape[0] - 1)
     svd = TruncatedSVD(n_components=n_comp, random_state=RANDOM_STATE)
     svd_train = svd.fit_transform(tfidf_train)
     svd_stream = svd.transform(tfidf_stream)
 
-    svd_cols = [f'text_svd_{i}' for i in range(n_comp)]
-    svd_train_df = pd.DataFrame(svd_train, columns=svd_cols, index=feats_train_a.index)
-    svd_stream_df = pd.DataFrame(svd_stream, columns=svd_cols, index=feats_stream_a.index)
+    cols = [f'{prefix}_svd_{i}' for i in range(n_comp)]
+    train_df = pd.DataFrame(svd_train, columns=cols, index=index_train)
+    stream_df = pd.DataFrame(svd_stream, columns=cols, index=index_stream)
 
-    feats_train_b = pd.concat([feats_train_a, svd_train_df], axis=1)
-    feats_stream_b = pd.concat([feats_stream_a, svd_stream_df], axis=1)
-
-    print(f"TF-IDF vocab size: {len(tfidf.vocabulary_)}, SVD components: {n_comp}, "
+    print(f"[{prefix}] TF-IDF vocab size: {len(tfidf.vocabulary_)}, SVD components: {n_comp}, "
           f"explained variance: {svd.explained_variance_ratio_.sum():.3f}")
+
+    return train_df, stream_df
+
+def build_feature_set_b(df_train, df_stream, feats_train_a, feats_stream_a, n_components=10):
+    """Set A + TF-IDF/SVD text signals from caption and hashtags, fit as two SEPARATE
+    channels (caption_svd_*, hashtag_svd_*) so their predictive contribution can be
+    distinguished, matching the caption/hashtag grouping used in the paper's SHAP
+    analysis. Each channel gets its own TF-IDF vocabulary and SVD, fit on train only.
+    n_components is per channel (default 10+10=20, same total dimensionality as the
+    previous single-channel version)."""
+    caption_train = df_train['vid_desc_clean'].fillna('')
+    caption_stream = df_stream['vid_desc_clean'].fillna('')
+    hashtag_train = df_train['vid_hashtags_normalized'].fillna('')
+    hashtag_stream = df_stream['vid_hashtags_normalized'].fillna('')
+
+    caption_train_df, caption_stream_df = _fit_transform_text_svd(
+        caption_train, caption_stream, feats_train_a.index, feats_stream_a.index,
+        prefix='caption', n_components=n_components
+    )
+    hashtag_train_df, hashtag_stream_df = _fit_transform_text_svd(
+        hashtag_train, hashtag_stream, feats_train_a.index, feats_stream_a.index,
+        prefix='hashtag', n_components=n_components
+    )
+
+    feats_train_b = pd.concat([feats_train_a, caption_train_df, hashtag_train_df], axis=1)
+    feats_stream_b = pd.concat([feats_stream_a, caption_stream_df, hashtag_stream_df], axis=1)
 
     return feats_train_b, feats_stream_b
 
