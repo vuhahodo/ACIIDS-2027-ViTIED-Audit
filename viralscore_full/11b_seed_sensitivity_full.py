@@ -92,18 +92,17 @@ if __name__ == '__main__':
         feats_test_a = feats_test_a.reindex(columns=all_cols, fill_value=0)
 
         feats_train_b, feats_test_b = pipe08.build_feature_set_b(train_t, test_t, feats_train_a, feats_test_a)
-        feats_train_c = pipe08.build_feature_set_c(train_t, feats_train_a)
-        feats_test_c = pipe08.build_feature_set_c(test_t, feats_test_a)
+        feats_train_c, feats_test_c = pipe08.build_feature_set_c(train_t, test_t, feats_train_a, feats_test_a)
 
         feature_sets = {
             'SetA_metadata': (feats_train_a, feats_test_a),
             'SetB_metadata+text': (feats_train_b, feats_test_b),
-            'SetC_metadata+hook': (feats_train_c, feats_test_c),
+            'SetC_metadata+text+hook': (feats_train_c, feats_test_c),
         }
 
         model_fns = model_fns_for_seed(seed)
         for model_name, model_fn in model_fns.items():
-            for fs_name in ['SetA_metadata', 'SetC_metadata+hook']:
+            for fs_name in ['SetA_metadata']:
                 X_tr, X_te = feature_sets[fs_name]
                 cv_rho = pipe08.groupkfold_cv_generic(model_fn, X_tr, y_train, groups_train)
                 test_rho, test_r, test_mae, test_r2 = pipe08.evaluate_test(model_fn, X_tr, y_train, X_te, y_test)
@@ -121,6 +120,17 @@ if __name__ == '__main__':
             print(f"  [seed={seed}] {model_name} SetB_metadata+text (refit TF-IDF moi fold): "
                   f"CV={cv_rho:.4f} Test={test_rho:.4f} Gap={gap:.4f}")
             all_results.append({'seed': seed, 'feature_set': 'SetB_metadata+text', 'model': model_name,
+                                 'cv_spearman': cv_rho, 'test_spearman': test_rho,
+                                 'test_pearson': test_r, 'test_mae': test_mae, 'test_r2': test_r2,
+                                 'generalization_gap': gap})
+
+            cv_rho = pipe08.groupkfold_cv_setC(model_fn, train_t, feats_train_a, y_train, groups_train)
+            X_tr, X_te = feature_sets['SetC_metadata+text+hook']
+            test_rho, test_r, test_mae, test_r2 = pipe08.evaluate_test(model_fn, X_tr, y_train, X_te, y_test)
+            gap = cv_rho - test_rho
+            print(f"  [seed={seed}] {model_name} SetC_metadata+text+hook (refit TF-IDF moi fold): "
+                  f"CV={cv_rho:.4f} Test={test_rho:.4f} Gap={gap:.4f}")
+            all_results.append({'seed': seed, 'feature_set': 'SetC_metadata+text+hook', 'model': model_name,
                                  'cv_spearman': cv_rho, 'test_spearman': test_rho,
                                  'test_pearson': test_r, 'test_mae': test_mae, 'test_r2': test_r2,
                                  'generalization_gap': gap})

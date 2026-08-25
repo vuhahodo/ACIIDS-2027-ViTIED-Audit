@@ -23,10 +23,10 @@ plt.rcParams.update({'font.size': 11})
 # Figure 2: 15-configuration model comparison (Bang 2)
 # ---------------------------------------------------------------------------
 df = pd.read_csv(f'{RESULTS_DIR}/model_comparison_creatordisjoint.csv')
-set_order = ['SetA_metadata', 'SetB_metadata+text', 'SetC_metadata+hook']
-set_label = {'SetA_metadata': 'Set A (content metadata)', 'SetB_metadata+text': 'Set B (content + text)',
-             'SetC_metadata+hook': 'Set C (content + hook)'}
-set_colors = {'SetA_metadata': '#4c72b0', 'SetB_metadata+text': '#dd8452', 'SetC_metadata+hook': '#55a868'}
+set_order = ['SetA_metadata', 'SetB_metadata+text', 'SetC_metadata+text+hook']
+set_label = {'SetA_metadata': 'Bộ A (metadata)', 'SetB_metadata+text': 'Bộ B (metadata+text)',
+             'SetC_metadata+text+hook': 'Bộ C (metadata+text+hook)'}
+set_colors = {'SetA_metadata': '#4c72b0', 'SetB_metadata+text': '#dd8452', 'SetC_metadata+text+hook': '#55a868'}
 model_order = ['LinearRegression', 'RandomForest', 'XGBoost', 'LightGBM', 'CatBoost']
 
 fig, ax = plt.subplots(figsize=(9, 5.2))

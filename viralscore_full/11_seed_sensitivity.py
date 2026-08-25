@@ -93,11 +93,10 @@ if __name__ == '__main__':
         feats_test_a = feats_test_a.reindex(columns=all_cols, fill_value=0)
 
         feats_train_b, feats_test_b = pipe08.build_feature_set_b(train_t, test_t, feats_train_a, feats_test_a)
-        feats_train_c = pipe08.build_feature_set_c(train_t, feats_train_a)
-        feats_test_c = pipe08.build_feature_set_c(test_t, feats_test_a)
+        feats_train_c, feats_test_c = pipe08.build_feature_set_c(train_t, test_t, feats_train_a, feats_test_a)
 
         for fs_name, (X_tr, X_te) in [('SetB_metadata+text', (feats_train_b, feats_test_b)),
-                                       ('SetC_metadata+hook', (feats_train_c, feats_test_c))]:
+                                       ('SetC_metadata+text+hook', (feats_train_c, feats_test_c))]:
             rho, r, mae, r2 = evaluate_test(lambda: make_catboost(seed), X_tr, y_train, X_te, y_test)
             print(f"  [{fs_name}] CatBoost: Spearman={rho:.4f} R2={r2:.4f} MAE={mae:.4f}")
             results.append({'seed': seed, 'feature_set': fs_name, 'model': 'CatBoost',
@@ -118,7 +117,7 @@ if __name__ == '__main__':
     summary.to_csv(f'{RESULTS_DIR}/seed_sensitivity_summary.csv')
 
     seed42_row_b = results_df[(results_df.seed == 42) & (results_df.feature_set == 'SetB_metadata+text')]
-    seed42_row_c = results_df[(results_df.seed == 42) & (results_df.feature_set == 'SetC_metadata+hook')]
+    seed42_row_c = results_df[(results_df.seed == 42) & (results_df.feature_set == 'SetC_metadata+text+hook')]
     print(f"\nDoi chieu voi Bang 2 (seed=42 dang bao cao trong bai): "
           f"SetB={seed42_row_b['test_spearman'].values[0]:.4f} (bai bao: 0.4994), "
           f"SetC={seed42_row_c['test_spearman'].values[0]:.4f} (bai bao: 0.4891)")

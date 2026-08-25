@@ -17,10 +17,10 @@ OUT_DIR = 'viralscore_full/paper_figures'
 plt.rcParams.update({'font.size': 11})
 
 df = pd.read_csv(f'{RESULTS_DIR}/seed_sensitivity_full_summary.csv')
-set_order = ['SetA_metadata', 'SetB_metadata+text', 'SetC_metadata+hook']
+set_order = ['SetA_metadata', 'SetB_metadata+text', 'SetC_metadata+text+hook']
 set_label = {'SetA_metadata': 'Bộ A (metadata)', 'SetB_metadata+text': 'Bộ B (metadata+text)',
-             'SetC_metadata+hook': 'Bộ C (metadata+hook)'}
-set_colors = {'SetA_metadata': '#4c72b0', 'SetB_metadata+text': '#dd8452', 'SetC_metadata+hook': '#55a868'}
+             'SetC_metadata+text+hook': 'Bộ C (metadata+text+hook)'}
+set_colors = {'SetA_metadata': '#4c72b0', 'SetB_metadata+text': '#dd8452', 'SetC_metadata+text+hook': '#55a868'}
 model_order = ['LinearRegression', 'RandomForest', 'XGBoost', 'LightGBM', 'CatBoost']
 
 fig, ax = plt.subplots(figsize=(9, 5.2))

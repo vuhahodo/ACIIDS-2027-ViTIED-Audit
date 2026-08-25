@@ -9,7 +9,8 @@ Phuong phap:
      moi (GroupShuffleSplit, seed=42), dam bao ZERO creator trung giua 2 phia.
   3. Target Viral Score duoc tinh lai tu dau: share-median va winsor q99 duoc fit
      TREN TAP TRAIN MOI (khong dung lai gia tri fit tren tap train goc).
-  4. Feature Set A/B/C duoc xay dung lai tren tap train/test moi (TF-IDF/SVD cua Set B
+  4. Feature Set A/B/C duoc xay dung lai tren tap train/test moi (Set A = metadata,
+     Set B = metadata + TF-IDF/SVD text, Set C = metadata + text + hook; TF-IDF/SVD
      fit tren train moi, transform sang test moi; refit lai trong tung fold GroupKFold
      khi tinh CV, giong dung phuong phap luan cua 03_model_comparison.py).
   5. 15 cau hinh (5 model x 3 bo dac trung) duoc danh gia bang GroupKFold CV (5 fold,
@@ -163,7 +164,7 @@ def build_feature_set_b(df_train, df_test, feats_train_a, feats_test_a, n_compon
 
 
 # ---------------------------------------------------------------------------
-# Feature Set C (hook rule-based features)
+# Hook rule-based features (dung trong Feature Set C)
 # ---------------------------------------------------------------------------
 
 AUDIO_KEY_MAP = {
@@ -247,7 +248,7 @@ def extract_hook_features(raw_json):
     return feats
 
 
-def build_feature_set_c(df, feats_set_a):
+def build_hook_features(df, feats_set_a):
     hook_feats = df['hook'].apply(extract_hook_features)
     hook_df = pd.DataFrame(list(hook_feats), index=df.index)
     hook_df['hook_scene_change_rate'] = hook_df['hook_n_scene_changes'] / 5.0
@@ -257,6 +258,19 @@ def build_feature_set_c(df, feats_set_a):
         0
     )
     return pd.concat([feats_set_a, hook_df], axis=1)
+
+
+def build_feature_set_c(df_train, df_test, feats_train_a, feats_test_a):
+    """Bo C = Bo B hop dac trung hook: metadata + caption/hashtag SVD (Bo B) + 14 dac trung
+    hook, khong lap lai 9 cot metadata chung. Tra loi cau hoi lieu van ban va hook co
+    bo sung thong tin cho nhau hay khong, thay vi chi canh tranh."""
+    feats_train_b, feats_test_b = build_feature_set_b(df_train, df_test, feats_train_a, feats_test_a)
+    feats_train_hook = build_hook_features(df_train, feats_train_a)
+    feats_test_hook = build_hook_features(df_test, feats_test_a)
+    hook_cols = [c for c in feats_train_hook.columns if c.startswith('hook_')]
+    feats_train_c = pd.concat([feats_train_b, feats_train_hook[hook_cols]], axis=1)
+    feats_test_c = pd.concat([feats_test_b, feats_test_hook[hook_cols]], axis=1)
+    return feats_train_c, feats_test_c
 
 
 # ---------------------------------------------------------------------------
@@ -421,6 +435,28 @@ def groupkfold_cv_setB(model_fn, train_raw, feats_train_a, y, groups, n_splits=N
     return np.mean(scores)
 
 
+def groupkfold_cv_setC(model_fn, train_raw, feats_train_a, y, groups, n_splits=N_SPLITS_CV):
+    gkf = GroupKFold(n_splits=n_splits)
+    scores = []
+    for tr_idx, val_idx in gkf.split(feats_train_a, y, groups):
+        df_fold_train = train_raw.iloc[tr_idx].reset_index(drop=True)
+        df_fold_val = train_raw.iloc[val_idx].reset_index(drop=True)
+        feats_fold_train_a = feats_train_a.iloc[tr_idx].reset_index(drop=True)
+        feats_fold_val_a = feats_train_a.iloc[val_idx].reset_index(drop=True)
+        feats_fold_train_c, feats_fold_val_c = build_feature_set_c(
+            df_fold_train, df_fold_val, feats_fold_train_a, feats_fold_val_a
+        )
+        imputer = SimpleImputer(strategy='median')
+        X_tr = imputer.fit_transform(feats_fold_train_c)
+        X_val = imputer.transform(feats_fold_val_c)
+        model = model_fn()
+        model.fit(X_tr, y.iloc[tr_idx])
+        pred = model.predict(X_val)
+        rho, _ = spearmanr(y.iloc[val_idx], pred)
+        scores.append(rho)
+    return np.mean(scores)
+
+
 def evaluate_test(model_fn, X_train, y_train, X_test, y_test):
     imputer = SimpleImputer(strategy='median')
     X_train_imp = imputer.fit_transform(X_train)
@@ -471,19 +507,18 @@ if __name__ == '__main__':
     feats_test_a = feats_test_a.reindex(columns=all_cols, fill_value=0)
 
     feats_train_b, feats_test_b = build_feature_set_b(train_t, test_t, feats_train_a, feats_test_a)
-    feats_train_c = build_feature_set_c(train_t, feats_train_a)
-    feats_test_c = build_feature_set_c(test_t, feats_test_a)
+    feats_train_c, feats_test_c = build_feature_set_c(train_t, test_t, feats_train_a, feats_test_a)
 
     feature_sets = {
         'SetA_metadata': (feats_train_a, feats_test_a),
         'SetB_metadata+text': (feats_train_b, feats_test_b),
-        'SetC_metadata+hook': (feats_train_c, feats_test_c),
+        'SetC_metadata+text+hook': (feats_train_c, feats_test_c),
     }
 
     # ---- 15-configuration comparison ----
     results = []
     for model_name, model_fn in MODEL_FNS.items():
-        for fs_name in ['SetA_metadata', 'SetC_metadata+hook']:
+        for fs_name in ['SetA_metadata']:
             X_tr, X_te = feature_sets[fs_name]
             print(f"[GroupKFold CV] {model_name} on {fs_name}...")
             cv_rho = groupkfold_cv_generic(model_fn, X_tr, y_train, groups_train)
@@ -504,6 +539,16 @@ if __name__ == '__main__':
                          'test_spearman': test_rho, 'test_pearson': test_r,
                          'test_mae': test_mae, 'test_r2': test_r2, 'generalization_gap': gap})
 
+        print(f"[GroupKFold CV] {model_name} on SetC_metadata+text+hook (refit TF-IDF moi fold)...")
+        cv_rho = groupkfold_cv_setC(model_fn, train_t, feats_train_a, y_train, groups_train)
+        X_tr, X_te = feature_sets['SetC_metadata+text+hook']
+        test_rho, test_r, test_mae, test_r2 = evaluate_test(model_fn, X_tr, y_train, X_te, y_test)
+        gap = cv_rho - test_rho
+        print(f"  CV Spearman={cv_rho:.4f} | Test Spearman={test_rho:.4f} | Gap={gap:.4f}")
+        results.append({'feature_set': 'SetC_metadata+text+hook', 'model': model_name, 'cv_spearman': cv_rho,
+                         'test_spearman': test_rho, 'test_pearson': test_r,
+                         'test_mae': test_mae, 'test_r2': test_r2, 'generalization_gap': gap})
+
     results_df = pd.DataFrame(results).sort_values('test_spearman', ascending=False)
     print("\n=== FINAL RANKING (creator-disjoint test, by test Spearman) ===")
     print(results_df.to_string(index=False))
@@ -511,7 +556,7 @@ if __name__ == '__main__':
 
     # ---- SHAP (best config: CatBoost + Set C) ----
     print("\n[SHAP] Fitting CatBoost + Set C on new train, explaining on new test...")
-    X_tr, X_te = feature_sets['SetC_metadata+hook']
+    X_tr, X_te = feature_sets['SetC_metadata+text+hook']
     imputer = SimpleImputer(strategy='median')
     X_tr_imp = pd.DataFrame(imputer.fit_transform(X_tr), columns=X_tr.columns)
     X_te_imp = pd.DataFrame(imputer.transform(X_te), columns=X_te.columns)
@@ -528,6 +573,8 @@ if __name__ == '__main__':
             return 'Topic'
         if f.startswith('hook_'):
             return 'Hook (5s đầu)'
+        if f.startswith('caption_svd_') or f.startswith('hashtag_svd_'):
+            return 'Text (caption/hashtag)'
         if f in ['post_hour', 'post_day_num', 'is_weekend', 'post_hour_sin', 'post_hour_cos']:
             return 'Timing'
         if f in ['music_nused', 'log_music_nused', 'music_originality']:
