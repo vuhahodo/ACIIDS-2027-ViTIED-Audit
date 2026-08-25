@@ -1,8 +1,7 @@
 """
-Buoc 12: Sinh lai cac hinh cho bai bao tu KET QUA THAT hien tai (creator-disjoint),
-thay cho cac hinh cu (model_comparison_bar.png, shap_grouped.png, shap_summary.png trong
-viralscore_full/figures/) von duoc tinh tren pipeline/tap du lieu CU, khong con khop voi
-so lieu dang bao cao trong VN_ViTIED_Hook_Paper_VI.md.
+Buoc 12: Sinh lai cac hinh cho bai bao tu KET QUA THAT hien tai (creator-disjoint).
+Figure 2 gop GroupKFold CV va danh gia qua 5 lan chia creator (Buoc 11b) thanh MOT
+thi nghiem duy nhat (khong tach rieng single-split va multi-seed nhu truoc).
 """
 import sys
 sys.stdout.reconfigure(encoding='utf-8')
@@ -20,9 +19,10 @@ OUT_DIR = 'viralscore_full/paper_figures'
 plt.rcParams.update({'font.size': 11})
 
 # ---------------------------------------------------------------------------
-# Figure 2: 15-configuration model comparison (Bang 2)
+# Figure 2: 15-configuration model comparison, GroupKFold CV + 5-lan chia creator
+# gop lam MOT thi nghiem duy nhat (Bang 2) - cot = TB, error bar = std qua 5 seed
 # ---------------------------------------------------------------------------
-df = pd.read_csv(f'{RESULTS_DIR}/model_comparison_creatordisjoint.csv')
+df = pd.read_csv(f'{RESULTS_DIR}/seed_sensitivity_full_summary.csv')
 set_order = ['SetA_metadata', 'SetB_metadata+text', 'SetC_metadata+text+hook']
 set_label = {'SetA_metadata': 'Bộ A (metadata)', 'SetB_metadata+text': 'Bộ B (metadata+text)',
              'SetC_metadata+text+hook': 'Bộ C (metadata+text+hook)'}
@@ -33,19 +33,20 @@ fig, ax = plt.subplots(figsize=(9, 5.2))
 bar_width = 0.25
 x_base = range(len(model_order))
 for i, fs in enumerate(set_order):
-    vals = []
+    means, stds = [], []
     for model in model_order:
         row = df[(df.feature_set == fs) & (df.model == model)]
-        vals.append(row['test_spearman'].values[0] if len(row) else 0)
+        means.append(row['test_spearman_mean'].values[0] if len(row) else 0)
+        stds.append(row['test_spearman_std'].values[0] if len(row) else 0)
     xs = [x + (i - 1) * bar_width for x in x_base]
-    ax.bar(xs, vals, width=bar_width, label=set_label[fs], color=set_colors[fs], edgecolor='none')
+    ax.bar(xs, means, width=bar_width, yerr=stds, capsize=3,
+           label=set_label[fs], color=set_colors[fs], edgecolor='none')
 
 ax.set_xticks(list(x_base))
 ax.set_xticklabels(model_order, rotation=15)
-ax.set_ylim(0, 1.0)
-ax.set_yticks([i / 10 for i in range(0, 11, 2)])
-ax.set_ylabel('Spearman correlation (creator-disjoint test set)', fontsize=10)
-ax.set_title('So sánh hiệu năng dự báo Viral Score (tập kiểm định creator-disjoint)')
+ax.set_ylim(0, 0.6)
+ax.set_ylabel('Spearman kiểm định TB ± std (5 lần chia creator)', fontsize=10)
+ax.set_title('So sánh hiệu năng dự báo Viral Score: 15 cấu hình × 5 lần chia creator (42/123/456/789/1010)')
 ax.legend(frameon=True, loc='upper right')
 for spine in ['top', 'right']:
     ax.spines[spine].set_visible(False)
