@@ -1,44 +1,44 @@
 feature,mean_abs_shap,group
-vid_duration_sec,0.6651576022253222,Video/Content Technical
-hashtag_svd_5,0.27338950905003917,Text (caption/hashtag)
-hashtag_svd_8,0.13447087215368309,Text (caption/hashtag)
-hashtag_svd_1,0.11510612110370065,Text (caption/hashtag)
-hashtag_svd_7,0.10865868391659846,Text (caption/hashtag)
-hook_has_music,0.09125304335189711,Hook (5s đầu)
-post_hour,0.08433452368380819,Timing
-hashtag_svd_2,0.07660077117026153,Text (caption/hashtag)
-log_music_nused,0.0756662956294663,Music
-hook_n_text_segments,0.06770740371138055,Hook (5s đầu)
-hashtag_svd_9,0.0650588231733655,Text (caption/hashtag)
-hashtag_svd_6,0.06204505656849531,Text (caption/hashtag)
-hook_text_char_count,0.061988070382736814,Hook (5s đầu)
-hashtag_svd_3,0.04909647754970384,Text (caption/hashtag)
-hashtag_svd_0,0.044341657790496404,Text (caption/hashtag)
-caption_svd_9,0.042080670705542327,Text (caption/hashtag)
-hook_has_voice,0.03988518709435048,Hook (5s đầu)
-hook_n_speech_segments,0.03379733345590406,Hook (5s đầu)
-music_nused,0.03351082511402511,Music
-hook_has_ambient,0.03288807570940791,Hook (5s đầu)
-hashtag_svd_4,0.03252132513587282,Text (caption/hashtag)
-post_hour_cos,0.03166152093935599,Timing
-hook_speech_word_count,0.03157441387029978,Hook (5s đầu)
-caption_svd_6,0.030662486648900148,Text (caption/hashtag)
-caption_svd_0,0.02813698056234378,Text (caption/hashtag)
-hook_avg_words_per_speech_seg,0.0274326863846048,Hook (5s đầu)
-hook_n_camera_moves,0.02413021257910684,Hook (5s đầu)
-post_hour_sin,0.02248946150574426,Timing
-caption_svd_8,0.020312513318933897,Text (caption/hashtag)
-music_originality,0.01890865867602302,Music
-caption_svd_1,0.01759255670298284,Text (caption/hashtag)
-caption_svd_7,0.017322285585705373,Text (caption/hashtag)
-caption_svd_5,0.016741458351966776,Text (caption/hashtag)
-caption_svd_3,0.01667054976902193,Text (caption/hashtag)
-hook_scene_change_rate,0.01384388577031433,Hook (5s đầu)
-hook_has_onscreen_text,0.01291823837805205,Hook (5s đầu)
-caption_svd_4,0.012833955114791372,Text (caption/hashtag)
-post_day_num,0.012225671345855652,Timing
-caption_svd_2,0.00890279007356977,Text (caption/hashtag)
-hook_has_sfx,0.007603148129129122,Hook (5s đầu)
-hook_n_scene_changes,0.007133262065506142,Hook (5s đầu)
-hook_has_speech,0.0035828061627073762,Hook (5s đầu)
-is_weekend,0.0012594811422683488,Timing
+vid_duration_sec,1.4488207798071917,Video/Content Technical
+hashtag_svd_9,1.0093315458741174,Text (caption/hashtag)
+hashtag_svd_3,0.771749385160853,Text (caption/hashtag)
+hashtag_svd_8,0.7139958108336003,Text (caption/hashtag)
+caption_svd_4,0.6550521417135611,Text (caption/hashtag)
+hook_has_music,0.6445525785123253,Hook (5s đầu)
+hashtag_svd_7,0.456777065842831,Text (caption/hashtag)
+hook_n_speech_segments,0.4333033389323208,Hook (5s đầu)
+hashtag_svd_1,0.40977291313329817,Text (caption/hashtag)
+caption_svd_0,0.3883832910192861,Text (caption/hashtag)
+hook_speech_word_count,0.35414370420973856,Hook (5s đầu)
+hashtag_svd_4,0.3486697377585581,Text (caption/hashtag)
+hashtag_svd_6,0.33768456015498766,Text (caption/hashtag)
+hook_n_text_segments,0.3332663734547566,Hook (5s đầu)
+hashtag_svd_2,0.3321481617279081,Text (caption/hashtag)
+hashtag_svd_0,0.3273447062803084,Text (caption/hashtag)
+hook_n_camera_moves,0.29090306825558987,Hook (5s đầu)
+hashtag_svd_5,0.2713824187536396,Text (caption/hashtag)
+caption_svd_5,0.2169643893247641,Text (caption/hashtag)
+caption_svd_3,0.20731643389539448,Text (caption/hashtag)
+log_music_nused,0.19000777116128348,Music
+music_nused,0.1865912712517566,Music
+caption_svd_8,0.1719945005117924,Text (caption/hashtag)
+post_hour_sin,0.1707498960299102,Timing
+caption_svd_1,0.1659830468061921,Text (caption/hashtag)
+hook_text_char_count,0.1643889183864427,Hook (5s đầu)
+post_hour,0.15217002920076908,Timing
+caption_svd_9,0.15141019561068855,Text (caption/hashtag)
+hook_avg_words_per_speech_seg,0.14856737234072134,Hook (5s đầu)
+caption_svd_6,0.1303533961404026,Text (caption/hashtag)
+caption_svd_7,0.12849147429720392,Text (caption/hashtag)
+music_originality,0.11964776222980643,Music
+post_hour_cos,0.11651897837995155,Timing
+hook_has_sfx,0.10384873736357446,Hook (5s đầu)
+caption_svd_2,0.09926184618531127,Text (caption/hashtag)
+hook_n_scene_changes,0.09567616628693448,Hook (5s đầu)
+post_day_num,0.08119617673374978,Timing
+hook_has_ambient,0.07382903725901074,Hook (5s đầu)
+hook_scene_change_rate,0.05414055485616393,Hook (5s đầu)
+hook_has_speech,0.04796300842915794,Hook (5s đầu)
+hook_has_onscreen_text,0.04520610516750185,Hook (5s đầu)
+is_weekend,0.020533754365570877,Timing
+hook_has_voice,0.017446601951025303,Hook (5s đầu)
