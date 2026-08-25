@@ -1,7 +1,7 @@
 ,best_hook_type,best_hook_mean_vs,best_hook_n,topic_overall_mean_vs,uplift_vs_topic_avg
-beauty,Curiosity Hook,4.941,161,4.506,0.435
-health,Curiosity Hook,4.475,112,4.166,0.31
-fashion,Curiosity Hook,5.476,146,5.225,0.251
-tech_and_household,Curiosity Hook,3.231,65,3.007,0.223
-mom_and_baby,Curiosity Hook,4.448,117,4.252,0.197
-food,Informational Hook,2.882,311,2.922,-0.04
+health,Curiosity Hook,4.823,159,4.382,0.44
+tech_and_household,Curiosity Hook,3.554,81,3.161,0.394
+mom_and_baby,Emotional Hook,4.382,33,3.988,0.393
+beauty,Curiosity Hook,4.951,224,4.668,0.283
+fashion,Curiosity Hook,5.463,162,5.189,0.274
+food,Informational Hook,2.733,332,2.778,-0.044
