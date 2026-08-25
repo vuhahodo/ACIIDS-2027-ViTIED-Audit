@@ -54,8 +54,8 @@ MIN_SAMPLES = 30
 DATA_DIR = 'data'
 RESULTS_DIR = 'viralscore_full/results'
 
-TARGET_LOWER_Q = 0.00
-TARGET_UPPER_Q = 0.99
+WEIGHTS = {'view': 1.0, 'like': 3.0, 'comment': 5.0, 'share': 7.0, 'save': 4.0}
+WINSOR_PCTL = 99.0
 
 
 # ---------------------------------------------------------------------------
@@ -71,22 +71,23 @@ def build_viral_score(df):
     return df
 
 
-def finalize_viral_score(df, share_impute_value, winsor_cap=None, fit_winsor=False):
-    """Viral Score = engagement rate (like+comment+share+save)/max(view,1)*100,
-    winsorized to [q0, q99] cua tap train, roi min-max scale ve [0,100] (Cong thuc 1-3,
-    CSoNet2026_Viral_Score_Prediction.md)."""
+def finalize_viral_score(df, share_impute_value, winsor_cap=None, fit_winsor=False, weights=None):
+    """Viral Score = ln(1 + min(weighted_sum, q99)/max(existtime_hrs,1)), weighted_sum
+    = w_v*view + w_l*like + w_c*comment + w_s*share + w_sv*save, q99 fit tren tap train."""
+    if weights is None:
+        weights = WEIGHTS
     df = df.copy()
     df['vid_nshare'] = df['vid_nshare'].fillna(share_impute_value)
-    engagement_rate = (
-        df['vid_nlike'] + df['vid_ncomment'] + df['vid_nshare'] + df['vid_nsave']
-    ) / df['vid_nview'].clip(lower=1) * 100
+    weighted = (
+        weights['view'] * df['vid_nview'] + weights['like'] * df['vid_nlike'] +
+        weights['comment'] * df['vid_ncomment'] + weights['share'] * df['vid_nshare'] +
+        weights['save'] * df['vid_nsave']
+    )
     if fit_winsor:
-        q_low = np.percentile(engagement_rate.dropna(), TARGET_LOWER_Q * 100)
-        q_high = np.percentile(engagement_rate.dropna(), TARGET_UPPER_Q * 100)
-        winsor_cap = (q_low, q_high)
-    q_low, q_high = winsor_cap
-    clipped = engagement_rate.clip(lower=q_low, upper=q_high)
-    df['viral_score'] = 100 * (clipped - q_low) / (q_high - q_low)
+        winsor_cap = np.percentile(weighted.dropna(), WINSOR_PCTL)
+    weighted = weighted.clip(upper=winsor_cap)
+    exposure = df['vid_existtime_hrs'].clip(lower=1.0)
+    df['viral_score'] = np.log1p(weighted / exposure)
     return df, winsor_cap
 
 

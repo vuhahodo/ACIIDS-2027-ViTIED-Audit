@@ -20,7 +20,7 @@ stages = [
     ("2. Hook annotation",
      "Second-by-second multimodal labeling of first 5s", '#e8f6f0', '#1a7a5e'),
     ("3. Viral Score construction",
-     "Engagement rate (like+comment+share+save / views),\nwinsorized [0,99], min-max scaled to [0,100]", '#eee8fa', '#5b3fa8'),
+     "Weighted engagement (view/like/comment/share/save),\nwinsorized at p99, normalized by exist-time, log-scaled", '#eee8fa', '#5b3fa8'),
     ("4. Feature engineering",
      "Three nested sets: Set A, Set B (+text), Set C (+hook)", '#eee8fa', '#5b3fa8'),
     ("5. Model training and evaluation",

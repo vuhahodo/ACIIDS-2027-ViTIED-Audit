@@ -1,6 +1,6 @@
 topic,kruskal_stat,p_value,significant_at_0.05
-health,2.039,0.1533228756719613,False
-tech_and_household,2.473,0.11585098534360959,False
-fashion,2.683,0.10140398012986075,False
-beauty,3.478,0.1756522017534189,False
-mom_and_baby,0.132,0.9362889345240368,False
+health,9.694,0.0018487581423251337,True
+tech_and_household,2.665,0.10255897454525391,False
+fashion,2.697,0.10056548698387997,False
+beauty,5.874,0.05302629321380936,False
+mom_and_baby,2.656,0.2650080982406394,False

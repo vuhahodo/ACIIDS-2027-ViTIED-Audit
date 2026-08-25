@@ -58,7 +58,7 @@ plt.close()
 print('Saved figure2_model_comparison.png')
 
 # ---------------------------------------------------------------------------
-# Figure 3: SHAP grouped importance (Bang 3), Random Forest + Set C - bieu do pie
+# Figure 3: SHAP grouped importance (Bang 3), CatBoost + Set C - bieu do pie
 # TB qua 5 lan chia creator (khong chi seed=42), tu Buoc 13_multiseed_shap.py
 # ---------------------------------------------------------------------------
 shap_grp = pd.read_csv(f'{RESULTS_DIR}/shap_group_multiseed_summary.csv')
@@ -77,7 +77,7 @@ wedges, texts, autotexts = ax.pie(
 for autotext in autotexts:
     autotext.set_color('white')
     autotext.set_fontweight('bold')
-ax.set_title("SHAP theo nhóm - Random Forest + Bộ C, TB qua 5 lần chia creator")
+ax.set_title("SHAP theo nhóm - CatBoost + Bộ C, TB qua 5 lần chia creator")
 ax.axis('equal')
 plt.tight_layout()
 plt.savefig(f'{OUT_DIR}/figure3_shap_grouped.png', dpi=150, bbox_inches='tight')
