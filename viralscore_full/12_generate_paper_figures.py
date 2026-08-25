@@ -58,10 +58,11 @@ plt.close()
 print('Saved figure2_model_comparison.png')
 
 # ---------------------------------------------------------------------------
-# Figure 3: SHAP grouped importance (Bang 4), CatBoost + Set C - bieu do pie
+# Figure 3: SHAP grouped importance (Bang 3), CatBoost + Set C - bieu do pie
+# TB qua 5 lan chia creator (khong chi seed=42), tu Buoc 13_multiseed_shap.py
 # ---------------------------------------------------------------------------
-shap_grp = pd.read_csv(f'{RESULTS_DIR}/shap_group_importance_creatordisjoint.csv')
-shap_grp.columns = ['group', 'pct']
+shap_grp = pd.read_csv(f'{RESULTS_DIR}/shap_group_multiseed_summary.csv')
+shap_grp = shap_grp.rename(columns={'mean': 'pct'})[['group', 'pct']]
 shap_grp = shap_grp.sort_values('pct', ascending=False)
 
 pie_colors = ['#4C72B0', '#DD8452', '#55A868', '#C44E52', '#8172B2']
@@ -76,7 +77,7 @@ wedges, texts, autotexts = ax.pie(
 for autotext in autotexts:
     autotext.set_color('white')
     autotext.set_fontweight('bold')
-ax.set_title("SHAP theo nhóm - CatBoost + Bộ C (tập kiểm định creator-disjoint)")
+ax.set_title("SHAP theo nhóm - CatBoost + Bộ C, TB qua 5 lần chia creator")
 ax.axis('equal')
 plt.tight_layout()
 plt.savefig(f'{OUT_DIR}/figure3_shap_grouped.png', dpi=150, bbox_inches='tight')
