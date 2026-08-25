@@ -1,10 +1,10 @@
 """
-Buoc 13: SHAP theo nhom cho CatBoost + Bo C, lap lai tren ca 5 lan chia creator
+Buoc 13: SHAP theo nhom cho Random Forest + Bo C, lap lai tren ca 5 lan chia creator
 (khong chi seed=42), theo de xuat phan bien: kiem tra do on dinh cua ty trong
 dong gop tung nhom SHAP va thu hang cac dac trung qua nhieu lan chia.
 
 Cho moi seed: chia lai creator-disjoint 80/20, xay lai target + Bo A/Bo C, fit
-CatBoost tren Bo C, tinh SHAP TreeExplainer tren tap kiem dinh, gom theo nhom.
+Random Forest tren Bo C, tinh SHAP TreeExplainer tren tap kiem dinh, gom theo nhom.
 Luu ket qua tho + tom tat TB/std qua 5 seed. Rieng seed=42 (lan chia bao cao
 chinh), them bieu do SHAP summary (beeswarm) o cap do dac trung don le.
 """
@@ -67,7 +67,7 @@ if __name__ == '__main__':
     pooled_X_te_imp = []
 
     for seed in SEEDS:
-        print(f"\n{'='*70}\n[seed={seed}] SHAP CatBoost + Bo C\n{'='*70}")
+        print(f"\n{'='*70}\n[seed={seed}] SHAP Random Forest + Bo C\n{'='*70}")
         gss = GroupShuffleSplit(n_splits=1, test_size=TEST_CREATOR_FRAC, random_state=seed)
         tr_idx, te_idx = next(gss.split(full_raw, groups=creators_full))
         new_train_raw = full_raw.iloc[tr_idx].reset_index(drop=True)
@@ -93,8 +93,8 @@ if __name__ == '__main__':
         X_tr_imp = pd.DataFrame(imputer.fit_transform(feats_train_c), columns=feats_train_c.columns)
         X_te_imp = pd.DataFrame(imputer.transform(feats_test_c), columns=feats_test_c.columns)
 
-        model = pipe08.CatBoostRegressor(iterations=300, depth=6, learning_rate=0.05,
-                                          random_state=seed, verbose=False)
+        model = pipe08.RandomForestRegressor(n_estimators=300, max_depth=12, min_samples_leaf=3,
+                             random_state=seed, n_jobs=-1)
         model.fit(X_tr_imp, y_train)
         explainer = shap.TreeExplainer(model)
         shap_values = explainer.shap_values(X_te_imp)

@@ -58,7 +58,7 @@ plt.close()
 print('Saved figure2_model_comparison.png')
 
 # ---------------------------------------------------------------------------
-# Figure 3: SHAP grouped importance (Bang 3), CatBoost + Set C - bieu do pie
+# Figure 3: SHAP grouped importance (Bang 3), Random Forest + Set C - bieu do pie
 # TB qua 5 lan chia creator (khong chi seed=42), tu Buoc 13_multiseed_shap.py
 # ---------------------------------------------------------------------------
 shap_grp = pd.read_csv(f'{RESULTS_DIR}/shap_group_multiseed_summary.csv')
@@ -77,7 +77,7 @@ wedges, texts, autotexts = ax.pie(
 for autotext in autotexts:
     autotext.set_color('white')
     autotext.set_fontweight('bold')
-ax.set_title("SHAP theo nhóm - CatBoost + Bộ C, TB qua 5 lần chia creator")
+ax.set_title("SHAP theo nhóm - Random Forest + Bộ C, TB qua 5 lần chia creator")
 ax.axis('equal')
 plt.tight_layout()
 plt.savefig(f'{OUT_DIR}/figure3_shap_grouped.png', dpi=150, bbox_inches='tight')
@@ -98,7 +98,7 @@ ax.set_yscale('log')
 ax.set_xticks(range(len(dist)))
 ax.set_xticklabels(dist.index, rotation=30, ha='right')
 ax.set_ylabel('Số video (thang log)')
-ax.set_title(f'Phân bố hook-type nội dung, tập train creator-disjoint (n={int(total)})')
+ax.set_title(f'Phân bố hook-type nội dung, toàn bộ VN-ViTIED-Hook (n={int(total)})')
 for bar, n, p in zip(bars, dist.values, pct.values):
     ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() * 1.1,
             f'{int(n)}\n({p:.1f}%)', ha='center', fontsize=8.5)
@@ -123,7 +123,7 @@ for bar, (idx, row) in zip(bars, best.iterrows()):
             label, va='center', ha='left' if x >= 0 else 'right', fontsize=8.5)
 ax.axvline(0, color='black', linewidth=0.8)
 ax.set_xlabel('Uplift Viral Score so với trung bình ngành')
-ax.set_title('Loại hook tốt nhất theo ngành (tập train creator-disjoint)')
+ax.set_title('Loại hook tốt nhất theo ngành (toàn bộ VN-ViTIED-Hook)')
 plt.tight_layout()
 plt.savefig(f'{OUT_DIR}/figure5_hooktype_best_per_topic.png', dpi=150, bbox_inches='tight')
 plt.close()
