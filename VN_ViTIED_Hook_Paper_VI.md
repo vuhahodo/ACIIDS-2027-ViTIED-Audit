@@ -33,7 +33,7 @@ Nghiên cứu này giải quyết khoảng trống đó bằng VN-ViTIED-Hook, m
 - Thực hiện so sánh có kiểm soát của năm mô hình học máy trên ba bộ đặc trưng lồng nhau, không phụ thuộc creator (tổng 15 cấu hình), được đánh giá trên một tập kiểm định phân tách TRIỆT ĐỂ theo creator (0% creator trùng lặp giữa huấn luyện và kiểm định) kết hợp kiểm định chéo phân tách theo creator (GroupKFold) trong nội bộ huấn luyện, phản ánh đúng kịch bản cold-start cho creator hoàn toàn mới, và diễn giải hành vi mô hình bằng SHAP theo nhóm.
 - Xây dựng một taxonomy hook-type theo nội dung tâm lý học gồm 7 nhóm (Visual Salience, Emotional, Curiosity, Urgency, Informational, CTA, Social Proof), có cơ sở từ lý thuyết ấn tượng đầu tiên, curiosity gap, negativity bias, và các nguyên lý thuyết phục của Cialdini [8–15], và phân tích, cho từng ngành trong số 6 ngành nội dung của bộ dữ liệu, loại hook nào tương ứng với Viral Score mạnh nhất, cung cấp hướng dẫn chiến lược nội dung theo ngành có cơ sở kiểm định thống kê.
 
-Phần còn lại của bài báo được tổ chức như sau. Mục 2 mô tả phương pháp luận đề xuất, bao gồm xây dựng bộ dữ liệu, định nghĩa Viral Score, kỹ thuật đặc trưng, và giao thức đánh giá. Mục 3 trình bày kết quả thực nghiệm, bao gồm so sánh đầy đủ 15 cấu hình mô hình, diễn giải bằng SHAP, và phân tích hook-type theo ngành. Cuối cùng, Mục 4 kết luận bài báo và thảo luận hướng nghiên cứu tương lai.
+Phần còn lại của bài báo được tổ chức như sau. Mục 2 mô tả phương pháp luận đề xuất, bao gồm xây dựng bộ dữ liệu, định nghĩa Viral Score, kỹ thuật đặc trưng, và giao thức đánh giá. Mục 3 trình bày kết quả thực nghiệm, bao gồm so sánh đầy đủ 15 cấu hình mô hình, diễn giải bằng SHAP, phân tích hook-type theo ngành, và kiểm định độ vững của Viral Score với lựa chọn trọng số. Cuối cùng, Mục 4 kết luận bài báo và thảo luận hướng nghiên cứu tương lai.
 
 ## 2. Phương pháp luận
 
@@ -77,18 +77,7 @@ Trong đó, $q_{99}$ biểu thị giá trị percentile-99 của tử số tươ
 
 Bộ trọng số (view:1,0; like:3,0; comment:5,0; share:7,0; save:4,0) và ngưỡng percentile-99 là các lựa chọn heuristic, KHÔNG dựa trên một tài liệu chính thức nào của TikTok về mức độ quan trọng tương đối của từng loại tương tác trong thuật toán đề xuất (thông tin này không được nền tảng công khai). Thứ tự trọng số phản ánh trực giác phổ biến trong thực hành marketing nội dung — hành động càng đòi hỏi nỗ lực chủ động của người xem (share, comment) càng được xem là tín hiệu tương tác mạnh hơn hành động thụ động (view), với share cao nhất vì nó mở rộng phạm vi tiếp cận (reach) ra ngoài follower hiện tại, khác về bản chất so với like hay comment vốn chỉ phản ánh sự chấp thuận trong phạm vi người đã xem — nhưng đây là một lựa chọn thiết kế, không phải một giá trị được suy ra từ dữ liệu quan sát hành vi thuật toán TikTok. Việc thiếu căn cứ định lượng cho bộ trọng số cụ thể này là một hạn chế cần nêu rõ. Tương tự, ngưỡng percentile-99 (thay vì 95 hay 99,5) là lựa chọn phổ biến trong tài liệu về winsorization cho dữ liệu tương tác mạng xã hội có đuôi phải rất dày, cân bằng giữa việc giữ đủ tín hiệu từ các video hiệu năng cao và hạn chế ảnh hưởng của outlier cực đoan, nhưng không được tinh chỉnh (tune) riêng cho bộ dữ liệu này.
 
-Một kiểm định độ nhạy mở rộng, đánh giá cấu hình dẫn đầu (CatBoost + Bộ C, Mục 3.1) trên lần chia creator-disjoint seed=42 với SÁU bộ trọng số khác nhau — bộ trọng số gốc (1,3,5,7,4), đồng đều (1,1,1,1,1), thiên về share (1,2,3,10,3), thiên về like (1,5,2,2,2), thiên về comment (1,2,8,2,2), và một bộ cực đoan chỉ ưu tiên share (1,1,1,15,1) — cho ra Spearman kiểm định dao động trong khoảng [0,4773; 0,4850], chênh lệch tối đa so với bộ trọng số gốc chỉ 0,0058 (Bảng 1b). Điều này cho thấy phát hiện được báo cáo trong nghiên cứu này KHÔNG nhạy cảm với lựa chọn trọng số cụ thể trong phạm vi đã kiểm tra, kể cả khi thử các cấu hình trọng số cực đoan và trái ngược nhau — thứ hạng tương đối giữa các bộ đặc trưng/mô hình được giữ vững bất kể trọng số nào được chọn. Độ nhạy với ngưỡng percentile cụ thể (95/99/99,5) chưa được kiểm định và là một hướng kiểm tra bổ sung phù hợp cho công trình tiếp theo.
-
-**Bảng 1b. Kiểm định độ nhạy trọng số Viral Score, cấu hình CatBoost + Bộ C, seed=42**
-
-| Bộ trọng số (view, like, comment, share, save) | Spearman GroupKFold CV | Spearman kiểm định | Chênh lệch so với gốc |
-|---|---:|---:|---:|
-| Gốc (1; 3; 5; 7; 4) | 0,4289 | 0,4791 | — |
-| Đồng đều (1; 1; 1; 1; 1) | 0,4238 | 0,4826 | 0,0034 |
-| Thiên về share (1; 2; 3; 10; 3) | 0,4215 | 0,4818 | 0,0027 |
-| Thiên về like (1; 5; 2; 2; 2) | 0,4279 | 0,4773 | 0,0019 |
-| Thiên về comment (1; 2; 8; 2; 2) | 0,4243 | 0,4800 | 0,0009 |
-| Share cực đoan (1; 1; 1; 15; 1) | 0,4217 | 0,4850 | 0,0058 |
+Độ nhạy của các phát hiện với lựa chọn trọng số cụ thể được kiểm định trên cấu hình dẫn đầu (CatBoost + Bộ C) bằng sáu bộ trọng số khác nhau; kết quả được trình bày ở Mục 3.4 (Bảng 6) cùng các kết quả thực nghiệm khác, thay vì ở đây, vì kiểm định này cần trước tiên xác định cấu hình dẫn đầu (Mục 3.1). Độ nhạy với ngưỡng percentile cụ thể (95/99/99,5) chưa được kiểm định và là một hướng kiểm tra bổ sung phù hợp cho công trình tiếp theo.
 
 Trong quá trình xây dựng target, 2,5% bản ghi tập kiểm định (34/1.335 video) được phát hiện có giá trị thiếu thực sự (không phải bằng 0) ở số lượng share; các giá trị này được điền bằng trung vị của tập huấn luyện thay vì coi là 0, và được gắn cờ để kiểm toán ở các bước sau.
 
@@ -233,6 +222,23 @@ Kiểm định Kruskal–Wallis được thực hiện trong từng ngành có �
 Với định nghĩa Viral Score có trọng số (Mục 2.2), Curiosity Hook xếp hạng cao nhất ở 4/6 ngành (health, tech-and-household, beauty, fashion; uplift +0,274 đến +0,440), nhất quán với curiosity gap theory [14] — mở một khoảng trống thông tin ở đầu video thôi thúc xem tiếp. Emotional Hook dẫn đầu ở mom-and-baby (uplift +0,393), phù hợp trực giác về ngành nội dung nhạy cảm cảm xúc. Chỉ food có Informational Hook dẫn đầu, với uplift ÂM (−0,044) — tức ngay cả loại hook "tốt nhất" ở ngành này cũng thấp hơn trung bình toàn ngành, phản ánh cỡ mẫu các nhóm hook-type thay thế ở food quá nhỏ (Curiosity Hook n=26, dưới ngưỡng 30) để so sánh đáng tin cậy. Quan trọng hơn, kiểm định Kruskal–Wallis xác nhận mối liên hệ có ý nghĩa thống kê ở health (p=0,0018, H=9,694) — ngành duy nhất trong 5 ngành được kiểm định — trong khi beauty sát ngưỡng ý nghĩa (p=0,053) và ba ngành còn lại không đạt (p≥0,10). Việc chỉ 1/5 ngành đạt ý nghĩa thống kê, dù thứ hạng hook-type nhất quán về hướng (Curiosity Hook) ở 4/6 ngành, cho thấy hướng ảnh hưởng của hook-type khá ổn định nhưng độ lớn hiệu ứng ở từng ngành riêng lẻ còn khiêm tốn so với phương sai nội bộ mỗi nhóm — một phần do phân bố hook-type lệch mạnh về Informational Hook (85,3% toàn bộ dữ liệu) giới hạn năng lực thống kê của các nhóm hook-type thiểu số. Food vẫn là ngành duy nhất không đủ số nhóm hook-type đạt ngưỡng mẫu để kiểm định; kiểm tra thủ công nội dung hook text của các video Curiosity Hook thuộc food cho thấy một số video mang nhãn ngành đa trị hoặc nội dung thực tế không thuần food (ví dụ sản phẩm làm đẹp), gợi ý nhãn ngành ở cấp video của VN-ViTIED-Hook có nhiễu — một hạn chế dữ liệu cụ thể hơn là chỉ do năng lực thống kê thấp.
 
 Cần lưu ý rằng codebook từ khóa dùng ở đây có độ nhạy (recall) hạn chế: chỉ 14,7% video được gán vào một trong sáu nhóm hook-type "không mặc định". Phần lớn tín hiệu hook nội dung tinh tế hơn — cảm xúc ngầm định qua giọng điệu, biểu cảm khuôn mặt, hoặc urgency ngụ ý không dùng từ khóa tường minh — không được nắm bắt và bị gộp vào Informational Hook theo mặc định. Hạn chế này, cùng với năng lực thống kê hạn chế do phân bố lệch, được thảo luận thêm ở Mục 4.
+
+### 3.4. Kiểm định độ vững (robustness)
+
+Một kiểm định độ nhạy mở rộng, đánh giá cấu hình dẫn đầu (CatBoost + Bộ C, Mục 3.1) trên lần chia creator-disjoint seed=42 với SÁU bộ trọng số Viral Score khác nhau (Mục 2.2) — bộ trọng số gốc (1,3,5,7,4), đồng đều (1,1,1,1,1), thiên về share (1,2,3,10,3), thiên về like (1,5,2,2,2), thiên về comment (1,2,8,2,2), và một bộ cực đoan chỉ ưu tiên share (1,1,1,15,1) — cho ra Spearman kiểm định dao động trong khoảng [0,4773; 0,4850], chênh lệch tối đa so với bộ trọng số gốc chỉ 0,0058 (Bảng 6). Điều này cho thấy phát hiện được báo cáo trong nghiên cứu này KHÔNG nhạy cảm với lựa chọn trọng số cụ thể trong phạm vi đã kiểm tra, kể cả khi thử các cấu hình trọng số cực đoan và trái ngược nhau — thứ hạng tương đối giữa các bộ đặc trưng/mô hình được giữ vững bất kể trọng số nào được chọn.
+
+**Bảng 6. Kiểm định độ nhạy trọng số Viral Score, cấu hình CatBoost + Bộ C, seed=42**
+
+| Bộ trọng số (view, like, comment, share, save) | Spearman GroupKFold CV | Spearman kiểm định | Chênh lệch so với gốc |
+|---|---:|---:|---:|
+| Gốc (1; 3; 5; 7; 4) | 0,4289 | 0,4791 | — |
+| Đồng đều (1; 1; 1; 1; 1) | 0,4238 | 0,4826 | 0,0034 |
+| Thiên về share (1; 2; 3; 10; 3) | 0,4215 | 0,4818 | 0,0027 |
+| Thiên về like (1; 5; 2; 2; 2) | 0,4279 | 0,4773 | 0,0019 |
+| Thiên về comment (1; 2; 8; 2; 2) | 0,4243 | 0,4800 | 0,0009 |
+| Share cực đoan (1; 1; 1; 15; 1) | 0,4217 | 0,4850 | 0,0058 |
+
+Độ nhạy với ngưỡng percentile cụ thể (95/99/99,5) dùng để cắt tử số tương tác (Mục 2.2) chưa được kiểm định và là một hướng kiểm tra bổ sung phù hợp cho công trình tiếp theo.
 
 ## 4. Kết luận
 
