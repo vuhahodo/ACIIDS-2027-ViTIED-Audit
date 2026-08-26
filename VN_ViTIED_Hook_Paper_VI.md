@@ -122,29 +122,33 @@ Các siêu tham số của mô hình được giữ cố định xuyên suốt c
 
 Để tránh phụ thuộc vào một lần chia creator đơn lẻ, GroupKFold CV và đánh giá trên tập kiểm định được gộp thành MỘT thí nghiệm duy nhất: quy trình chia creator-disjoint 80/20 (GroupShuffleSplit) được lặp lại trên 5 seed khác nhau (42, 123, 456, 789, 1010), mỗi lần xây dựng lại target, cả ba bộ đặc trưng, và đánh giá đầy đủ cả 15 cấu hình (5 mô hình × 3 bộ đặc trưng) bằng GroupKFold CV (5 fold) trong nội bộ tập huấn luyện VÀ đánh giá trên tập kiểm định giữ lại của chính lần chia đó; Bảng 2 báo cáo trung bình ± độ lệch chuẩn của cả hai chỉ số qua 5 lần chia, xếp hạng trong từng bộ đặc trưng theo Spearman kiểm định trung bình. **Cấu hình dẫn đầu toàn bảng là CatBoost + Bộ C** (Spearman kiểm định trung bình 0,4354±0,0302), vượt Random Forest + Bộ C (0,4249±0,0251) và CatBoost + Bộ B (0,4088±0,0346). Chi tiết đầy đủ của cấu hình dẫn đầu và thảo luận về thứ tự đơn điệu giữa ba bộ đặc trưng được trình bày ở Mục 3.1 cùng Bảng 2.
 
-**Bảng 2. So sánh đầy đủ 15 cấu hình mô hình (GroupKFold CV + đánh giá trên tập kiểm định), trung bình ± độ lệch chuẩn qua 5 lần chia creator (seed 42/123/456/789/1010), xếp hạng trong từng bộ đặc trưng theo Spearman kiểm định trung bình**
+**Bảng 2. So sánh đầy đủ 15 cấu hình mô hình (GroupKFold CV + đánh giá trên tập kiểm định + Precision@Top10%), trung bình ± độ lệch chuẩn qua 5 lần chia creator (seed 42/123/456/789/1010), xếp hạng trong từng bộ đặc trưng theo Spearman kiểm định trung bình**
 
-| Bộ đặc trưng | Hạng | Mô hình | GroupKFold CV Spearman TB | Spearman kiểm định TB ± std | Min | Max | Pearson kiểm định TB | R² TB | Gap TB | MAE TB |
-|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Bộ A | 1 | **CatBoost** | 0,4096 | **0,4020 ± 0,0272** | 0,3724 | 0,4371 | 0,4041 | 0,160 | 0,008 | 1,788 |
-| Bộ A | 2 | LightGBM | 0,3941 | 0,3864 ± 0,0223 | 0,3557 | 0,4072 | 0,3860 | 0,138 | 0,008 | 1,801 |
-| Bộ A | 3 | Random Forest | 0,3781 | 0,3665 ± 0,0233 | 0,3393 | 0,3895 | 0,3658 | 0,116 | 0,012 | 1,820 |
-| Bộ A | 4 | XGBoost | 0,3711 | 0,3658 ± 0,0216 | 0,3437 | 0,3908 | 0,3650 | 0,111 | 0,005 | 1,825 |
-| Bộ A | 5 | Linear Regression | 0,3096 | 0,3091 ± 0,0525 | 0,2504 | 0,3692 | 0,2786 | 0,071 | 0,001 | 1,893 |
-| Bộ B | 1 | **CatBoost** | 0,4094 | **0,4088 ± 0,0346** | 0,3596 | 0,4427 | 0,4123 | 0,162 | 0,001 | 1,778 |
-| Bộ B | 2 | Random Forest | 0,3927 | 0,3990 ± 0,0316 | 0,3571 | 0,4405 | 0,4010 | 0,149 | −0,006 | 1,781 |
-| Bộ B | 3 | XGBoost | 0,3714 | 0,3934 ± 0,0261 | 0,3590 | 0,4253 | 0,3947 | 0,132 | −0,022 | 1,797 |
-| Bộ B | 4 | LightGBM | 0,3833 | 0,3908 ± 0,0258 | 0,3577 | 0,4246 | 0,3946 | 0,134 | −0,008 | 1,797 |
-| Bộ B | 5 | Linear Regression | 0,3096 | 0,3093 ± 0,0526 | 0,2504 | 0,3693 | 0,2786 | 0,071 | 0,000 | 1,893 |
-| Bộ C | 1 | **CatBoost** | 0,4362 | **0,4354 ± 0,0302** | 0,4030 | 0,4791 | 0,4424 | 0,189 | 0,001 | 1,750 |
-| Bộ C | 2 | Random Forest | 0,4185 | 0,4249 ± 0,0251 | 0,4010 | 0,4618 | 0,4336 | 0,180 | −0,006 | 1,751 |
-| Bộ C | 3 | LightGBM | 0,4125 | 0,4078 ± 0,0332 | 0,3745 | 0,4456 | 0,4173 | 0,158 | 0,005 | 1,771 |
-| Bộ C | 4 | XGBoost | 0,4067 | 0,4061 ± 0,0423 | 0,3550 | 0,4589 | 0,4116 | 0,150 | 0,001 | 1,780 |
-| Bộ C | 5 | Linear Regression | 0,3297 | 0,3103 ± 0,0599 | 0,2222 | 0,3671 | 0,2875 | 0,075 | 0,019 | 1,876 |
+| Bộ đặc trưng | Mô hình | GroupKFold CV Spearman TB | Spearman kiểm định TB ± std | Min | Max | Pearson kiểm định TB | R² TB | Gap TB | MAE TB | Precision@Top10% TB ± std |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Bộ A | **CatBoost** | **0,4096** | **0,4020 ± 0,0272** | 0,3724 | 0,4371 | **0,4041** | **0,160** | 0,008 | **1,788** | **0,2337 ± 0,0071** |
+| Bộ A | LightGBM | 0,3941 | 0,3864 ± 0,0223 | 0,3557 | 0,4072 | 0,3860 | 0,138 | 0,008 | 1,801 | 0,2276 ± 0,0199 |
+| Bộ A | Random Forest | 0,3781 | 0,3665 ± 0,0233 | 0,3393 | 0,3895 | 0,3658 | 0,116 | 0,012 | 1,820 | 0,2322 ± 0,0104 |
+| Bộ A | XGBoost | 0,3711 | 0,3658 ± 0,0216 | 0,3437 | 0,3908 | 0,3650 | 0,111 | 0,005 | 1,825 | 0,2466 ± 0,0252 |
+| Bộ A | Linear Regression | 0,3096 | 0,3091 ± 0,0525 | 0,2504 | 0,3692 | 0,2786 | 0,071 | 0,001 | 1,893 | 0,2165 ± 0,0369 |
+| Bộ B | **CatBoost** | **0,4094** | **0,4088 ± 0,0346** | 0,3596 | 0,4427 | **0,4123** | **0,162** | 0,001 | **1,778** | **0,3410 ± 0,0281** |
+| Bộ B | Random Forest | 0,3927 | 0,3990 ± 0,0316 | 0,3571 | 0,4405 | 0,4010 | 0,149 | −0,006 | 1,781 | 0,3234 ± 0,0414 |
+| Bộ B | XGBoost | 0,3714 | 0,3934 ± 0,0261 | 0,3590 | 0,4253 | 0,3947 | 0,132 | −0,022 | 1,797 | 0,3146 ± 0,0344 |
+| Bộ B | LightGBM | 0,3833 | 0,3908 ± 0,0258 | 0,3577 | 0,4246 | 0,3946 | 0,134 | −0,008 | 1,797 | 0,3223 ± 0,0300 |
+| Bộ B | Linear Regression | 0,3096 | 0,3093 ± 0,0526 | 0,2504 | 0,3693 | 0,2786 | 0,071 | 0,000 | 1,893 | 0,2165 ± 0,0369 |
+| Bộ C | **CatBoost** | **0,4362** | **0,4354 ± 0,0302** | 0,4030 | 0,4791 | **0,4424** | **0,189** | 0,001 | **1,750** | **0,3342 ± 0,0319** |
+| Bộ C | Random Forest | 0,4185 | 0,4249 ± 0,0251 | 0,4010 | 0,4618 | 0,4336 | 0,180 | −0,006 | 1,751 | 0,3347 ± 0,0436 |
+| Bộ C | LightGBM | 0,4125 | 0,4078 ± 0,0332 | 0,3745 | 0,4456 | 0,4173 | 0,158 | 0,005 | 1,771 | 0,3194 ± 0,0277 |
+| Bộ C | XGBoost | 0,4067 | 0,4061 ± 0,0423 | 0,3550 | 0,4589 | 0,4116 | 0,150 | 0,001 | 1,780 | 0,3288 ± 0,0202 |
+| Bộ C | Linear Regression | 0,3297 | 0,3103 ± 0,0599 | 0,2222 | 0,3671 | 0,2875 | 0,075 | 0,019 | 1,876 | 0,2222 ± 0,0309 |
+
+Trong từng bộ đặc trưng, các hàng được sắp theo Spearman kiểm định trung bình giảm dần; **in đậm** đánh dấu cấu hình dẫn đầu (hàng đầu tiên) của mỗi bộ. Cột Precision@Top10% là một metric bổ trợ (không phải căn cứ sắp xếp của bảng), trả lời câu hỏi thực dụng: trong số n = 10% video có Viral Score dự đoán cao nhất trên tập kiểm định, bao nhiêu phần thực sự nằm trong top-10% theo Viral Score thực tế? Ngưỡng top-n được xác định bằng chính số lượng video (không phải phân vị tuyệt đối), nên trong định nghĩa này Precision@Top10% = Recall@Top10%. Chỉ số được tính trên cùng 15 cấu hình và cùng 5 lần chia creator-disjoint dùng cho phần còn lại của bảng. Đáng chú ý, cấu hình dẫn đầu Spearman của mỗi bộ không luôn đồng thời dẫn đầu Precision@Top10%: ở Bộ A, XGBoost (0,2466) vượt CatBoost (0,2337) dù chỉ xếp thứ 4 theo Spearman; ở Bộ C, Random Forest (0,3347) vượt CatBoost (0,3342) dù xếp thứ 2 theo Spearman.
+
+Về tổng thể, thứ tự Bộ B ≈ Bộ C > Bộ A vẫn được giữ nguyên ở cả hai chỉ số (baseline metadata thuần túy yếu hơn rõ rệt ở Precision@Top10%, ~0,22–0,25 so với ~0,31–0,34), xác nhận rằng tín hiệu văn bản caption/hashtag mang lại lợi ích ổn định kể cả khi chỉ xét vùng đuôi trên của phân phối. Tuy nhiên, khác với xu hướng Spearman — nơi Bộ C vượt Bộ B một cách nhất quán trên toàn phổ điểm — ở Precision@Top10% cấu hình dẫn đầu toàn bảng là **CatBoost + Bộ B** (0,3410±0,0281), nhỉnh hơn cấu hình tốt nhất của Bộ C (Random Forest + Bộ C, 0,3347±0,0436); riêng với CatBoost, Bộ B còn vượt Bộ C (0,3410 so với 0,3342). Điều này gợi ý rằng đóng góp tăng thêm của đặc trưng hook rõ nét hơn ở khả năng xếp hạng toàn cục (Spearman) so với ở khả năng nhận diện đúng nhóm top-10% video viral nhất — một khác biệt đáng lưu ý khi diễn giải giá trị thực dụng của đặc trưng hook tùy theo mục tiêu ra quyết định (xếp hạng toàn bộ nội dung so với chỉ lọc ra nhóm nội dung viral nhất).
 
 ![Model comparison across feature sets](viralscore_full/paper_figures/figure2_model_comparison.png)
 
-*Hình 2. Spearman kiểm định trung bình ± std (thanh error bar) của 15 cấu hình mô hình, qua 5 lần chia creator, tương ứng Bảng 2.*
+*Hình 2. So sánh 15 cấu hình mô hình (5 mô hình × 3 bộ đặc trưng) qua 5 lần chia creator, trung bình ± std (thanh error bar), tương ứng Bảng 2: (a) Spearman kiểm định — chỉ số xếp hạng chính của bài; (b) Precision@Top10% — metric bổ trợ.*
 
 **Cấu hình dẫn đầu toàn bảng là CatBoost + Bộ C** (Spearman kiểm định trung bình 0,4354±0,0302), vượt cấu hình thứ nhì Random Forest + Bộ C (0,4249±0,0251, chênh lệch +0,0105) và cấu hình thứ ba CatBoost + Bộ B (0,4088±0,0346, chênh lệch +0,0266). Khoảng cách với vị trí thứ nhì nhỏ hơn độ lệch chuẩn của chính cấu hình dẫn đầu (0,0302), nên vẫn cần thận trọng khi khẳng định vượt trội có ý nghĩa thống kê.
 
