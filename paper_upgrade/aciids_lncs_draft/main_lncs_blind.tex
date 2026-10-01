@@ -1,0 +1,377 @@
+% Springer LNCS ACIIDS Conference Paper Draft
+% Fully synchronized with accepted MANUSCRIPT_RECONSTRUCTED.md
+% Strictly preserves audited quantitative results, limitations, and non-causal claims.
+\documentclass[runningheads]{llncs}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{cite}
+\usepackage{graphicx}
+\graphicspath{{figures/}{./}}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do\-\do\_}
+\usepackage{microtype}
+
+% Enable line-breaking at underscores in monospaced and general text
+\renewcommand{\_}{\textunderscore\allowbreak}
+
+\begin{document}
+
+\title{Auditable Information-Budget Benchmarking for Short-Video Engagement under Creator Cold-Start Constraints}
+\titlerunning{Auditable Information-Budget Benchmarking under Creator Cold-Start}
+\author{Anonymous Author(s)}
+\authorrunning{Anonymous Author(s)}
+\institute{Paper under double-blind review\\
+\email{anonymized@conference.org}}
+
+\maketitle
+\begin{abstract}
+Short-video popularity benchmarks often suffer from scrape-time data leakage, creator-overlapping evaluation, and conflation of retrospective engagement with early virality. We construct an auditable benchmark on \textbf{7,046 Vietnamese TikTok videos from 358 creators}, defining four information budgets (6--40 features) that distinguish publication-observable metadata and text from first-five-second opening descriptors. Three model families are evaluated under \textbf{creator-disjoint repeated GroupShuffleSplit} with zero creator overlap.
+
+Under family-wise Holm correction across 12 paired contrasts, adding opening-second descriptors to text yields a significant Spearman gain only in CatBoost ($\Delta \rho = +0.0452$, $p_{\text{adj}} = 0.0048$), a suggestive gain in Random Forest ($p_{\text{adj}} = 0.0935$), and no gain in Ridge ($p_{\text{adj}} = 1.0$). Point estimates of NDCG@10\% were lower with descriptors than text alone across models, and exploratory stratification suggests gains concentrate among low-follower creators (untested between tertiles). Text-collision sensitivity, target-weight sensitivity, and a chronological feasibility audit (posting date--video age Pearson $r = -0.9998$) are reported with explicit limitations. Our findings suggest that opening-descriptor gains are estimator-dependent among the evaluated model families rather than universal, and that clean temporal forecasting is structurally infeasible on single-scrape data.
+\end{abstract}
+
+\begin{keywords}
+TikTok engagement velocity \and information budgets \and video hooks \and creator-disjoint evaluation \and chronological confounding
+\end{keywords}
+
+\section{Introduction}
+Short-form video platforms such as TikTok, YouTube Shorts, and Instagram Reels have transformed digital communication and online content consumption. Unlike traditional social media networks where content diffusion is heavily steered by explicit follower-followee graphs, TikTok distributes content primarily through an algorithmic recommendation feed (the ``For You'' feed) driven by real-time viewer interaction signals. Consequently, creators, marketing practitioners, and platform researchers seek to understand which intrinsic content attributes govern video popularity before long-term engagement accumulates \cite{purba2021,mazloom2016,chen2018,tricomi2024}.
+
+Despite substantial literature on social media popularity prediction \cite{purba2021,mazloom2016,chen2018,ling2022}, existing empirical workflows are frequently undermined by critical methodological vulnerabilities:
+\begin{enumerate}
+    \item \textbf{Scrape-Time and Identity Leakage:} Many existing datasets include features collected at data scraping time (such as cumulative follower counts, total creator likes, or platform sound counts like \texttt{music\_nused}) as if available at publication time \cite{tricomi2024,kaufman2012}. Incorporating post-publication platform metrics introduces substantial lookahead bias.
+    \item \textbf{Creator-Overlapping Evaluation:} When models are evaluated on standard video-random cross-validation splits, videos from the same creator populate both partitions. Prior studies demonstrate that creator audience tier is a strong predictor \cite{tricomi2024}; evaluating models under creator overlap risks exploiting creator identity baselines rather than learning content generalizability \cite{tricomi2024,kaufman2012}, potentially inflating apparent performance estimates.
+    \item \textbf{Outcome Conflation and Unjustified Virality Claims:} In our reading of the literature, many studies claim to predict ``early virality'' or ``real-time popularity shortly after publication.'' However, when datasets are harvested via a single retrospective scrape, observed videos have accumulated engagement over hundreds or thousands of hours. Normalizing cumulative interactions by video age produces a retrospective velocity metric, not an early virality forecast.
+    \item \textbf{Lack of Multiplicity Control and Selective Inference:} In our reading of the literature, positive gains from multimodal features are routinely reported using unadjusted $p$-values across multiple model configurations, risking high family-wise false discovery rates.
+\end{enumerate}
+
+\subsection{Contributions}
+This study presents a fully auditable, leakage-controlled empirical investigation (Fig.~\ref{fig:workflow}) on the \textbf{VN-ViTIED-Hook} dataset with five contributions:
+\begin{enumerate}
+    \item \textbf{Taxonomic Information Budgets:} Four frozen feature budgets (6--40 features) with strict quarantine of scrape-time platform statistics and creator identity metrics.
+    \item \textbf{Creator-Disjoint Evaluation:} Five repeated GroupShuffleSplit seeds with exactly 0\% creator overlap ($N=7{,}046$, 358 creators; 286/72 train/test per seed).
+    \item \textbf{Multiplicity-Controlled Inference:} All 12 model-budget contrasts tested via creator-cluster bootstrap CIs and Monte Carlo sign-flip permutations under Holm--Bonferroni correction (see Table~\ref{tab:table2} for results).
+    \item \textbf{Sensitivity Audits:} Text-collision filtering (11/12 non-negative) and target-weight sensitivity ($D > B$ in 15/15 evaluations) reported with explicit scope limitations.
+    \item \textbf{Chronological Confounding Audit:} Single-scrape posting-date--maturity confound (Pearson $r = -0.9998$) renders temporal forecasting infeasible without multi-snapshot tracking.
+\end{enumerate}
+
+\section{Related Work \& Methodological Threats}
+
+\subsection{Popularity Prediction and Creator Shortcuts}
+Predicting social media popularity has evolved from tabular metadata modeling to multimodal deep learning \cite{purba2021,mazloom2016,chen2018}. Early works on Instagram and Twitter utilized post timing, caption length, and hashtag counts \cite{purba2021,mazloom2016}. On TikTok, recent research has explored multimodal signals, including visual aesthetics, shot scale, and acoustic properties \cite{tricomi2024,ling2022}. However, as demonstrated by Tricomi et al. \cite{tricomi2024}, creator audience tier (Nano to Mega influencer status) frequently dominates all content features. When models are provided with creator identity or historical interaction averages, they exploit creator shortcuts rather than assessing content quality \cite{tricomi2024,kaufman2012}. In cold-start scenarios---where a platform must rank content from newly onboarded or unindexed creators---models relying on creator history may degrade when historical signals are absent \cite{tricomi2024,kaufman2012}. Creator-disjoint evaluation is necessary when the intended evaluation setting requires generalization to previously unseen creators \cite{kaufman2012}.
+
+\subsection{Short-Form Video Hooks and First Impressions}
+In cognitive psychology and consumer behavior, the first few seconds of an interaction establish enduring impressions \cite{ngo2025,lindgaard2006}. Research on digital platforms demonstrates that users make retention decisions within milliseconds to seconds \cite{lindgaard2006,anggraeni2024}. In short-video consumption, the opening segment (colloquially termed the ``hook'') is widely believed to influence whether a viewer continues watching, which in turn may affect algorithmic completion rate signals. While thumbnail design in long-form video (e.g., YouTube) has been analyzed extensively \cite{poudel2024,czyz2025}, systematic empirical analysis of multimodal opening seconds in short-form video remains scarce, especially for non-English content.
+
+\subsection{Evaluation Leakage and Temporal Confounding}
+Data leakage in machine learning takes diverse forms, including feature leakage, train-test contamination, and temporal lookahead \cite{kaufman2012,kapoor2023}. In social media modeling, temporal leakage occurs when models train on future posts to predict past events, or when text vectorizers are fit globally across all splits. More subtly, single-scrape datasets introduce an intractable observation-window confound: videos posted earlier have accumulated engagement over months, whereas videos posted near the scrape date have accumulated views over mere days. Dividing cumulative engagement by elapsed time assumes a constant, linear accumulation rate---an assumption contradicted by bursty platform diffusion dynamics.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{fig1_workflow_budget.pdf}
+\caption{Auditable cold-start workflow and information-budget taxonomy. (A) Quarantined experimental pipeline enforcing 0\% creator overlap across 5 repeated splits. (B) Information budgets A--D distinguishing publication metadata, text, and first-five-second hook descriptors.}
+\label{fig:workflow}
+\end{figure}
+
+\section{Dataset Construction \& Information Budget Taxonomy}
+
+\subsection{Dataset Lineage and Retained Universe}
+The benchmark is constructed upon \textbf{VN-ViTIED-Hook}, an audited multimodal corpus of Vietnamese TikTok videos derived from the ViTIED initiative \cite{ho2025}. The verified cohort comprises:
+\begin{itemize}
+    \item 5,819 training videos contributed by 356 creators.
+    \item 1,227 streaming videos contributed by 324 creators.
+    \item \textbf{Pooled Cohort Universe:} Exactly \textbf{7,046 videos across 358 unique creators}.
+\end{itemize}
+\textit{Provenance Note:} The cohort was filtered from a larger candidate pool; however, lacking exact drop logs, we cannot quantify survivorship bias. The 7,046-video cohort is the frozen analysis baseline.
+
+\subsection{Deduplication and Entity Integrity Audit}
+All 7,046 video IDs, URLs, and tabular rows are unique. However, normalized captions and hashtags exhibit cross-creator duplication (36 caption and 476 hashtag duplicate groups) due to promotional copypasta and viral memes. Audio platform identifiers (\texttt{music\_id}) show 518 duplicate groups with 380 crossing creator boundaries, reflecting widespread audio reuse. Perceptual media fingerprints (video/audio hashing) are unavailable, precluding near-duplicate visual audit.
+
+\subsection{Target Formulation: Retrospective Engagement Velocity}
+The target variable is formulated as the logarithmic retrospective hourly engagement velocity ($y$):
+\begin{equation}
+y_i = \ln\left(1 + \frac{\min(W_i,\, q_{99})}{\max(T_{\text{exist}, i},\, 1.0)}\right)
+\end{equation}
+where cumulative weighted interactions $W_i$ aggregate five observable signals:
+\begin{equation}
+W_i = 1.0\cdot\text{views}_i + 3.0\cdot\text{likes}_i + 5.0\cdot\text{comments}_i + 7.0\cdot\text{shares}_i + 4.0\cdot\text{saves}_i
+\end{equation}
+\begin{itemize}
+    \item \textbf{Elapsed Time ($T_{\text{exist}}$):} Measured in hours from publication to scrape timestamp. The median video age in the pooled cohort is $596.4$ hours ($543.4$\,h in training, $990.4$\,h in streaming, possibly reflecting different sampling windows during the single scrape; range: $30.8$\,h to $22,403.6$\,h). No video is younger than 24 hours.
+    \item \textbf{Missing Share Imputation:} Missing share counts ($181$ rows in streaming data, $0$ in training; $2.57\%$ pooled missingness) are imputed strictly using the training fold median ($16$).
+    \item \textbf{Winsorization:} To prevent extreme outliers from dominating squared-error losses, $W_i$ is capped at the train-only 99th percentile: $q_{99} \approx \mathbf{6,788,146.22}$ (pooled descriptive $q_{99} = 6,754,817.77$).
+\end{itemize}
+
+\subsection{Taxonomic Information Budgets}
+To establish controlled ablation boundaries (Fig.~\ref{fig:workflow}B), we freeze four information budgets reflecting explicit observation horizons:
+\begin{itemize}
+    \item \textbf{Budget A (6 features, publication-observable):} Duration and timing: \texttt{vid\_duration\_sec}, \texttt{post\_hour}, \texttt{post\_day\_num} (day of the week), \texttt{is\_weekend}, \texttt{post\_hour\_sin}, and \texttt{post\_hour\_cos}.
+    \item \textbf{Budget B (26 features, publication-observable):} Budget A combined with 10 caption and 10 hashtag TF-IDF/SVD components fitted on seed training sets.
+    \item \textbf{Budget C (20 features, early-observation):} Budget A combined with 14 machine-derived first-five-second audio, visual, and linguistic hook descriptors.
+    \item \textbf{Budget D (40 features, comprehensive):} Combination of publication-observable metadata and text (26) with first-five-second hook descriptors (14).
+\end{itemize}
+\textbf{Strictly Quarantined (Excluded from all budgets):} Platform statistics (\texttt{music\_nused}), creator identity metrics (\texttt{user\_nfollower}, \texttt{user\_total\_likes}), and post-publication engagement counts.
+
+The 14 machine-derived hook descriptors capture opening dynamics across three modalities, extracted via ByteDance's Doubao-Seed 2.0 Mini multimodal model (API deployment identifier \texttt{seed-2-0-mini-260428}) using a structured zero-shot prompt over 1-second video segments. For example, \texttt{hook\_has\_voice} is a boolean indicator aggregating whether the model detects spoken words in any of the five opening seconds. Due to space constraints, exact schema definitions and zero-shot prompts are provided in the reproducibility repository:
+\begin{itemize}
+    \item \textit{Audio signals (6):} voice presence (\texttt{hook\_has\_voice}), text overlay (\texttt{hook\_has\_text}), background music (\texttt{hook\_has\_music}), sound effects (\texttt{hook\_has\_sfx}), ambient audio (\texttt{hook\_has\_ambient}), and any audio (\texttt{hook\_has\_audio}).
+    \item \textit{Visual dynamics (3):} camera cut count (\texttt{hook\_n\_cuts}), camera motion count (\texttt{hook\_n\_camera\_moves}), and cut transition rate (\texttt{hook\_cut\_rate\_per\_sec}).
+    \item \textit{Linguistic pacing (5):} speech segments (\texttt{hook\_n\_voice\_segments}), text segments (\texttt{hook\_n\_text\_segments}), spoken word count (\texttt{hook\_voice\_word\_count}), character count (\texttt{hook\_text\_char\_count}), and segment word density (\texttt{hook\_words\_per\_voice\_seg}).
+\end{itemize}
+
+\section{Experimental Setup \& Evaluation Protocol}
+
+\subsection{Creator-Disjoint Protocol}
+To evaluate cold-start generalization to unseen creators, we employ five repeated creator-disjoint \textbf{GroupShuffleSplit} seeds ($42, 123, 456, 789, 1010$).
+In each seed, the 358 creators are partitioned into an 80/20 split:
+\begin{itemize}
+    \item \textbf{Training partition:} Exactly 286 creators (average $5,655$ videos).
+    \item \textbf{Testing partition:} Exactly 72 creators (average $1,391$ videos).
+    \item \textbf{Creator Overlap:} Exactly \textbf{0.0\%} across all 5 seeds.
+\end{itemize}
+
+\subsection{Leakage-Safe Seed Preprocessing}
+All data transformations are fitted strictly within the training partition of each seed:
+\begin{enumerate}
+    \item Missing share values are imputed using the seed training median ($16$).
+    \item Target winsorization caps ($q_{99}$) are calculated on the seed training set.
+    \item Text features are vectorized using \texttt{TfidfVectorizer(max\_features=500, min\_df=3)} and reduced via \texttt{TruncatedSVD(n\_components=10)} separately for captions and hashtags, fitted exclusively on training rows and applied to the held-out test rows.
+\end{enumerate}
+
+\subsection{Estimators and Hyperparameters}
+We benchmark three representative model families:
+\begin{enumerate}
+    \item \textbf{Ridge Regression:} L2-regularized linear baseline ($\alpha = 1.0$), evaluating linear predictability.
+    \item \textbf{Random Forest:} Non-parametric ensemble ($n_{\text{trees}} = 200$, $\text{max\_depth} = 12$, $\text{min\_leaf} = 5$) \cite{breiman2001}.
+    \item \textbf{CatBoost:} Gradient boosted decision trees ($n_{\text{iter}} = 500$, rate $0.05$, depth $6$, RMSE loss)~\cite{prokhorenkova2018}.
+\end{enumerate}
+
+\subsection{Evaluation Metrics and Inferential Rigor}
+Evaluation focuses on ranking quality and calibration:
+\begin{itemize}
+    \item \textbf{Primary Metric:} Spearman rank correlation ($\rho$).
+    \item \textbf{Secondary Metrics:} $R^2$, Precision@Top-10\% (P@Top10\%), and Normalized Discounted Cumulative Gain@Top-10\% (NDCG@Top10\%).
+    \item \textbf{Statistical Inference:} For paired budget contrasts, we evaluate the mean paired Spearman difference across the 5 seeds ($T_{\text{obs}}$). We compute 10,000 creator-cluster bootstrap resamples (resampling unique test creators with replacement globally across seeds) to construct 95\% percentile confidence intervals. Hypothesis testing evaluates conditionally exchangeable predictions within creator clusters via 10,000 creator-level Monte Carlo sign-flip permutations, yielding two-sided permutation $p$-values. Family-wise error rate across the complete confirmatory family of 12 contrasts (3 models $\times$ 4 contrasts) is controlled via the step-down Holm--Bonferroni procedure with cumulative maximum monotonicity. Stratified creator-tier analyses are reported as exploratory inferences outside the Holm family.
+\end{itemize}
+
+\section{Empirical Results \& Findings}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{fig3_ranking_vs_toptail.pdf}
+\caption{Predictive benchmark across information budgets: (A) Spearman rank correlation $\rho$ increases with feature budgets; (B) NDCG@Top-10\% peaks on Budget B (text alone) across all models, showing opening descriptors do not improve extreme tail retrieval. Thin lines connect individual seed pairs ($N=5$ repeated splits).}
+\label{fig:performance}
+\end{figure}
+
+\subsection{Main Predictive Benchmark}
+Table~\ref{tab:table1} presents the performance summary across the 5 creator-disjoint seeds.
+
+\begin{table}[tb]
+\caption{Creator-Disjoint Predictive Performance across 5 Repeated GroupShuffleSplit Seeds (Mean $\pm$ SD). Bold indicates the highest mean value per metric column within each model family (Ridge, Random Forest, CatBoost).}
+\label{tab:table1}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Model} & \textbf{Information Budget} & \textbf{Feats} & \textbf{Spearman ($\rho$)} & \textbf{$R^2$} & \textbf{P@Top10\%} & \textbf{NDCG@Top10\%} \\
+\midrule
+\textbf{Ridge} & Budget A (Metadata) & 6 & $0.2999 \pm 0.0562$ & $0.0775 \pm 0.0256$ & $0.2247 \pm 0.0306$ & $0.6847 \pm 0.0366$ \\
+& Budget B (Meta + Text) & 26 & $0.3666 \pm 0.0593$ & $0.1140 \pm 0.0287$ & $\mathbf{0.3060} \pm 0.0345$ & $\mathbf{0.7189} \pm 0.0149$ \\
+& Budget C (Meta + Hook) & 20 & $0.3118 \pm 0.0445$ & $0.0878 \pm 0.0242$ & $0.2322 \pm 0.0062$ & $0.6718 \pm 0.0163$ \\
+& Budget D (Comprehensive) & 40 & $\mathbf{0.3677} \pm 0.0612$ & $\mathbf{0.1158} \pm 0.0326$ & $0.2860 \pm 0.0442$ & $0.6969 \pm 0.0189$ \\
+\midrule
+\textbf{Random Forest} & Budget A (Metadata) & 6 & $0.3402 \pm 0.0521$ & $0.1056 \pm 0.0449$ & $0.2372 \pm 0.0385$ & $0.6712 \pm 0.0300$ \\
+& Budget B (Meta + Text) & 26 & $0.3716 \pm 0.0397$ & $0.1313 \pm 0.0285$ & $0.3127 \pm 0.0478$ & $\mathbf{0.7234} \pm 0.0263$ \\
+& Budget C (Meta + Hook) & 20 & $0.3911 \pm 0.0354$ & $0.1501 \pm 0.0349$ & $0.2430 \pm 0.0307$ & $0.6797 \pm 0.0173$ \\
+& Budget D (Comprehensive) & 40 & $\mathbf{0.4066} \pm 0.0322$ & $\mathbf{0.1617} \pm 0.0253$ & $\mathbf{0.3219} \pm 0.0350$ & $0.7148 \pm 0.0286$ \\
+\midrule
+\textbf{CatBoost} & Budget A (Metadata) & 6 & $0.3644 \pm 0.0528$ & $0.1308 \pm 0.0409$ & $0.2269 \pm 0.0368$ & $0.6743 \pm 0.0346$ \\
+& Budget B (Meta + Text) & 26 & $0.3749 \pm 0.0206$ & $0.1309 \pm 0.0097$ & $\mathbf{0.3302} \pm 0.0335$ & $\mathbf{0.7347} \pm 0.0228$ \\
+& Budget C (Meta + Hook) & 20 & $0.4102 \pm 0.0367$ & $0.1696 \pm 0.0334$ & $0.2547 \pm 0.0306$ & $0.6952 \pm 0.0259$ \\
+& Budget D (Comprehensive) & 40 & $\mathbf{0.4201} \pm 0.0262$ & $\mathbf{0.1734} \pm 0.0125$ & $0.3217 \pm 0.0357$ & $0.7182 \pm 0.0264$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+Key empirical observations (Fig.~\ref{fig:performance}):
+\begin{enumerate}
+    \item \textbf{Tree Ensembles Exceed Linear Baselines in Ranking Correlation:} CatBoost and Random Forest generally achieve higher ranking correlation across budgets compared to Ridge regression. Ridge reaches $\rho = 0.3677$ on Budget D, while CatBoost reaches $\rho = 0.4201$.
+    \item \textbf{Ordering of CatBoost Means:} CatBoost displays performance increments across aggregate budget means: $\rho = 0.3644$ (A) $\to 0.3749$ (B) $\to 0.4102$ (C) $\to 0.4201$ (D).
+    \item \textbf{Modest Variance Explained:} $R^2$ ranges from $0.08$ (Ridge Budget~A) to $0.17$ (CatBoost Budget~D), indicating that while the best ranking correlation reaches $\rho \approx 0.42$, most absolute engagement velocity variation remains unexplained by the evaluated features.
+\end{enumerate}
+
+\subsection{Paired Statistical Contrasts \& Multiplicity Testing}
+Table~\ref{tab:table2} details the 12 paired budget contrasts evaluated under creator-clustered bootstrap resampling and permutation testing.
+
+\begin{table}[tb]
+\caption{Paired model contrasts across information budgets under 10,000 creator-cluster bootstrap resamples and 10,000 sign-flip permutations with 12-test family-wise Holm adjustment. Each $\Delta\rho$ is the mean of paired seed differences ($T_{\text{obs}}$).}
+\label{tab:table2}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Model} & \textbf{Contrast} & \textbf{Mean $\Delta \rho$} & \textbf{95\% Bootstrap CI} & \textbf{Permutation $p$} & \textbf{Holm $p_{\text{adj}}$} & \textbf{Significant?} \\
+\midrule
+\textbf{Ridge} & B vs. A (Text over Metadata) & $+0.0667$ & $[+0.0054, +0.1262]$ & $0.0402$ & $0.2814$ & False \\
+& C vs. A (Hook over Metadata) & $+0.0119$ & $[-0.0324, +0.0565]$ & $0.6150$ & $1.0000$ & False \\
+& D vs. B (Hook added to Text) & $+0.0011$ & $[-0.0219, +0.0236]$ & $0.9279$ & $1.0000$ & False \\
+& D vs. C (Text added to Hook) & $+0.0559$ & $[+0.0098, +0.1021]$ & $0.0220$ & $0.1760$ & False \\
+\midrule
+\textbf{Random Forest} & B vs. A (Text over Metadata) & $+0.0314$ & $[-0.0159, +0.0761]$ & $0.1788$ & $1.0000$ & False \\
+& C vs. A (Hook over Metadata) & $+0.0509$ & $[+0.0149, +0.0850]$ & $0.0090$ & $0.0935$ & False \\
+& D vs. B (Hook added to Text) & $+0.0350$ & $[+0.0096, +0.0598]$ & $0.0085$ & $0.0935$ & False \\
+& D vs. C (Text added to Hook) & $+0.0155$ & $[-0.0244, +0.0560]$ & $0.4379$ & $1.0000$ & False \\
+\midrule
+\textbf{CatBoost} & B vs. A (Text over Metadata) & $+0.0105$ & $[-0.0385, +0.0586]$ & $0.6653$ & $1.0000$ & False \\
+& C vs. A (Hook over Metadata) & $+0.0458$ & $[+0.0122, +0.0773]$ & $0.0132$ & $0.1188$ & False \\
+& D vs. B (Hook added to Text) & $+0.0452$ & $[+0.0216, +0.0688]$ & $0.0004$ & $\mathbf{0.0048}$ & \textbf{True} \\
+& D vs. C (Text added to Hook) & $+0.0099$ & $[-0.0294, +0.0498]$ & $0.6152$ & $1.0000$ & False \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsection{Critical Negative \& Estimator-Dependent Findings}
+Transparent reporting requires highlighting where empirical evidence fails to support conventional assumptions or reveals architectural dependency:
+\begin{enumerate}
+    \item \textbf{Estimator Dependency under Multiplicity Control:} While incorporating first-five-second hook descriptors over text alone yields a statistically significant gain in CatBoost (Budget D vs. B: $\Delta \rho = +0.0452$, 95\% bootstrap CI $[+0.0216, +0.0688]$, permutation $p = 0.0004$, Holm $p_{\text{adj}} = \mathbf{0.0048}$), this gain is most pronounced in gradient-boosted trees. In Random Forest, an unadjusted gain ($\Delta \rho = +0.0350$, raw $p = 0.0085$) fails to survive family-wise multiplicity adjustment across the 12-contrast family ($p_{\text{adj}} = 0.0935$), indicating sensitivity to family definition (Holm adjustment over only the three D vs.~B tests would yield $p_{\text{adj}} \approx 0.017$; we report the 12-test family as the complete contrast set). In Ridge regression, the incremental effect is negligible ($\Delta \rho = +0.0011$, 95\% CI $[-0.0219, +0.0236]$, $p_{\text{adj}} = 1.0000$). Thus, opening descriptors do not provide an estimator-agnostic universal signal; the observed ranking gain is strongest in CatBoost and absent under linear modeling.
+    \item \textbf{Absence of Resolved Benefit in Linear Baselines:} In Ridge regression, adding opening-second hook descriptors to text yields negligible difference ($\Delta \rho = +0.0011$), resolving no ranking benefit under this linear specification. We report only this empirical absence of resolved benefit; non-significance under multiplicity correction across linear and forest models prevents inferring architectural claims or causal inability to capture interactions.
+    \item \textbf{Opening-Second Descriptors Do Not Consistently Improve Top-Tail Retrieval:}\hfill\break Across cross-seed means (Table~\ref{tab:table1}), Budget B yields higher NDCG@Top-10\% than Budget D for all three evaluated models (e.g., $0.7347$ vs. $0.7182$ in CatBoost), showing that opening descriptors do not consistently refine tail retrieval over text signals alone.
+    \item \textbf{Gains Concentrate in Low-Follower Creators (Exploratory):}\hfill\break Creators were stratified globally into tertiles across all 358 creators ($\approx 119$ creators per tier) using scrape-time follower count (\texttt{user\_nfollower}) as a static reach proxy (used strictly for post-hoc stratification, never as a model feature). Exploratory creator-stratified bootstrap CIs for CatBoost (Budget D vs. B) show ranking gains resolved exclusively in the lowest follower tertile (mean $\Delta \rho = +0.0557$, 95\% CI $[+0.0108, +0.1015]$). Intervals for medium ($+0.0138$) and high-follower tiers ($+0.0037$) span zero. Tertile differences were not formally tested.
+\end{enumerate}
+
+\subsection{Feature Attribution via TreeSHAP}
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{fig6_importance_ablation_permutation.pdf}
+\caption{Feature importance under ablation and test set permutation: (A) Retrained ablation drop $\Delta\rho$ relative to full Budget D (mean $\pm$ SD); (B) Test group permutation drop showing total group impact alongside per-feature normalized drop ($\Delta\rho / |g|$), reconciling high aggregate text SHAP with modest individual feature attribution.}
+\label{fig:ablation}
+\end{figure}
+
+\noindent\textbf{Ablation Procedure.} Figure~\ref{fig:ablation} reports the ablation sensitivity analysis conducted as follows. Starting from the full CatBoost Budget~D model (40 features), we retrain CatBoost with identical hyperparameters after removing one feature group at a time: (i)~text SVD components only (20 features removed), (ii)~hook descriptors only (14 features removed), (iii)~temporal metadata only (5 timing features removed), and (iv)~technical metadata only (\texttt{vid\_duration\_sec} removed). Each ablated model is evaluated on the same creator-disjoint test partitions across all 5 seeds, and the resulting mean Spearman $\rho$ change relative to the full model is reported. A shuffled-target control (randomly permuting the target variable before training) provides a negative sanity check to confirm that the evaluation pipeline yields near-zero or negative correlation when the target signal is destroyed.
+
+To describe the internal attribution of feature groups within the trained CatBoost Budget D model, we inspect global mean absolute Shapley values computed via TreeSHAP \cite{lundberg2017}:
+\begin{itemize}
+    \item \textbf{Text SVD Components (20 features):} \textbf{44.94\%} of total attribution (mean per feature: $0.0564$).
+    \item \textbf{Metadata Technical (\texttt{vid\_duration\_sec}, 1 feat.):} \textbf{26.85\%} of total attribution (mean: $0.6739$).
+    \item \textbf{Multimodal Hook Descriptors (14 features):} \textbf{20.49\%} of total attribution (mean per feature: $0.0367$).
+    \item \textbf{Metadata Temporal (5 timing features):} \textbf{7.72\%} of total attribution (mean per feature: $0.0387$).
+\end{itemize}
+
+We emphasize critical methodological caveats regarding feature attribution:
+\begin{enumerate}
+    \item \textbf{Model-Internal Association, Not Platform Causality:} TreeSHAP reflects internal feature attribution in CatBoost under collinearity; it does not measure algorithmic recommendation weights or causal mechanisms.
+    \item \textbf{No Feature Dominance or Cross-Model Generalization:} Summed attribution is sensitive to group cardinality and correlation. The contrast between high aggregate text SHAP (44.94\%) and modest ablation impact ($\Delta \rho \approx -0.010$) may reflect collinear substitution, whereas duration has high per-feature attribution ($0.6739$) and isolated impact. These descriptive shares cannot be compared across architectures or interpreted as causal importance.
+\end{enumerate}
+
+\subsection{Contamination Sensitivity Audit (Caption \& Hashtag Collisions)}
+To assess sensitivity to exact text reuse across creators (e.g., promotional copypasta or viral memes), we conducted a bounded sensitivity audit:
+\begin{itemize}
+    \item \textbf{Collision Volume:} Exact normalized caption or hashtag matching between training and test sets identifies an average of $146.2$ colliding test videos per seed ($10.50\%$ of test observations).
+    \item \textbf{Creator Support Preservation:} Filtering these colliding test rows results in \textbf{zero test creator loss}: all 72 test creators in every seed retain evaluated test videos (averaging $1,245.2$ clean test videos per seed).
+    \item \textbf{Empirical Impact:} Across the 12 model-budget configurations (3 models $\times$ 4 budgets), \textbf{11 of 12 cross-seed Spearman means are non-negative} after collision exclusion (cross-seed mean $\Delta \rho$ ranges from $+0.0030$ to $+0.0304$). Only Ridge Budget D exhibits a negligible decline ($-0.0011$).
+    \item \textbf{Seed-Specific Inference:} Paired creator-cluster bootstrap tests on held-out test rows show that 95\% bootstrap confidence intervals span zero in 56 of 60 evaluations, consistent with changes in evaluation support rather than large systematic shifts.
+    \item \textbf{Explicit Limitations:} This audit evaluates filtered-test sensitivity, not content-cluster-disjoint retraining. Furthermore, because perceptual media fingerprints were unavailable, audio and visual near-duplicates crossing creator boundaries remain an unquantified empirical limitation.
+\end{itemize}
+
+\subsection{Target-Construct Weight Sensitivity}
+We evaluated CatBoost under two alternative targets (equal-weighted and view-excluded engagement) alongside the primary hand-specified weights. The primary and equal-weighted targets correlate near-perfectly ($\rho = 0.9996$), limiting discriminative power. Relative budget orderings $D > B$ and $C > B$ persist in all 15 seed-target evaluations, though strict monotonic $D > C > B > A$ holds in only 7/15 (46.7\%). Weight sensitivity demonstrates numerical stability but does not establish construct validity; all targets remain retrospective velocity proxies subject to temporal confounding.
+
+\section{Chronological Confounding Feasibility Audit}
+To evaluate temporal generalization, we conducted a chronological feasibility and age-stratified audit (Fig.~\ref{fig:temporal}). The single-scrape design introduces an intractable confound: posting timestamp and age correlate near-perfectly (Spearman $\rho = -0.9933$, Pearson $r = -0.9998$); thus, any calendar split conflates model degradation with observation truncation. Age correlates with the target velocity at Spearman $\rho = -0.3254$ (Fig.~\ref{fig:temporal}A), mechanistically inflating velocity for recently posted videos. However, when controlling for age via stratification (Fig.~\ref{fig:temporal}B--C), CatBoost hook gain remains strictly positive across all three age tertiles ($\Delta\rho = +0.0458, +0.0292, +0.0638$, with 95\% bootstrap CIs strictly above zero), suggesting that the observed gain is not solely attributable to observation-window truncation, although residual within-stratum age variation cannot be excluded.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{fig4_age_stratified_control.pdf}
+\caption{Age-stratified confounding control: (A) Video age vs. target velocity $y$, demonstrating moderate negative confounding ($r=-0.370$, $\rho=-0.325$); (B) Baseline Spearman $\rho$ across age tertiles ($<366$h, $366$--$987$h, $>987$h) for Budget B and D; (C) Paired hook gain $\Delta\rho(D-B)$ with 95\% creator-cluster bootstrap CIs, confirming positive gains persist across all video age strata.}
+\label{fig:temporal}
+\end{figure}
+
+We evaluated three candidate cutoffs (June 1, 10, 15) with zero creator overlap; the best (June 1, $N_{\text{test}}=1{,}820$) still exhibits a 6.6$\times$ median-age gap (225.8\,h vs 1,491.2\,h). Clean temporal evaluation therefore requires prospective multi-snapshot harvesting at fixed horizons (e.g., 24\,h, 72\,h, 7\,d).
+
+\section{Threats to Validity \& Limitations}
+\begin{enumerate}
+    \item \textbf{Retrospective Lifetime Rate vs. Early Virality:} The target represents lifetime average velocity up to an arbitrary scrape date. It does not measure diffusion trajectories or early-hour virality.
+    \item \textbf{Chronological Confounding:} As shown in Section~6, video age moderately correlates with the target metric (Spearman $\rho = -0.33$). Any feature correlated with posting time might carry spurious signal. Although no budget uses absolute dates, this threat remains fundamental to single-scrape datasets.
+    \item \textbf{Model Configuration and Selection Bias:} Ridge hyperparameters were fixed without tuning or feature scaling, meaning the lack of linear benefit may be configurational. Additionally, the reduction from the original ViTIED candidate pool to the audited cohort lacks preserved drop logs, introducing potential selection bias.
+    \item \textbf{Automated Annotation Quality:} Multimodal hook descriptors were extracted using ByteDance's Doubao-Seed 2.0 Mini multimodal model without human gold-standard verification or inter-rater reliability benchmarks. Transcription inaccuracies and computer vision misclassifications represent unquantified measurement noise.
+    \item \textbf{Platform and Linguistic Specificity:} The corpus is restricted to commercial Vietnamese TikTok influencers across five product domains; generalizability to other languages, platforms, or non-commercial content cannot be assumed.
+\end{enumerate}
+
+\subsection{Future Work}
+Several important methodological and modeling extensions remain outside the scope of this benchmark:
+\begin{enumerate}
+    \item \textbf{Data-Derived Engagement Constructs:} Formulating engagement targets via principal component analysis, exploratory factor analysis, or latent variable constructs, with weights validated against downstream commercial outcomes to avoid circular target optimization.
+    \item \textbf{Prospective Longitudinal Tracking:}\hfill\break Collecting prospective multi-snapshot tracking data (e.g., at $T_0$, 1\,h, 6\,h, 24\,h, 72\,h, and 7\,d) to enable genuine fixed-horizon early engagement forecasting without observational confounding.
+    \item \textbf{External Multi-Platform Validation:} Evaluating benchmark protocols on independent non-commercial TikTok corpora and cross-platform repositories (e.g., YouTube Shorts, Instagram Reels).
+    \item \textbf{Human Gold-Standard Hook Validation:} Conducting human expert annotations to validate machine-derived opening-second descriptors and calibrate inter-rater reliability.
+\end{enumerate}
+
+\section{Conclusion \& Methodological Recommendations}
+This study establishes a leakage-controlled benchmark for predicting retrospective TikTok engagement velocity under creator cold-start constraints. Content signals provide moderate ranking capacity for unseen creators (CatBoost Budget~D $\rho = 0.4201$), with opening-descriptor gains significant only in gradient-boosted trees after Holm correction (Table~\ref{tab:table2}). We note that the resolved empirical effect size is modest ($\Delta\rho \approx +0.045$, evaluated across 72 held-out creators per seed), indicating that while opening signals provide a statistically detectable ranking uplift in boosted trees, they do not resolve platform-level variance or guarantee top-tail reach. Exploratory analysis suggests opening-descriptor ranking gains concentrate primarily among low-follower creators (tertile differences were not formally tested). Additionally, opening descriptors did not consistently improve top-tail retrieval (NDCG@10\%) over lexical signals. We emphasize that single-scrape data fundamentally confounds calendar time with video maturity (Pearson $r = -0.9998$) and urge the community to enforce creator-disjoint splits and adopt multi-snapshot tracking protocols.
+
+\section*{Data and Code Availability}
+All study materials---including cohort definitions, split allocations, trained models, evaluation scripts, and prompt schemas---are preserved in an anonymized repository for peer review, with permanent public archiving on Zenodo upon acceptance.
+
+\begin{thebibliography}{15}
+
+\bibitem{purba2021}
+K.~R. Purba, D.~Asirvatham, and R.~K. Murugesan, ``Instagram post popularity trend analysis and prediction using hashtag, image assessment, and user history features,'' \emph{The International Arab Journal of Information Technology}, vol.~18, no.~1, pp. 85--94, 2021.
+
+\bibitem{mazloom2016}
+M.~Mazloom, R.~Rietveld, S.~Rudinac, M.~Worring, and W.~van Dolen, ``Multimodal popularity prediction of brand-related social media posts,'' in \emph{Proceedings of the 24th ACM International Conference on Multimedia (MM '16)}, 2016, pp. 197--201.
+
+\bibitem{chen2018}
+X.~Chen, J.~Chen, L.~Ma, J.~Yao, W.~Liu, J.~Luo, and T.~Zhang, ``Fine-grained video attractiveness prediction using multimodal deep learning on a large real-world dataset,'' in \emph{Companion Proceedings of the Web Conference 2018 (WWW '18 Companion)}, 2018.
+
+\bibitem{tricomi2024}
+P.~P. Tricomi, S.~Kumar, M.~Conti, and V.~S. Subrahmanian, ``Climbing the influence tiers on {TikTok}: A multimodal study,'' in \emph{Proceedings of the International AAAI Conference on Web and Social Media (ICWSM)}, vol.~18, no.~1, pp. 1503--1516, 2024.
+
+\bibitem{kaufman2012}
+S.~Kaufman, S.~Rosset, C.~Perlich, and O.~Stitelman, ``Leakage in data mining: Formulation, detection, and avoidance,'' \emph{ACM Transactions on Knowledge Discovery from Data}, vol.~6, no.~4, Art. no.~15, pp. 1--21, 2012.
+
+\bibitem{ling2022}
+C.~Ling, J.~Blackburn, E.~De Cristofaro, and G.~Stringhini, ``Slapping cats, bopping heads, and {Oreo} shakes: Understanding indicators of virality in {TikTok} short videos,'' in \emph{Proceedings of the 14th ACM Web Science Conference 2022 (WebSci '22)}, 2022, pp. 164--173.
+
+\bibitem{ho2025}
+M.~N. Ho, N.~T.-H. Duong, P.~N.-T. Le, A.~T.-H. Nguyen, and T.-H. Do, ``{ViTIED}: A {Vietnamese} {TikTok} influencer engagement dataset and big data-driven predictive framework,'' in \emph{2025 RIVF International Conference on Computing and Communication Technologies (RIVF)}, 2025.
+
+\bibitem{kapoor2023}
+S.~Kapoor and A.~Narayanan, ``Leakage and the reproducibility crisis in machine-learning-based science,'' \emph{Patterns}, vol.~4, no.~9, 2023.
+
+\bibitem{ngo2025}
+T.~K.~T. Ngo, W.~Paramita, and T.~H. Nguyen, ``Love at the first sight, does it truly exist? Examining the formation of implicit first impression on a new product image,'' \emph{Cogent Business \& Management}, vol.~12, no.~1, Art. no.~2462270, 2025.
+
+\bibitem{lindgaard2006}
+G.~Lindgaard, C.~Fernandes, C.~Dudek, and J.~Brown, ``Attention web designers: You have 50 milliseconds to make a good first impression!,'' \emph{Behaviour \& Information Technology}, vol.~25, no.~2, pp. 115--126, 2006.
+
+\bibitem{poudel2024}
+D.~Poudel, M.~C. Cakmak, and N.~Agarwal, ``Beyond the click: How {YouTube} thumbnails shape user interaction and algorithmic recommendations,'' in \emph{Proc. IEEE/ACM Int. Conf. on Advances in Social Networks Analysis and Mining (ASONAM)}, 2024.
+
+\bibitem{czyz2025}
+{\L}.~Czy{\.z} and M.~Zguda, ``First impressions count: How visual design in {YouTube} thumbnails influences user engagement,'' in \emph{The Organisational Change: Managing Environmental, Social, and Economic Transitions}, 2025, pp. 163--177.
+
+\bibitem{anggraeni2024}
+F.~Anggraeni and C.~Rofiah, ``First '3 second' impression of {TikTok} marketing strategy,'' \emph{Journal of Economics, Finance and Management Studies}, vol.~7, no.~5, pp. 3004--3020, 2024.
+
+\bibitem{breiman2001}
+L.~Breiman, ``Random forests,'' \emph{Machine Learning}, vol.~45, no.~1, pp. 5--32, 2001.
+
+\bibitem{prokhorenkova2018}
+L.~Prokhorenkova, G.~Gusev, A.~Vorobev, A.~V. Dorogush, and A.~Gulin, ``{CatBoost}: Unbiased boosting with categorical features,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS 31)}, 2018.
+
+\bibitem{lundberg2017}
+S.~M. Lundberg and S.-I. Lee, ``A unified approach to interpreting model predictions,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS 30)}, 2017.
+
+\end{thebibliography}
+
+\end{document}
