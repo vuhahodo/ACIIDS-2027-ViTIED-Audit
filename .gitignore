@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Logs
+*.tsv
+catboost_info/learn/events.out.tfevents
+
+# LaTeX auxiliary
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.out
