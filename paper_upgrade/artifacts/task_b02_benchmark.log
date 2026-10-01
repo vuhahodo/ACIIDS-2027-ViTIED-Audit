@@ -1,0 +1,17 @@
+[TASK_B02] Confirmatory Benchmark initiated at 2026-09-30T03:01:14.459005+00:00
+Loaded 7046 videos, split manifest (7046 rows), and 14 precomputed hook features.
+
+--- Executing Seed 42: Train 5711, Test 1335 ---
+
+--- Executing Seed 123: Train 5605, Test 1441 ---
+
+--- Executing Seed 456: Train 5671, Test 1375 ---
+
+--- Executing Seed 789: Train 5591, Test 1455 ---
+
+--- Executing Seed 1010: Train 5698, Test 1348 ---
+Saved CREATOR_DISJOINT_RESULTS.csv (60 evaluations).
+Saved ROW_LEVEL_PREDICTIONS.csv (83448 rows).
+
+Executing Paired Creator-Cluster Bootstrap Inference...
+Saved STATISTICAL_CONTRASTS.csv (12 contrast tests).

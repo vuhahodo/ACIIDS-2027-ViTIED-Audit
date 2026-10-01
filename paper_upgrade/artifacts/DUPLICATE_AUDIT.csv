@@ -1,0 +1,34 @@
+check,scope,rows_in_scope,nonempty_keys,missing_or_empty_keys,unique_nonempty_keys,duplicate_groups,duplicate_rows_excess,rows_in_within_creator_duplicate_groups,rows_in_cross_creator_duplicate_groups,within_creator_duplicate_groups,cross_creator_duplicate_groups,definition,cross_split_shared_keys,train_rows_with_shared_keys,stream_rows_with_shared_keys,cross_split_rows_total,shared_key_max_train_multiplicity,shared_key_max_stream_multiplicity,creator_disjoint_shared_keys_seed42,creator_disjoint_train_rows_seed42,creator_disjoint_test_rows_seed42,creator_disjoint_total_rows_seed42,creator_disjoint_5seed_shared_min,creator_disjoint_5seed_shared_max,creator_disjoint_5seed_shared_mean
+vid_id,train,5819,5819,0,5819,0,0,0,0,0,0,Exact non-empty vid_id string.,,,,,,,,,,,,,
+vid_id,stream,1227,1227,0,1227,0,0,0,0,0,0,Exact non-empty vid_id string.,,,,,,,,,,,,,
+vid_id,combined,7046,7046,0,7046,0,0,0,0,0,0,Exact non-empty vid_id string.,0,0,0,0,0,0,0,0,0,0,0,0,0.0
+vid_url,train,5819,5819,0,5819,0,0,0,0,0,0,Exact non-empty vid_url string after surrounding whitespace trim.,,,,,,,,,,,,,
+vid_url,stream,1227,1227,0,1227,0,0,0,0,0,0,Exact non-empty vid_url string after surrounding whitespace trim.,,,,,,,,,,,,,
+vid_url,combined,7046,7046,0,7046,0,0,0,0,0,0,Exact non-empty vid_url string after surrounding whitespace trim.,0,0,0,0,0,0,0,0,0,0,0,0,0.0
+full_row,train,5819,5819,0,5819,0,0,0,0,0,0,"Exact equality of all 31 columns in the target-free raw table, preserving stored strings and column order.",,,,,,,,,,,,,
+full_row,stream,1227,1227,0,1227,0,0,0,0,0,0,"Exact equality of all 31 columns in the target-free raw table, preserving stored strings and column order.",,,,,,,,,,,,,
+full_row,combined,7046,7046,0,7046,0,0,0,0,0,0,"Exact equality of all 31 columns in the target-free raw table, preserving stored strings and column order.",0,0,0,0,0,0,0,0,0,0,0,0,0.0
+normalized_caption,train,5819,5512,307,5336,25,176,37,164,12,13,"vid_caption after Unicode NFKC, casefold, whitespace collapse, and trim; empty values excluded from duplicate-key counts.",,,,,,,,,,,,,
+normalized_caption,stream,1227,1121,106,1081,8,40,16,32,5,3,"vid_caption after Unicode NFKC, casefold, whitespace collapse, and trim; empty values excluded from duplicate-key counts.",,,,,,,,,,,,,
+normalized_caption,combined,7046,6633,413,6404,36,229,65,200,20,16,"vid_caption after Unicode NFKC, casefold, whitespace collapse, and trim; empty values excluded from duplicate-key counts.",13,157,49,206,131,28,8,134,43,177,6,9,7.6
+normalized_hashtags,train,5819,5204,615,4010,406,1194,1085,515,253,153,"vid_hashtags after Unicode NFKC, casefold, whitespace collapse, and trim; empty values excluded.",,,,,,,,,,,,,
+normalized_hashtags,stream,1227,1066,161,917,83,149,194,38,71,12,"vid_hashtags after Unicode NFKC, casefold, whitespace collapse, and trim; empty values excluded.",,,,,,,,,,,,,
+normalized_hashtags,combined,7046,6270,776,4769,476,1501,1378,599,303,173,"vid_hashtags after Unicode NFKC, casefold, whitespace collapse, and trim; empty values excluded.",158,797,283,1080,27,8,63,209,83,292,63,82,71.8
+caption_hashtag_pair,train,5819,5819,0,5612,39,207,85,161,30,9,Pair of normalized vid_caption and normalized vid_hashtags; empty pair represents absence of textual metadata.,,,,,,,,,,,,,
+caption_hashtag_pair,stream,1227,1227,0,1158,12,69,21,60,9,3,Pair of normalized vid_caption and normalized vid_hashtags; empty pair represents absence of textual metadata.,,,,,,,,,,,,,
+caption_hashtag_pair,combined,7046,7046,0,6750,50,296,123,223,41,9,Pair of normalized vid_caption and normalized vid_hashtags; empty pair represents absence of textual metadata.,20,189,85,274,122,49,4,164,22,186,3,6,4.8
+creator_content_pair,train,5819,5819,0,5679,58,140,198,0,58,0,"Tuple of normalized user_name, caption, and hashtags; detects repeated content within a creator and identical content attributed to multiple creators.",,,,,,,,,,,,,
+creator_content_pair,stream,1227,1227,0,1184,15,43,58,0,15,0,"Tuple of normalized user_name, caption, and hashtags; detects repeated content within a creator and identical content attributed to multiple creators.",,,,,,,,,,,,,
+creator_content_pair,combined,7046,7046,0,6829,76,217,293,0,76,0,"Tuple of normalized user_name, caption, and hashtags; detects repeated content within a creator and identical content attributed to multiple creators.",34,113,73,186,20,17,0,0,0,0,0,0,0.0
+music_id,train,5819,5803,16,4443,427,1360,274,1513,112,315,"Exact non-empty music_id string after trim; shared IDs represent platform audio reuse, not necessarily leakage.",,,,,,,,,,,,,
+music_id,stream,1227,1226,1,1087,71,139,54,156,25,46,"Exact non-empty music_id string after trim; shared IDs represent platform audio reuse, not necessarily leakage.",,,,,,,,,,,,,
+music_id,combined,7046,7029,17,5327,518,1702,354,1866,138,380,"Exact non-empty music_id string after trim; shared IDs represent platform audio reuse, not necessarily leakage.",203,939,328,1267,33,12,187,837,364,1201,165,202,184.2
+music_metadata_pair,train,5819,5819,0,1923,672,3896,2735,1833,361,311,Pair of normalized music_title and normalized music_authorName; identifies shared underlying audio tracks regardless of music_id assignment.,,,,,,,,,,,,,
+music_metadata_pair,stream,1227,1153,74,698,209,455,499,165,159,50,Pair of normalized music_title and normalized music_authorName; identifies shared underlying audio tracks regardless of music_id assignment.,,,,,,,,,,,,,
+music_metadata_pair,combined,7046,6972,74,2283,773,4689,3280,2182,397,376,Pair of normalized music_title and normalized music_authorName; identifies shared underlying audio tracks regardless of music_id assignment.,338,2552,725,3277,51,17,190,1096,443,1539,164,194,182.8
+hook_json_exact,train,5819,5819,0,5819,0,0,0,0,0,0,Exact trimmed hook JSON string; no parsing or semantic equivalence applied.,,,,,,,,,,,,,
+hook_json_exact,stream,1227,1227,0,1227,0,0,0,0,0,0,Exact trimmed hook JSON string; no parsing or semantic equivalence applied.,,,,,,,,,,,,,
+hook_json_exact,combined,7046,7046,0,7046,0,0,0,0,0,0,Exact trimmed hook JSON string; no parsing or semantic equivalence applied.,0,0,0,0,0,0,0,0,0,0,0,0,0.0
+hook_json_canonical,train,5819,5819,0,5819,0,0,0,0,0,0,JSON parsed and serialized with sorted keys; malformed JSON falls back to trimmed raw text.,,,,,,,,,,,,,
+hook_json_canonical,stream,1227,1227,0,1227,0,0,0,0,0,0,JSON parsed and serialized with sorted keys; malformed JSON falls back to trimmed raw text.,,,,,,,,,,,,,
+hook_json_canonical,combined,7046,7046,0,7046,0,0,0,0,0,0,JSON parsed and serialized with sorted keys; malformed JSON falls back to trimmed raw text.,0,0,0,0,0,0,0,0,0,0,0,0,0.0

@@ -1,0 +1,21 @@
+[2026-09-30T16:28:00.257560+00:00] [TASK_B06] Target-Construct Weight Sensitivity Analysis started.
+[2026-09-30T16:28:00.672281+00:00] Reconciled pooled dataset: 7046 rows across 358 creators.
+[2026-09-30T16:28:00.682285+00:00] Reconciled SPLIT_MANIFEST.csv: 100% row_id and vid_id correspondence verified.
+[2026-09-30T16:28:00.697673+00:00] Reconciled precomputed hook features: 14 features loaded.
+[2026-09-30T16:28:00.704678+00:00] Verified 0% creator overlap across all 5 seeds.
+[2026-09-30T16:28:00.710989+00:00] Verified forbidden features are completely absent from predictor feature sets.
+[2026-09-30T16:28:00.720576+00:00] 
+--- Processing Seed 42: Train 5711, Test 1335 ---
+[2026-09-30T16:28:10.969607+00:00] 
+--- Processing Seed 123: Train 5605, Test 1441 ---
+[2026-09-30T16:28:21.290288+00:00] 
+--- Processing Seed 456: Train 5671, Test 1375 ---
+[2026-09-30T16:28:31.324807+00:00] 
+--- Processing Seed 789: Train 5591, Test 1455 ---
+[2026-09-30T16:28:41.267363+00:00] 
+--- Processing Seed 1010: Train 5698, Test 1348 ---
+[2026-09-30T16:28:51.343904+00:00] Saved B06_TARGET_RESULTS.csv (60 evaluations).
+[2026-09-30T16:28:51.679029+00:00] Saved B06_TARGET_ROW_PREDICTIONS.csv (83448 rows).
+[2026-09-30T16:28:51.679029+00:00] Computing Seed-Specific Creator-Cluster Bootstrap on Delta versus PRIMARY (1,000 resamples)...
+[2026-09-30T16:29:42.368691+00:00] Execution completed in 102.11 seconds.
+[2026-09-30T16:29:42.384681+00:00] Saved B06_TARGET_REPORT.md.

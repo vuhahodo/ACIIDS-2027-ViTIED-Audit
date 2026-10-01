@@ -1,0 +1,22 @@
+[TASK_PAPER-01-R1] Manuscript Claim-Evidence Mapping Correction initiated at 2026-09-30T05:44:46.827142+00:00
+Verified input artifact: paper_upgrade\EXPERIMENT_REGISTRY.csv
+Verified input artifact: paper_upgrade\artifacts\STATISTICAL_CONTRASTS.csv
+Verified input artifact: paper_upgrade\artifacts\CREATOR_DISJOINT_RESULTS.csv
+Verified input artifact: paper_upgrade\artifacts\TEMPORAL_SUPPORT_TABLE.csv
+Verified input artifact: paper_upgrade\artifacts\STAGE_C_FEASIBILITY_DECISION.md
+Verified input artifact: paper_upgrade\artifacts\DATA_LINEAGE_REPORT.md
+Verified input artifact: paper_upgrade\artifacts\FEATURE_AVAILABILITY_REPORT.md
+Verified input artifact: paper_upgrade\artifacts\DUPLICATE_AUDIT.md
+Verified input artifact: paper_upgrade\artifacts\DUPLICATE_AUDIT.csv
+Verified input artifact: paper_upgrade\artifacts\TARGET_VALIDITY_REPORT.md
+Verified CatBoost Spearman means: {'BUDGET_A': 0.3644173344086205, 'BUDGET_B': 0.37493219791082644, 'BUDGET_C': 0.4102239034669621, 'BUDGET_D': 0.42013406565482425}
+Verified CatBoost Budget D vs B contrast: delta=0.0444, raw_p=0.0536, holm_p=0.2144, sig=False
+Verified duplicate audit metrics from DUPLICATE_AUDIT.csv
+Verified JUN01 temporal metrics: Test vids=1820, Unseen cr=92, Overlap=0
+Validation passed: zero occurrences of unnegated '5-fold' (only mandated 'not 5-fold CV' present)
+Validation passed: source raw split 5,819 + 1,227 confirmed
+Validation passed: target winsor p99 cap 6,788,146.22 confirmed
+Validation passed: CatBoost Spearman means 0.3644/0.3749/0.4102/0.4201 confirmed
+Validation passed: exact duplicate counts confirmed
+Wrote artifact: D:\HocTap\NCKH_2026\RIVF\paper_upgrade\artifacts\PAPER_CLAIM_EVIDENCE_MAP.md
+Wrote artifact: D:\HocTap\NCKH_2026\RIVF\paper_upgrade\artifacts\PAPER_RECONSTRUCTION_OUTLINE.md

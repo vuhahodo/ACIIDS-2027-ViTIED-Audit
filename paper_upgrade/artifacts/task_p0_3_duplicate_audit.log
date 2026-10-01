@@ -1,0 +1,6 @@
+[2026-09-30T04:33:32.881444+00:00] [TASK_P0.3-ORCH] Duplicate and leakage audit initiated.
+[2026-09-30T04:33:33.254506+00:00] Loaded 5819 train rows and 1227 stream rows (total=7046 rows, 358 unique creators).
+[2026-09-30T04:33:33.270536+00:00] Loaded split manifest from D:\HocTap\NCKH_2026\RIVF\paper_upgrade\artifacts\SPLIT_MANIFEST.csv (7046 rows).
+[2026-09-30T04:33:51.813943+00:00] Wrote CSV artifact: D:\HocTap\NCKH_2026\RIVF\paper_upgrade\artifacts\DUPLICATE_AUDIT.csv (33 rows across 11 checks).
+[2026-09-30T04:33:51.817451+00:00] Wrote Markdown report: D:\HocTap\NCKH_2026\RIVF\paper_upgrade\artifacts\DUPLICATE_AUDIT.md.
+[2026-09-30T04:33:51.818461+00:00] [TASK_P0.3-ORCH] Duplicate and leakage audit successfully completed.

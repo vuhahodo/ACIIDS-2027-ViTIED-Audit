@@ -1,0 +1,12 @@
+[TASK_B01] Confirmatory split and feature-budget manifest started at 2026-09-30T02:59:55.150124+00:00
+Loaded and pooled 7,046 videos (train: 5819, stream: 1227).
+Seed 42: Train 5711 vids (286 creators), Test 1335 vids (72 creators). 0% overlap.
+Seed 123: Train 5605 vids (286 creators), Test 1441 vids (72 creators). 0% overlap.
+Seed 456: Train 5671 vids (286 creators), Test 1375 vids (72 creators). 0% overlap.
+Seed 789: Train 5591 vids (286 creators), Test 1455 vids (72 creators). 0% overlap.
+Seed 1010: Train 5698 vids (286 creators), Test 1348 vids (72 creators). 0% overlap.
+Saved SPLIT_MANIFEST.csv with 7046 rows.
+Saved FEATURE_BUDGET_MANIFEST.csv (92 rows).
+Precomputing 14 hook features across all 7,046 rows...
+Saved precomputed_hook_features.csv (7046 rows, 14 features).
+Saved B01_PROTOCOL.md to D:\HocTap\NCKH_2026\RIVF\paper_upgrade\artifacts\B01_PROTOCOL.md

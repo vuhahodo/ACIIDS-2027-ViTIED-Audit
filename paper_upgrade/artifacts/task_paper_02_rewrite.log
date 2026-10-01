@@ -1,0 +1,18 @@
+[TASK_PAPER-02-R2] Information-Budget Timing Language Correction initiated at 2026-09-30T09:45:41.201343+00:00
+Verified input artifact: paper_upgrade\artifacts\PAPER_CLAIM_EVIDENCE_MAP.md
+Verified input artifact: paper_upgrade\artifacts\PAPER_RECONSTRUCTION_OUTLINE.md
+Verified input artifact: paper_upgrade\artifacts\CREATOR_DISJOINT_RESULTS.csv
+Verified input artifact: paper_upgrade\artifacts\STATISTICAL_CONTRASTS.csv
+Verified input artifact: paper_upgrade\artifacts\DATA_LINEAGE_REPORT.md
+Verified input artifact: paper_upgrade\artifacts\FEATURE_AVAILABILITY_REPORT.md
+Verified input artifact: paper_upgrade\artifacts\DUPLICATE_AUDIT.csv
+Verified input artifact: paper_upgrade\artifacts\TARGET_VALIDITY_REPORT.md
+Verified input artifact: paper_upgrade\artifacts\TEMPORAL_SUPPORT_TABLE.csv
+Verified input artifact: paper_upgrade\artifacts\STAGE_C_FEASIBILITY_DECISION.md
+Validation passed: timing language strictly distinguishes publication-observable (A/B) from early-observation (C/D)
+Validation passed: corrected temporal table values verified
+Validation passed: overclaims softened (zero occurrences of 'prove', 'genuine', 'zero benefit')
+Validation passed: zero occurrences of unnegated '5-fold'
+Validation passed: all 15 references verified and cited in text: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+Validation passed: negative and inconclusive results preserved
+Wrote corrected manuscript: D:\HocTap\NCKH_2026\RIVF\paper_upgrade\MANUSCRIPT_RECONSTRUCTED.md

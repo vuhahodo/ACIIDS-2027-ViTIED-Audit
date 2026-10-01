@@ -1,0 +1,15 @@
+[2026-09-30T16:00:46.958949+00:00] [TASK_B05] Contamination Sensitivity Analysis started.
+[2026-09-30T16:00:47.373855+00:00] Reconciled pooled dataset: 7046 rows across 358 creators.
+[2026-09-30T16:00:47.383367+00:00] Reconciled SPLIT_MANIFEST.csv: 100% row_id and vid_id correspondence verified.
+[2026-09-30T16:00:47.450634+00:00] Reconciled ROW_LEVEL_PREDICTIONS.csv: 83,448 rows loaded.
+[2026-09-30T16:00:47.458463+00:00] Verified 0% creator overlap across all 5 seeds.
+[2026-09-30T16:00:47.537493+00:00] Seed 42: Original Test=1335 (creators=72), Excluded=125 (9.36%), Retained=1210 (creators=72).
+[2026-09-30T16:00:47.563009+00:00] Seed 123: Original Test=1441 (creators=72), Excluded=155 (10.76%), Retained=1286 (creators=72).
+[2026-09-30T16:00:47.587530+00:00] Seed 456: Original Test=1375 (creators=72), Excluded=143 (10.40%), Retained=1232 (creators=72).
+[2026-09-30T16:00:47.610554+00:00] Seed 789: Original Test=1455 (creators=72), Excluded=160 (11.00%), Retained=1295 (creators=72).
+[2026-09-30T16:00:47.633585+00:00] Seed 1010: Original Test=1348 (creators=72), Excluded=148 (10.98%), Retained=1200 (creators=72).
+[2026-09-30T16:00:48.730676+00:00] Saved B05_CONTAMINATION_RESULTS.csv (60 evaluations).
+[2026-09-30T16:00:48.730676+00:00] Computing Paired Creator-Cluster Bootstrap Inference on Metric Changes...
+[2026-09-30T16:05:22.889281+00:00] Saved B05_CONTAMINATION_CONTRASTS.csv (24 contrasts).
+[2026-09-30T16:05:22.889281+00:00] Execution finished in 275.93 seconds.
+[2026-09-30T16:05:22.902303+00:00] Saved B05_CONTAMINATION_REPORT.md.

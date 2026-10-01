@@ -1,0 +1,16 @@
+[2026-09-30T16:09:19.776007+00:00] [TASK_B05-R1] Contamination Sensitivity Analysis (Revised Protocol) started.
+[2026-09-30T16:09:20.179859+00:00] Reconciled pooled dataset: 7046 rows across 358 creators.
+[2026-09-30T16:09:20.191438+00:00] Reconciled SPLIT_MANIFEST.csv: 100% row_id and vid_id correspondence verified.
+[2026-09-30T16:09:20.258961+00:00] Reconciled ROW_LEVEL_PREDICTIONS.csv: 83,448 rows loaded.
+[2026-09-30T16:09:20.264961+00:00] Verified 0% creator overlap across all 5 seeds.
+[2026-09-30T16:09:20.341381+00:00] Seed 42: Original Test=1335, Excluded=125 (9.36%), Retained=1210, Creators Lost=0.
+[2026-09-30T16:09:20.368099+00:00] Seed 123: Original Test=1441, Excluded=155 (10.76%), Retained=1286, Creators Lost=0.
+[2026-09-30T16:09:20.393657+00:00] Seed 456: Original Test=1375, Excluded=143 (10.40%), Retained=1232, Creators Lost=0.
+[2026-09-30T16:09:20.418177+00:00] Seed 789: Original Test=1455, Excluded=160 (11.00%), Retained=1295, Creators Lost=0.
+[2026-09-30T16:09:20.443698+00:00] Seed 1010: Original Test=1348, Excluded=148 (10.98%), Retained=1200, Creators Lost=0.
+[2026-09-30T16:09:20.963455+00:00] Computed descriptive target and age distributions for retained vs excluded subsets.
+[2026-09-30T16:09:20.963455+00:00] Computing Seed-Specific Paired Creator-Cluster Bootstrap Inference (1,000 resamples per seed)...
+[2026-09-30T16:12:37.128000+00:00] Saved B05_R1_SEED_INFERENCE.csv (60 evaluations across 5 seeds).
+[2026-09-30T16:12:37.136008+00:00] Execution completed in 197.36 seconds.
+[2026-09-30T16:12:37.141002+00:00] Saved B05_R1_REPORT.md.
+[2026-09-30T16:17:00.000000+00:00] [TASK_B05-R2] Text-only correction applied to B05_R1_REPORT.md: corrected heterogeneous age shift description (4/5 lower age, seed 789 higher age); updated point estimate language to reflect 11/12 non-negative means and Ridge Budget D decline (-0.0011); removed unsupported 'older, lower-variance' attribution; replaced exact 0.0000 p-values with '< 0.002*' Monte Carlo resolution footnote; clarified non-independence of repeated split seeds. No analysis rerun or CSV modification performed.

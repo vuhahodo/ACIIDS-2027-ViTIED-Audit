@@ -1,0 +1,93 @@
+budget_id,feature_name,feature_group,description,source_column,fold_local_fitting,leakage_safe
+BUDGET_A,vid_duration_sec,Metadata_Time,Video duration in seconds,vid_duration_sec,False,True
+BUDGET_A,post_hour,Metadata_Time,Hour of publication (0-23),vid_postTime,False,True
+BUDGET_A,post_hour_sin,Metadata_Time,Sine cyclical transform of publication hour,vid_postTime,False,True
+BUDGET_A,post_hour_cos,Metadata_Time,Cosine cyclical transform of publication hour,vid_postTime,False,True
+BUDGET_A,post_day_num,Metadata_Time,"Day of week (0=Mon, 6=Sun)",vid_postTime,False,True
+BUDGET_A,is_weekend,Metadata_Time,Indicator for Saturday or Sunday,vid_postTime,False,True
+BUDGET_B,vid_duration_sec,Metadata_Time,Video duration in seconds,vid_duration_sec,False,True
+BUDGET_B,post_hour,Metadata_Time,Hour of publication (0-23),vid_postTime,False,True
+BUDGET_B,post_hour_sin,Metadata_Time,Sine cyclical transform of publication hour,vid_postTime,False,True
+BUDGET_B,post_hour_cos,Metadata_Time,Cosine cyclical transform of publication hour,vid_postTime,False,True
+BUDGET_B,post_day_num,Metadata_Time,"Day of week (0=Mon, 6=Sun)",vid_postTime,False,True
+BUDGET_B,is_weekend,Metadata_Time,Indicator for Saturday or Sunday,vid_postTime,False,True
+BUDGET_B,caption_svd_0,Text_SVD,Caption SVD component 0,vid_desc_clean,True,True
+BUDGET_B,caption_svd_1,Text_SVD,Caption SVD component 1,vid_desc_clean,True,True
+BUDGET_B,caption_svd_2,Text_SVD,Caption SVD component 2,vid_desc_clean,True,True
+BUDGET_B,caption_svd_3,Text_SVD,Caption SVD component 3,vid_desc_clean,True,True
+BUDGET_B,caption_svd_4,Text_SVD,Caption SVD component 4,vid_desc_clean,True,True
+BUDGET_B,caption_svd_5,Text_SVD,Caption SVD component 5,vid_desc_clean,True,True
+BUDGET_B,caption_svd_6,Text_SVD,Caption SVD component 6,vid_desc_clean,True,True
+BUDGET_B,caption_svd_7,Text_SVD,Caption SVD component 7,vid_desc_clean,True,True
+BUDGET_B,caption_svd_8,Text_SVD,Caption SVD component 8,vid_desc_clean,True,True
+BUDGET_B,caption_svd_9,Text_SVD,Caption SVD component 9,vid_desc_clean,True,True
+BUDGET_B,hashtag_svd_0,Text_SVD,Hashtag SVD component 0,vid_hashtags_normalized,True,True
+BUDGET_B,hashtag_svd_1,Text_SVD,Hashtag SVD component 1,vid_hashtags_normalized,True,True
+BUDGET_B,hashtag_svd_2,Text_SVD,Hashtag SVD component 2,vid_hashtags_normalized,True,True
+BUDGET_B,hashtag_svd_3,Text_SVD,Hashtag SVD component 3,vid_hashtags_normalized,True,True
+BUDGET_B,hashtag_svd_4,Text_SVD,Hashtag SVD component 4,vid_hashtags_normalized,True,True
+BUDGET_B,hashtag_svd_5,Text_SVD,Hashtag SVD component 5,vid_hashtags_normalized,True,True
+BUDGET_B,hashtag_svd_6,Text_SVD,Hashtag SVD component 6,vid_hashtags_normalized,True,True
+BUDGET_B,hashtag_svd_7,Text_SVD,Hashtag SVD component 7,vid_hashtags_normalized,True,True
+BUDGET_B,hashtag_svd_8,Text_SVD,Hashtag SVD component 8,vid_hashtags_normalized,True,True
+BUDGET_B,hashtag_svd_9,Text_SVD,Hashtag SVD component 9,vid_hashtags_normalized,True,True
+BUDGET_C,vid_duration_sec,Metadata_Time,Video duration in seconds,vid_duration_sec,False,True
+BUDGET_C,post_hour,Metadata_Time,Hour of publication (0-23),vid_postTime,False,True
+BUDGET_C,post_hour_sin,Metadata_Time,Sine cyclical transform of publication hour,vid_postTime,False,True
+BUDGET_C,post_hour_cos,Metadata_Time,Cosine cyclical transform of publication hour,vid_postTime,False,True
+BUDGET_C,post_day_num,Metadata_Time,"Day of week (0=Mon, 6=Sun)",vid_postTime,False,True
+BUDGET_C,is_weekend,Metadata_Time,Indicator for Saturday or Sunday,vid_postTime,False,True
+BUDGET_C,hook_has_speech,Hook_Multimodal,Speech detected in first 5s,hook,False,True
+BUDGET_C,hook_has_onscreen_text,Hook_Multimodal,On-screen text present in first 5s,hook,False,True
+BUDGET_C,hook_has_music,Hook_Multimodal,Background music present in first 5s,hook,False,True
+BUDGET_C,hook_has_sfx,Hook_Multimodal,Sound effects present in first 5s,hook,False,True
+BUDGET_C,hook_has_ambient,Hook_Multimodal,Ambient sound present in first 5s,hook,False,True
+BUDGET_C,hook_has_voice,Hook_Multimodal,Human voice present in first 5s,hook,False,True
+BUDGET_C,hook_n_scene_changes,Hook_Multimodal,Count of scene cuts in first 5s,hook,False,True
+BUDGET_C,hook_n_camera_moves,Hook_Multimodal,Count of camera movement changes in first 5s,hook,False,True
+BUDGET_C,hook_n_speech_segments,Hook_Multimodal,Count of 1s intervals with speech,hook,False,True
+BUDGET_C,hook_n_text_segments,Hook_Multimodal,Count of on-screen text appearances,hook,False,True
+BUDGET_C,hook_speech_word_count,Hook_Multimodal,Total spoken words in first 5s,hook,False,True
+BUDGET_C,hook_text_char_count,Hook_Multimodal,Total on-screen characters in first 5s,hook,False,True
+BUDGET_C,hook_scene_change_rate,Hook_Multimodal,Scene changes normalized by 5s window,hook,False,True
+BUDGET_C,hook_avg_words_per_speech_seg,Hook_Multimodal,Average spoken words per speech interval,hook,False,True
+BUDGET_D,vid_duration_sec,Metadata_Time,Video duration in seconds,vid_duration_sec,False,True
+BUDGET_D,post_hour,Metadata_Time,Hour of publication (0-23),vid_postTime,False,True
+BUDGET_D,post_hour_sin,Metadata_Time,Sine cyclical transform of publication hour,vid_postTime,False,True
+BUDGET_D,post_hour_cos,Metadata_Time,Cosine cyclical transform of publication hour,vid_postTime,False,True
+BUDGET_D,post_day_num,Metadata_Time,"Day of week (0=Mon, 6=Sun)",vid_postTime,False,True
+BUDGET_D,is_weekend,Metadata_Time,Indicator for Saturday or Sunday,vid_postTime,False,True
+BUDGET_D,caption_svd_0,Text_SVD,Caption SVD component 0,vid_desc_clean,True,True
+BUDGET_D,caption_svd_1,Text_SVD,Caption SVD component 1,vid_desc_clean,True,True
+BUDGET_D,caption_svd_2,Text_SVD,Caption SVD component 2,vid_desc_clean,True,True
+BUDGET_D,caption_svd_3,Text_SVD,Caption SVD component 3,vid_desc_clean,True,True
+BUDGET_D,caption_svd_4,Text_SVD,Caption SVD component 4,vid_desc_clean,True,True
+BUDGET_D,caption_svd_5,Text_SVD,Caption SVD component 5,vid_desc_clean,True,True
+BUDGET_D,caption_svd_6,Text_SVD,Caption SVD component 6,vid_desc_clean,True,True
+BUDGET_D,caption_svd_7,Text_SVD,Caption SVD component 7,vid_desc_clean,True,True
+BUDGET_D,caption_svd_8,Text_SVD,Caption SVD component 8,vid_desc_clean,True,True
+BUDGET_D,caption_svd_9,Text_SVD,Caption SVD component 9,vid_desc_clean,True,True
+BUDGET_D,hashtag_svd_0,Text_SVD,Hashtag SVD component 0,vid_hashtags_normalized,True,True
+BUDGET_D,hashtag_svd_1,Text_SVD,Hashtag SVD component 1,vid_hashtags_normalized,True,True
+BUDGET_D,hashtag_svd_2,Text_SVD,Hashtag SVD component 2,vid_hashtags_normalized,True,True
+BUDGET_D,hashtag_svd_3,Text_SVD,Hashtag SVD component 3,vid_hashtags_normalized,True,True
+BUDGET_D,hashtag_svd_4,Text_SVD,Hashtag SVD component 4,vid_hashtags_normalized,True,True
+BUDGET_D,hashtag_svd_5,Text_SVD,Hashtag SVD component 5,vid_hashtags_normalized,True,True
+BUDGET_D,hashtag_svd_6,Text_SVD,Hashtag SVD component 6,vid_hashtags_normalized,True,True
+BUDGET_D,hashtag_svd_7,Text_SVD,Hashtag SVD component 7,vid_hashtags_normalized,True,True
+BUDGET_D,hashtag_svd_8,Text_SVD,Hashtag SVD component 8,vid_hashtags_normalized,True,True
+BUDGET_D,hashtag_svd_9,Text_SVD,Hashtag SVD component 9,vid_hashtags_normalized,True,True
+BUDGET_D,hook_has_speech,Hook_Multimodal,Speech detected in first 5s,hook,False,True
+BUDGET_D,hook_has_onscreen_text,Hook_Multimodal,On-screen text present in first 5s,hook,False,True
+BUDGET_D,hook_has_music,Hook_Multimodal,Background music present in first 5s,hook,False,True
+BUDGET_D,hook_has_sfx,Hook_Multimodal,Sound effects present in first 5s,hook,False,True
+BUDGET_D,hook_has_ambient,Hook_Multimodal,Ambient sound present in first 5s,hook,False,True
+BUDGET_D,hook_has_voice,Hook_Multimodal,Human voice present in first 5s,hook,False,True
+BUDGET_D,hook_n_scene_changes,Hook_Multimodal,Count of scene cuts in first 5s,hook,False,True
+BUDGET_D,hook_n_camera_moves,Hook_Multimodal,Count of camera movement changes in first 5s,hook,False,True
+BUDGET_D,hook_n_speech_segments,Hook_Multimodal,Count of 1s intervals with speech,hook,False,True
+BUDGET_D,hook_n_text_segments,Hook_Multimodal,Count of on-screen text appearances,hook,False,True
+BUDGET_D,hook_speech_word_count,Hook_Multimodal,Total spoken words in first 5s,hook,False,True
+BUDGET_D,hook_text_char_count,Hook_Multimodal,Total on-screen characters in first 5s,hook,False,True
+BUDGET_D,hook_scene_change_rate,Hook_Multimodal,Scene changes normalized by 5s window,hook,False,True
+BUDGET_D,hook_avg_words_per_speech_seg,Hook_Multimodal,Average spoken words per speech interval,hook,False,True

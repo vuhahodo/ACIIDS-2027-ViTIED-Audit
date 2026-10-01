@@ -1,0 +1,10 @@
+TASK_B01 generated UTC 2026-09-30T02:41:55.738824+00:00
+COMMAND: python paper_upgrade/benchmark_scripts/task_b01_manifest.py
+POOLED_ROWS: 7046
+POOLED_CREATORS: 358
+SEEDS: [42, 123, 456, 789, 1010]
+BUDGET_COUNTS: {'A': 6, 'B': 26, 'C': 20, 'D': 40}
+MODELING: none
+TFIDF_SVD_FIT: no
+ROW_DROPS: 0
+CREATOR_OVERLAP_ASSERTED: yes

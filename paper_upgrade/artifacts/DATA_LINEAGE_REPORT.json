@@ -1,0 +1,1676 @@
+{
+  "task_id": "TASK_P0.1-ORCH",
+  "audit_timestamp_utc": "2026-09-30T04:22:16.036644+00:00",
+  "repo_root": "D:\\HocTap\\NCKH_2026\\RIVF",
+  "git_info": {
+    "commit": "f76e5490ab2a283403d441a1c0a746b05f86135c",
+    "clean": false
+  },
+  "datasets_audit": {
+    "data/feats_stream_a.csv": {
+      "path": "data/feats_stream_a.csv",
+      "size_bytes": 64304,
+      "sha256": "d2f92d949b3cb11aa7241683bb496e452699aa7596f731b8b517548fb6c3270d",
+      "row_count": 1227,
+      "columns": [
+        "vid_duration_sec",
+        "music_nused",
+        "log_music_nused",
+        "music_originality",
+        "post_hour",
+        "post_day_num",
+        "is_weekend",
+        "post_hour_sin",
+        "post_hour_cos"
+      ],
+      "num_columns": 9,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {
+        "music_nused": 1227,
+        "log_music_nused": 1227,
+        "post_day_num": 1227
+      },
+      "classification": "Engineered feature tables"
+    },
+    "data/feats_stream_b.csv": {
+      "path": "data/feats_stream_b.csv",
+      "size_bytes": 475235,
+      "sha256": "40f330e91442440a6b6b582cfafede496cd86593cf7614f2779ed2ecd3d60b2e",
+      "row_count": 1227,
+      "columns": [
+        "vid_duration_sec",
+        "music_nused",
+        "log_music_nused",
+        "music_originality",
+        "post_hour",
+        "post_day_num",
+        "is_weekend",
+        "post_hour_sin",
+        "post_hour_cos",
+        "caption_svd_0",
+        "caption_svd_1",
+        "caption_svd_2",
+        "caption_svd_3",
+        "caption_svd_4",
+        "caption_svd_5",
+        "caption_svd_6",
+        "caption_svd_7",
+        "caption_svd_8",
+        "caption_svd_9",
+        "hashtag_svd_0",
+        "hashtag_svd_1",
+        "hashtag_svd_2",
+        "hashtag_svd_3",
+        "hashtag_svd_4",
+        "hashtag_svd_5",
+        "hashtag_svd_6",
+        "hashtag_svd_7",
+        "hashtag_svd_8",
+        "hashtag_svd_9"
+      ],
+      "num_columns": 29,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {
+        "music_nused": 1227,
+        "log_music_nused": 1227,
+        "post_day_num": 1227
+      },
+      "classification": "Engineered feature tables"
+    },
+    "data/feats_stream_c.csv": {
+      "path": "data/feats_stream_c.csv",
+      "size_bytes": 106775,
+      "sha256": "f8aac448c09b7939b2d568f55d9b423fc8fafb96a1eb2b33a0bd645bc39effc7",
+      "row_count": 1227,
+      "columns": [
+        "vid_duration_sec",
+        "music_nused",
+        "log_music_nused",
+        "music_originality",
+        "post_hour",
+        "post_day_num",
+        "is_weekend",
+        "post_hour_sin",
+        "post_hour_cos",
+        "hook_has_speech",
+        "hook_has_onscreen_text",
+        "hook_has_music",
+        "hook_has_sfx",
+        "hook_has_ambient",
+        "hook_has_voice",
+        "hook_n_scene_changes",
+        "hook_n_camera_moves",
+        "hook_n_speech_segments",
+        "hook_n_text_segments",
+        "hook_speech_word_count",
+        "hook_text_char_count",
+        "hook_scene_change_rate",
+        "hook_avg_words_per_speech_seg"
+      ],
+      "num_columns": 23,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {
+        "music_nused": 1227,
+        "log_music_nused": 1227,
+        "post_day_num": 1227
+      },
+      "classification": "Engineered feature tables"
+    },
+    "data/feats_train_a.csv": {
+      "path": "data/feats_train_a.csv",
+      "size_bytes": 438208,
+      "sha256": "5482c8f806765fab88260952e5a8aa8d9881bd508ff9bbc593159daf320b60db",
+      "row_count": 5819,
+      "columns": [
+        "vid_duration_sec",
+        "music_nused",
+        "log_music_nused",
+        "music_originality",
+        "post_hour",
+        "post_day_num",
+        "is_weekend",
+        "post_hour_sin",
+        "post_hour_cos"
+      ],
+      "num_columns": 9,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {
+        "music_nused": 487,
+        "log_music_nused": 487
+      },
+      "classification": "Engineered feature tables"
+    },
+    "data/feats_train_b.csv": {
+      "path": "data/feats_train_b.csv",
+      "size_bytes": 2763354,
+      "sha256": "0d0d32153270774df1fff724be6219efe5f3c37c77bb8c3066547337afcce171",
+      "row_count": 5819,
+      "columns": [
+        "vid_duration_sec",
+        "music_nused",
+        "log_music_nused",
+        "music_originality",
+        "post_hour",
+        "post_day_num",
+        "is_weekend",
+        "post_hour_sin",
+        "post_hour_cos",
+        "caption_svd_0",
+        "caption_svd_1",
+        "caption_svd_2",
+        "caption_svd_3",
+        "caption_svd_4",
+        "caption_svd_5",
+        "caption_svd_6",
+        "caption_svd_7",
+        "caption_svd_8",
+        "caption_svd_9",
+        "hashtag_svd_0",
+        "hashtag_svd_1",
+        "hashtag_svd_2",
+        "hashtag_svd_3",
+        "hashtag_svd_4",
+        "hashtag_svd_5",
+        "hashtag_svd_6",
+        "hashtag_svd_7",
+        "hashtag_svd_8",
+        "hashtag_svd_9"
+      ],
+      "num_columns": 29,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {
+        "music_nused": 487,
+        "log_music_nused": 487
+      },
+      "classification": "Engineered feature tables"
+    },
+    "data/feats_train_c.csv": {
+      "path": "data/feats_train_c.csv",
+      "size_bytes": 636251,
+      "sha256": "ac373124f97ac834880335c375ab946e77e42fe35ccc2398af804bf54b4837a9",
+      "row_count": 5819,
+      "columns": [
+        "vid_duration_sec",
+        "music_nused",
+        "log_music_nused",
+        "music_originality",
+        "post_hour",
+        "post_day_num",
+        "is_weekend",
+        "post_hour_sin",
+        "post_hour_cos",
+        "hook_has_speech",
+        "hook_has_onscreen_text",
+        "hook_has_music",
+        "hook_has_sfx",
+        "hook_has_ambient",
+        "hook_has_voice",
+        "hook_n_scene_changes",
+        "hook_n_camera_moves",
+        "hook_n_speech_segments",
+        "hook_n_text_segments",
+        "hook_speech_word_count",
+        "hook_text_char_count",
+        "hook_scene_change_rate",
+        "hook_avg_words_per_speech_seg"
+      ],
+      "num_columns": 23,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {
+        "music_nused": 487,
+        "log_music_nused": 487
+      },
+      "classification": "Engineered feature tables"
+    },
+    "data/stream_with_target.csv": {
+      "path": "data/stream_with_target.csv",
+      "size_bytes": 5992720,
+      "sha256": "fcbd842747fbd93e99a8c4d5eb7e267e848fcf48f8835cf663f6f632214a4593",
+      "row_count": 1227,
+      "columns": [
+        "vid_id",
+        "user_name",
+        "user_nfollower",
+        "user_total_likes",
+        "user_nvideo",
+        "profile_url",
+        "vid_caption",
+        "vid_postTime",
+        "vid_scrapeTime",
+        "vid_duration",
+        "vid_nview",
+        "vid_nlike",
+        "vid_nshare",
+        "vid_nsave",
+        "vid_ncomment",
+        "vid_hashtags",
+        "vid_url",
+        "music_id",
+        "music_title",
+        "music_nused",
+        "music_authorName",
+        "music_originality",
+        "topic",
+        "vid_desc_clean",
+        "vid_hashtags_normalized",
+        "hashtag_count",
+        "vid_duration_sec",
+        "vid_existtime_hrs",
+        "post_hour",
+        "post_day",
+        "hook",
+        "has_missing_share",
+        "is_young_video",
+        "viral_score"
+      ],
+      "num_columns": 34,
+      "unique_vids": 1227,
+      "unique_creators": 324,
+      "null_counts": {
+        "user_nvideo": 115,
+        "vid_caption": 106,
+        "vid_hashtags": 161,
+        "music_id": 1,
+        "music_title": 97,
+        "music_nused": 92,
+        "music_authorName": 186,
+        "topic": 10,
+        "vid_desc_clean": 106,
+        "vid_hashtags_normalized": 161
+      },
+      "classification": "Processed datasets with candidate targets"
+    },
+    "data/streaming_data.csv": {
+      "path": "data/streaming_data.csv",
+      "size_bytes": 5964857,
+      "sha256": "cd721756200f50eeaeec0f28739c66f15cf9f2288328b8377694d59b318650e2",
+      "row_count": 1227,
+      "columns": [
+        "vid_id",
+        "user_name",
+        "user_nfollower",
+        "user_total_likes",
+        "user_nvideo",
+        "profile_url",
+        "vid_caption",
+        "vid_postTime",
+        "vid_scrapeTime",
+        "vid_duration",
+        "vid_nview",
+        "vid_nlike",
+        "vid_nshare",
+        "vid_nsave",
+        "vid_ncomment",
+        "vid_hashtags",
+        "vid_url",
+        "music_id",
+        "music_title",
+        "music_nused",
+        "music_authorName",
+        "music_originality",
+        "topic",
+        "vid_desc_clean",
+        "vid_hashtags_normalized",
+        "hashtag_count",
+        "vid_duration_sec",
+        "vid_existtime_hrs",
+        "post_hour",
+        "post_day",
+        "hook"
+      ],
+      "num_columns": 31,
+      "unique_vids": 1227,
+      "unique_creators": 324,
+      "null_counts": {
+        "user_nvideo": 115,
+        "vid_caption": 106,
+        "vid_nshare": 181,
+        "vid_hashtags": 161,
+        "music_id": 1,
+        "music_title": 97,
+        "music_nused": 92,
+        "music_authorName": 186,
+        "topic": 10,
+        "vid_desc_clean": 106,
+        "vid_hashtags_normalized": 161
+      },
+      "classification": "Raw input snapshots (nominal train/stream)"
+    },
+    "data/train_with_target.csv": {
+      "path": "data/train_with_target.csv",
+      "size_bytes": 28053431,
+      "sha256": "18b953ff938dc247b14e71db635e029b4f96a5a1e24a15becbacd6a5a8fd867e",
+      "row_count": 5819,
+      "columns": [
+        "vid_id",
+        "user_name",
+        "user_nfollower",
+        "user_total_likes",
+        "user_nvideo",
+        "profile_url",
+        "vid_caption",
+        "vid_postTime",
+        "vid_scrapeTime",
+        "vid_duration",
+        "vid_nview",
+        "vid_nlike",
+        "vid_nshare",
+        "vid_nsave",
+        "vid_ncomment",
+        "vid_hashtags",
+        "vid_url",
+        "music_id",
+        "music_title",
+        "music_nused",
+        "music_authorName",
+        "music_originality",
+        "topic",
+        "vid_desc_clean",
+        "vid_hashtags_normalized",
+        "hashtag_count",
+        "vid_duration_sec",
+        "vid_existtime_hrs",
+        "post_hour",
+        "post_day",
+        "hook",
+        "has_missing_share",
+        "is_young_video",
+        "viral_score"
+      ],
+      "num_columns": 34,
+      "unique_vids": 5819,
+      "unique_creators": 356,
+      "null_counts": {
+        "user_nvideo": 598,
+        "profile_url": 598,
+        "vid_caption": 307,
+        "vid_hashtags": 615,
+        "music_id": 16,
+        "music_nused": 487,
+        "music_originality": 2,
+        "vid_desc_clean": 307
+      },
+      "classification": "Processed datasets with candidate targets"
+    },
+    "data/training_data.csv": {
+      "path": "data/training_data.csv",
+      "size_bytes": 27923615,
+      "sha256": "b5a3681c86f121b6c00c89c524fb1b5a143a326406573bb411eea6132dd102ff",
+      "row_count": 5819,
+      "columns": [
+        "vid_id",
+        "user_name",
+        "user_nfollower",
+        "user_total_likes",
+        "user_nvideo",
+        "profile_url",
+        "vid_caption",
+        "vid_postTime",
+        "vid_scrapeTime",
+        "vid_duration",
+        "vid_nview",
+        "vid_nlike",
+        "vid_nshare",
+        "vid_nsave",
+        "vid_ncomment",
+        "vid_hashtags",
+        "vid_url",
+        "music_id",
+        "music_title",
+        "music_nused",
+        "music_authorName",
+        "music_originality",
+        "topic",
+        "vid_desc_clean",
+        "vid_hashtags_normalized",
+        "hashtag_count",
+        "vid_duration_sec",
+        "vid_existtime_hrs",
+        "post_hour",
+        "post_day",
+        "hook"
+      ],
+      "num_columns": 31,
+      "unique_vids": 5819,
+      "unique_creators": 356,
+      "null_counts": {
+        "user_nvideo": 598,
+        "profile_url": 598,
+        "vid_caption": 307,
+        "vid_hashtags": 615,
+        "music_id": 16,
+        "music_nused": 487,
+        "music_originality": 2,
+        "vid_desc_clean": 307
+      },
+      "classification": "Raw input snapshots (nominal train/stream)"
+    }
+  },
+  "code_audit": {
+    "viralscore_full/01_target_construction.py": {
+      "path": "viralscore_full/01_target_construction.py",
+      "size_bytes": 6839,
+      "sha256": "07d63c19374f908b91cdaa341530f20c168f3381cac38810a4f0316f88e0013b",
+      "lines": 123
+    },
+    "viralscore_full/01b_weight_sensitivity.py": {
+      "path": "viralscore_full/01b_weight_sensitivity.py",
+      "size_bytes": 4332,
+      "sha256": "6ed2931b028caa0c18d95e168fac7e4403435eb1a2f18a53ba837aa27389173e",
+      "lines": 82
+    },
+    "viralscore_full/02_feature_engineering.py": {
+      "path": "viralscore_full/02_feature_engineering.py",
+      "size_bytes": 6593,
+      "sha256": "7f280819576d568478ceac772e0f5194fd98da224ea1cd07cd0afb46f0e4fabf",
+      "lines": 136
+    },
+    "viralscore_full/02b_hook_features.py": {
+      "path": "viralscore_full/02b_hook_features.py",
+      "size_bytes": 6675,
+      "sha256": "69025defdca0303f85a9fbfeb4557efbbc89582a4a76ccfe4a8778d076bce548",
+      "lines": 144
+    },
+    "viralscore_full/03_model_comparison.py": {
+      "path": "viralscore_full/03_model_comparison.py",
+      "size_bytes": 10545,
+      "sha256": "ae08b59faf25b9e53e47fd3fa967fb58417017b3fa539a0c36801a7e3abd5acd",
+      "lines": 187
+    },
+    "viralscore_full/04_shap_analysis.py": {
+      "path": "viralscore_full/04_shap_analysis.py",
+      "size_bytes": 3475,
+      "sha256": "fa425854c9ee5df848c62639055badd13b93045bbaef4e31f15ca909e00cbec2",
+      "lines": 87
+    },
+    "viralscore_full/05_hooktype_by_topic.py": {
+      "path": "viralscore_full/05_hooktype_by_topic.py",
+      "size_bytes": 10081,
+      "sha256": "1a0afadbcfc5b015f094f2f81ebb2f1893c4a1e2eb4179edeb1e0f06621401a5",
+      "lines": 201
+    },
+    "viralscore_full/05b_hooktype_by_topic_rerun.py": {
+      "path": "viralscore_full/05b_hooktype_by_topic_rerun.py",
+      "size_bytes": 8993,
+      "sha256": "6382a8bc0026016f8472e47a5db5deac94be584579f0c6a3748e3c4fecee2048",
+      "lines": 221
+    },
+    "viralscore_full/06_coldstart_creator_split.py": {
+      "path": "viralscore_full/06_coldstart_creator_split.py",
+      "size_bytes": 17605,
+      "sha256": "cb53539231ccfcb86a773afec54c136f98e4ac3bc4da3ff9100433ed44265f60",
+      "lines": 360
+    },
+    "viralscore_full/07_hooktype_content_taxonomy.py": {
+      "path": "viralscore_full/07_hooktype_content_taxonomy.py",
+      "size_bytes": 14610,
+      "sha256": "8417e65aa2e827dce42cfa2a2bce3b56a9669e5f89c1a3e148c2d3a36730f445",
+      "lines": 313
+    },
+    "viralscore_full/08_full_creator_disjoint_pipeline.py": {
+      "path": "viralscore_full/08_full_creator_disjoint_pipeline.py",
+      "size_bytes": 33655,
+      "sha256": "3155e2403e0bb59db482fe5f0f09b729b1e3c314f8147ae46ba6e63b15b93050",
+      "lines": 665
+    },
+    "viralscore_full/10_hook_archetype_clustering.py": {
+      "path": "viralscore_full/10_hook_archetype_clustering.py",
+      "size_bytes": 11710,
+      "sha256": "bce342332d6d5486c3bdda5f625e025162ffcd3dfad86ce9a02dfae2a660c338",
+      "lines": 247
+    },
+    "viralscore_full/11_seed_sensitivity.py": {
+      "path": "viralscore_full/11_seed_sensitivity.py",
+      "size_bytes": 6260,
+      "sha256": "70bdebe3b4bc6c7b2b99326068d8c3ab4c2cf8bfeb00fc11990f19266731f5f7",
+      "lines": 125
+    },
+    "viralscore_full/11b_seed_sensitivity_full.py": {
+      "path": "viralscore_full/11b_seed_sensitivity_full.py",
+      "size_bytes": 8550,
+      "sha256": "7d6521607e60bcb133d3f27fd9c61c272797bdf20fac41daaffa007f0c24d538",
+      "lines": 154
+    },
+    "viralscore_full/12_generate_paper_figures.py": {
+      "path": "viralscore_full/12_generate_paper_figures.py",
+      "size_bytes": 7784,
+      "sha256": "3d51598b51725f91dc2254d2b5fa6eef235ce48544d58742eb0dc24fe6faab2b",
+      "lines": 160
+    },
+    "viralscore_full/13_multiseed_shap.py": {
+      "path": "viralscore_full/13_multiseed_shap.py",
+      "size_bytes": 7242,
+      "sha256": "8e7c11dc24ce49c136a4cbe310f230e0c9201eaa05fa2a806b416993d1b40088",
+      "lines": 151
+    },
+    "viralscore_full/16_hooktype_full_dataset.py": {
+      "path": "viralscore_full/16_hooktype_full_dataset.py",
+      "size_bytes": 6066,
+      "sha256": "ee68cb69b124cfb4780c985bb6e26962b7539b31aa20783b07a9bd71bc29ca7c",
+      "lines": 123
+    },
+    "viralscore_full/17_generate_figure1_workflow.py": {
+      "path": "viralscore_full/17_generate_figure1_workflow.py",
+      "size_bytes": 2843,
+      "sha256": "6835f5a4b2c1c7109e7979f8a21038b890fcd7e40b4fce587fb41a4fee825ce2",
+      "lines": 64
+    },
+    "viralscore_full/18_weight_sensitivity_creatordisjoint.py": {
+      "path": "viralscore_full/18_weight_sensitivity_creatordisjoint.py",
+      "size_bytes": 6709,
+      "sha256": "856e475faa4fd9f1de477e30baacf4927c25a563ab32293e16a3d97d63f8b1d6",
+      "lines": 128
+    },
+    "viralscore_full/19_topk_precision.py": {
+      "path": "viralscore_full/19_topk_precision.py",
+      "size_bytes": 6895,
+      "sha256": "1dd394c5248af591f0d89b9945658d378e57e42d5659d6046ef13431f6ec4deb",
+      "lines": 144
+    }
+  },
+  "results_audit": {
+    "viralscore_full/results/coldstart_creator_split_raw.csv": {
+      "path": "viralscore_full/results/coldstart_creator_split_raw.csv",
+      "size_bytes": 3313,
+      "sha256": "119b5fc2cff4a8b1b10d41cee6885eabbcb6c6b1d04d8954c98390071952e37e",
+      "row_count": 25,
+      "columns": [
+        "repeat",
+        "model",
+        "feature_set",
+        "n_train_creators",
+        "n_test_creators",
+        "n_train_videos",
+        "n_test_videos",
+        "test_spearman",
+        "test_pearson",
+        "test_mae",
+        "test_r2"
+      ],
+      "num_columns": 11,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Standard/Historical evaluation"
+    },
+    "viralscore_full/results/coldstart_vs_original_comparison.csv": {
+      "path": "viralscore_full/results/coldstart_vs_original_comparison.csv",
+      "size_bytes": 599,
+      "sha256": "b3952c5c0a483816cc7f09ae3a0677898be458662e0c47ad74ee12b63ef342db",
+      "row_count": 5,
+      "columns": [
+        "model",
+        "original_setup_test_spearman",
+        "coldstart_test_spearman_mean",
+        "coldstart_test_spearman_std",
+        "drop",
+        "drop_pct"
+      ],
+      "num_columns": 6,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Standard/Historical evaluation"
+    },
+    "viralscore_full/results/hook_archetype_agreement_scores.csv": {
+      "path": "viralscore_full/results/hook_archetype_agreement_scores.csv",
+      "size_bytes": 274,
+      "sha256": "62587fcfc54538c90cc1546033df887a602fb3ee08cf8de5e3537cc737d37b66",
+      "row_count": 2,
+      "columns": [
+        "k",
+        "nmi",
+        "nmi_baseline_mean",
+        "nmi_baseline_std",
+        "nmi_z_score",
+        "cramers_v"
+      ],
+      "num_columns": 6,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Hook archetype / topic analysis"
+    },
+    "viralscore_full/results/hook_archetype_cluster_profile_k4.csv": {
+      "path": "viralscore_full/results/hook_archetype_cluster_profile_k4.csv",
+      "size_bytes": 799,
+      "sha256": "2e9781526de32e9befadd534c734598647f0c271c71af7c163875d380d4c63f6",
+      "row_count": 4,
+      "columns": [
+        "question_rate",
+        "urgency_rate",
+        "cta_rate",
+        "emotional_rate",
+        "curiosity_rate",
+        "social_proof_rate",
+        "avg_wordcount",
+        "n_docs",
+        "cluster_id",
+        "archetype_name",
+        "k"
+      ],
+      "num_columns": 11,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Hook archetype / topic analysis"
+    },
+    "viralscore_full/results/hook_archetype_cluster_profile_k7.csv": {
+      "path": "viralscore_full/results/hook_archetype_cluster_profile_k7.csv",
+      "size_bytes": 1237,
+      "sha256": "d9383a2bcb73f27b3959370fbe07dd5b0ecef9b54edce1d6255ffb1906e30a42",
+      "row_count": 7,
+      "columns": [
+        "question_rate",
+        "urgency_rate",
+        "cta_rate",
+        "emotional_rate",
+        "curiosity_rate",
+        "social_proof_rate",
+        "avg_wordcount",
+        "n_docs",
+        "cluster_id",
+        "archetype_name",
+        "k"
+      ],
+      "num_columns": 11,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Hook archetype / topic analysis"
+    },
+    "viralscore_full/results/hook_archetype_topic_breakdown_k4.csv": {
+      "path": "viralscore_full/results/hook_archetype_topic_breakdown_k4.csv",
+      "size_bytes": 1113,
+      "sha256": "6cf1587af06a6d6a4948979bd9750471eb8619d7532a89dc32ebbc26696452be",
+      "row_count": 23,
+      "columns": [
+        "primary_topic",
+        "archetype",
+        "mean_viral_score",
+        "median_viral_score",
+        "n"
+      ],
+      "num_columns": 5,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Hook archetype / topic analysis"
+    },
+    "viralscore_full/results/hook_archetype_topic_breakdown_k7.csv": {
+      "path": "viralscore_full/results/hook_archetype_topic_breakdown_k7.csv",
+      "size_bytes": 1759,
+      "sha256": "a6e57f63a1db991295303572a54c2e5eedf69e4a196dc810c5d3e096058f3bcf",
+      "row_count": 38,
+      "columns": [
+        "primary_topic",
+        "archetype",
+        "mean_viral_score",
+        "median_viral_score",
+        "n"
+      ],
+      "num_columns": 5,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Hook archetype / topic analysis"
+    },
+    "viralscore_full/results/hook_archetype_vs_ruleBased_crosstab_k4.csv": {
+      "path": "viralscore_full/results/hook_archetype_vs_ruleBased_crosstab_k4.csv",
+      "size_bytes": 293,
+      "sha256": "8c9e17fd997df555f0ae8347a9705adb1ca304fe264be15bb7edfeb385d597e1",
+      "row_count": 7,
+      "columns": [
+        "rule_based_7nhom",
+        "curiosity_dominant",
+        "emotional_dominant",
+        "informational_dominant",
+        "narrative_long"
+      ],
+      "num_columns": 5,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Hook archetype / topic analysis"
+    },
+    "viralscore_full/results/hook_archetype_vs_ruleBased_crosstab_k7.csv": {
+      "path": "viralscore_full/results/hook_archetype_vs_ruleBased_crosstab_k7.csv",
+      "size_bytes": 395,
+      "sha256": "f964f1fa6e899162326b3f1625547e0b22fe0e5bbace4c0eb403e2fab5dd59a9",
+      "row_count": 7,
+      "columns": [
+        "rule_based_7nhom",
+        "cta_dominant",
+        "curiosity_dominant",
+        "emotional_dominant",
+        "informational_dominant",
+        "narrative_long",
+        "social_proof_dominant",
+        "urgency_dominant"
+      ],
+      "num_columns": 8,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Hook archetype / topic analysis"
+    },
+    "viralscore_full/results/hooktype_best_per_topic.csv": {
+      "path": "viralscore_full/results/hooktype_best_per_topic.csv",
+      "size_bytes": 416,
+      "sha256": "90ad9fc546989348d75fd29d69dc58b7c56fb36f4e1d490445895f502a7a5eaa",
+      "row_count": 6,
+      "columns": [
+        "Unnamed: 0",
+        "best_hook_type",
+        "best_hook_mean_vs",
+        "best_hook_n",
+        "topic_overall_mean_vs",
+        "uplift_vs_topic_avg"
+      ],
+      "num_columns": 6,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Hook archetype / topic analysis"
+    },
+    "viralscore_full/results/hooktype_best_per_topic_rerun.csv": {
+      "path": "viralscore_full/results/hooktype_best_per_topic_rerun.csv",
+      "size_bytes": 416,
+      "sha256": "90ad9fc546989348d75fd29d69dc58b7c56fb36f4e1d490445895f502a7a5eaa",
+      "row_count": 6,
+      "columns": [
+        "Unnamed: 0",
+        "best_hook_type",
+        "best_hook_mean_vs",
+        "best_hook_n",
+        "topic_overall_mean_vs",
+        "uplift_vs_topic_avg"
+      ],
+      "num_columns": 6,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Hook archetype / topic analysis"
+    },
+    "viralscore_full/results/hooktype_content_best_per_topic.csv": {
+      "path": "viralscore_full/results/hooktype_content_best_per_topic.csv",
+      "size_bytes": 378,
+      "sha256": "1c36a657a756a665c7fbd1150aac507a877acb3dca18e21a57861346eb03cb23",
+      "row_count": 6,
+      "columns": [
+        "Unnamed: 0",
+        "best_hook_type",
+        "best_hook_mean_vs",
+        "best_hook_n",
+        "topic_overall_mean_vs",
+        "uplift_vs_topic_avg"
+      ],
+      "num_columns": 6,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Hook archetype / topic analysis"
+    },
+    "viralscore_full/results/hooktype_content_kruskal_test.csv": {
+      "path": "viralscore_full/results/hooktype_content_kruskal_test.csv",
+      "size_bytes": 267,
+      "sha256": "6a7914b7bfd3577f4b8cdf8f6a44ad5c3a9b8b79cfc633005556d9fc3e6bc792",
+      "row_count": 5,
+      "columns": [
+        "topic",
+        "kruskal_stat",
+        "p_value",
+        "significant_at_0.05"
+      ],
+      "num_columns": 4,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Hook archetype / topic analysis"
+    },
+    "viralscore_full/results/hooktype_content_raw_assignments.csv": {
+      "path": "viralscore_full/results/hooktype_content_raw_assignments.csv",
+      "size_bytes": 312714,
+      "sha256": "d6c5c24b6a94ee98c936347933b992d104c35834bfb984d942051f76f242c8d4",
+      "row_count": 5819,
+      "columns": [
+        "primary_topic",
+        "hook_type",
+        "dominant_shot",
+        "viral_score"
+      ],
+      "num_columns": 4,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {
+        "dominant_shot": 64
+      },
+      "classification": "Hook archetype / topic analysis"
+    },
+    "viralscore_full/results/hooktype_content_top3_per_topic.csv": {
+      "path": "viralscore_full/results/hooktype_content_top3_per_topic.csv",
+      "size_bytes": 717,
+      "sha256": "4d88151a84cf99432e5c5f932463041e5365b657d77893a0657fb061a127ba2f",
+      "row_count": 12,
+      "columns": [
+        "primary_topic",
+        "rank",
+        "hook_type",
+        "mean_viral_score",
+        "n",
+        "topic_overall_mean_vs",
+        "uplift_vs_topic_avg"
+      ],
+      "num_columns": 7,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Hook archetype / topic analysis"
+    },
+    "viralscore_full/results/hooktype_content_topic_counts.csv": {
+      "path": "viralscore_full/results/hooktype_content_topic_counts.csv",
+      "size_bytes": 370,
+      "sha256": "85e6309a3fe3a3b9002e1999daa3a9e412cb628eabf4224965718d33c032f50a",
+      "row_count": 6,
+      "columns": [
+        "primary_topic",
+        "CTA Hook",
+        "Curiosity Hook",
+        "Emotional Hook",
+        "Informational Hook",
+        "Social Proof Hook",
+        "Urgency Hook",
+        "Visual Salience Hook"
+      ],
+      "num_columns": 8,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {
+        "CTA Hook": 2,
+        "Visual Salience Hook": 4
+      },
+      "classification": "Hook archetype / topic analysis"
+    },
+    "viralscore_full/results/hooktype_content_topic_mean_viralscore.csv": {
+      "path": "viralscore_full/results/hooktype_content_topic_mean_viralscore.csv",
+      "size_bytes": 851,
+      "sha256": "0895fc1b1384f18b0ee5b36f43062d645482724752d19f3dfb8e2103836394ce",
+      "row_count": 6,
+      "columns": [
+        "primary_topic",
+        "CTA Hook",
+        "Curiosity Hook",
+        "Emotional Hook",
+        "Informational Hook",
+        "Social Proof Hook",
+        "Urgency Hook",
+        "Visual Salience Hook"
+      ],
+      "num_columns": 8,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {
+        "CTA Hook": 2,
+        "Visual Salience Hook": 4
+      },
+      "classification": "Hook archetype / topic analysis"
+    },
+    "viralscore_full/results/hooktype_creatordisjoint_best_per_topic.csv": {
+      "path": "viralscore_full/results/hooktype_creatordisjoint_best_per_topic.csv",
+      "size_bytes": 378,
+      "sha256": "797e4ea7a31339c6cac3d79387aee7cf11cf8f7e5114a8579dddbc2049404916",
+      "row_count": 6,
+      "columns": [
+        "Unnamed: 0",
+        "best_hook_type",
+        "best_hook_mean_vs",
+        "best_hook_n",
+        "topic_overall_mean_vs",
+        "uplift_vs_topic_avg"
+      ],
+      "num_columns": 6,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Creator-disjoint evaluation"
+    },
+    "viralscore_full/results/hooktype_creatordisjoint_kruskal_test.csv": {
+      "path": "viralscore_full/results/hooktype_creatordisjoint_kruskal_test.csv",
+      "size_bytes": 267,
+      "sha256": "7b67fec3663ef4171dbd3448c720531f35940893c49353a9a4219dffe510a0be",
+      "row_count": 5,
+      "columns": [
+        "topic",
+        "kruskal_stat",
+        "p_value",
+        "significant_at_0.05"
+      ],
+      "num_columns": 4,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Creator-disjoint evaluation"
+    },
+    "viralscore_full/results/hooktype_creatordisjoint_topic_counts.csv": {
+      "path": "viralscore_full/results/hooktype_creatordisjoint_topic_counts.csv",
+      "size_bytes": 379,
+      "sha256": "8d5b76d57f7ee7d9ec5d97cc4e5e29507d9418573c14248c004a45fa574b13b2",
+      "row_count": 6,
+      "columns": [
+        "primary_topic",
+        "CTA Hook",
+        "Curiosity Hook",
+        "Emotional Hook",
+        "Informational Hook",
+        "Social Proof Hook",
+        "Urgency Hook",
+        "Visual Salience Hook"
+      ],
+      "num_columns": 8,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {
+        "CTA Hook": 1,
+        "Visual Salience Hook": 4
+      },
+      "classification": "Creator-disjoint evaluation"
+    },
+    "viralscore_full/results/hooktype_creatordisjoint_topic_mean_viralscore.csv": {
+      "path": "viralscore_full/results/hooktype_creatordisjoint_topic_mean_viralscore.csv",
+      "size_bytes": 871,
+      "sha256": "7a60fd015a860b5a84428c7a1e8a13bacd7d3857a5ec2b90cca65fe2e360359f",
+      "row_count": 6,
+      "columns": [
+        "primary_topic",
+        "CTA Hook",
+        "Curiosity Hook",
+        "Emotional Hook",
+        "Informational Hook",
+        "Social Proof Hook",
+        "Urgency Hook",
+        "Visual Salience Hook"
+      ],
+      "num_columns": 8,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {
+        "CTA Hook": 1,
+        "Visual Salience Hook": 4
+      },
+      "classification": "Creator-disjoint evaluation"
+    },
+    "viralscore_full/results/hooktype_kruskal_test.csv": {
+      "path": "viralscore_full/results/hooktype_kruskal_test.csv",
+      "size_bytes": 310,
+      "sha256": "a4e2f621fbe7d62ee4bc1a0ac05323dee72bd23b3fed8457d74e8eb1a8a35f19",
+      "row_count": 6,
+      "columns": [
+        "topic",
+        "kruskal_stat",
+        "p_value",
+        "significant_at_0.05"
+      ],
+      "num_columns": 4,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Hook archetype / topic analysis"
+    },
+    "viralscore_full/results/hooktype_kruskal_test_rerun.csv": {
+      "path": "viralscore_full/results/hooktype_kruskal_test_rerun.csv",
+      "size_bytes": 310,
+      "sha256": "a4e2f621fbe7d62ee4bc1a0ac05323dee72bd23b3fed8457d74e8eb1a8a35f19",
+      "row_count": 6,
+      "columns": [
+        "topic",
+        "kruskal_stat",
+        "p_value",
+        "significant_at_0.05"
+      ],
+      "num_columns": 4,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Hook archetype / topic analysis"
+    },
+    "viralscore_full/results/hooktype_raw_assignments.csv": {
+      "path": "viralscore_full/results/hooktype_raw_assignments.csv",
+      "size_bytes": 337812,
+      "sha256": "36b8c954e463a466193e453369aa4bdc5fce1056cf707a79122fd29cc8d88c4c",
+      "row_count": 5756,
+      "columns": [
+        "primary_topic",
+        "hook_type",
+        "dominant_shot",
+        "hook_has_speech",
+        "viral_score"
+      ],
+      "num_columns": 5,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Hook archetype / topic analysis"
+    },
+    "viralscore_full/results/hooktype_raw_assignments_rerun.csv": {
+      "path": "viralscore_full/results/hooktype_raw_assignments_rerun.csv",
+      "size_bytes": 338566,
+      "sha256": "653343668346a17754efff0bfd8d4fa7b73f0f4162f8df88ac8807eb54086435",
+      "row_count": 5756,
+      "columns": [
+        "primary_topic",
+        "hook_type",
+        "dominant_shot",
+        "hook_has_speech",
+        "viral_score"
+      ],
+      "num_columns": 5,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Hook archetype / topic analysis"
+    },
+    "viralscore_full/results/hooktype_topic_counts.csv": {
+      "path": "viralscore_full/results/hooktype_topic_counts.csv",
+      "size_bytes": 245,
+      "sha256": "5d8e0912ac973f39ec0765b949c782737f7543317c42c21b61a9d60b6626d2df",
+      "row_count": 6,
+      "columns": [
+        "primary_topic",
+        "close_medium_narrated",
+        "close_medium_silent",
+        "wide_or_mixed_narrated",
+        "wide_or_mixed_silent"
+      ],
+      "num_columns": 5,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Hook archetype / topic analysis"
+    },
+    "viralscore_full/results/hooktype_topic_counts_rerun.csv": {
+      "path": "viralscore_full/results/hooktype_topic_counts_rerun.csv",
+      "size_bytes": 245,
+      "sha256": "5d8e0912ac973f39ec0765b949c782737f7543317c42c21b61a9d60b6626d2df",
+      "row_count": 6,
+      "columns": [
+        "primary_topic",
+        "close_medium_narrated",
+        "close_medium_silent",
+        "wide_or_mixed_narrated",
+        "wide_or_mixed_silent"
+      ],
+      "num_columns": 5,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Hook archetype / topic analysis"
+    },
+    "viralscore_full/results/hooktype_topic_mean_viralscore.csv": {
+      "path": "viralscore_full/results/hooktype_topic_mean_viralscore.csv",
+      "size_bytes": 603,
+      "sha256": "3d08b235abf2ee750d7f00d514afcb42961eeaad160fdd7fcad2f6efc70ec612",
+      "row_count": 6,
+      "columns": [
+        "primary_topic",
+        "close_medium_narrated",
+        "close_medium_silent",
+        "wide_or_mixed_narrated",
+        "wide_or_mixed_silent"
+      ],
+      "num_columns": 5,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Hook archetype / topic analysis"
+    },
+    "viralscore_full/results/hooktype_topic_mean_viralscore_rerun.csv": {
+      "path": "viralscore_full/results/hooktype_topic_mean_viralscore_rerun.csv",
+      "size_bytes": 604,
+      "sha256": "ecec87bd54cdcc957375c131ba6cf7c26bd1531837130fd25d1e1a496a6fc2e9",
+      "row_count": 6,
+      "columns": [
+        "primary_topic",
+        "close_medium_narrated",
+        "close_medium_silent",
+        "wide_or_mixed_narrated",
+        "wide_or_mixed_silent"
+      ],
+      "num_columns": 5,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Hook archetype / topic analysis"
+    },
+    "viralscore_full/results/model_comparison.csv": {
+      "path": "viralscore_full/results/model_comparison.csv",
+      "size_bytes": 2314,
+      "sha256": "937933c76275b2ad4d787459fb97e0a5e5886ce12fb531df33be400955b692c8",
+      "row_count": 15,
+      "columns": [
+        "feature_set",
+        "model",
+        "cv_spearman",
+        "stream_spearman",
+        "stream_pearson",
+        "stream_mae",
+        "stream_r2",
+        "generalization_gap"
+      ],
+      "num_columns": 8,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Standard/Historical evaluation"
+    },
+    "viralscore_full/results/model_comparison_creatordisjoint.csv": {
+      "path": "viralscore_full/results/model_comparison_creatordisjoint.csv",
+      "size_bytes": 2375,
+      "sha256": "498da629ed6549759c762d286b1c8f35065c0a9a0cbac5ace5480c924560d157",
+      "row_count": 15,
+      "columns": [
+        "feature_set",
+        "model",
+        "cv_spearman",
+        "test_spearman",
+        "test_pearson",
+        "test_mae",
+        "test_r2",
+        "generalization_gap"
+      ],
+      "num_columns": 8,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Creator-disjoint evaluation"
+    },
+    "viralscore_full/results/seed_sensitivity_full_raw.csv": {
+      "path": "viralscore_full/results/seed_sensitivity_full_raw.csv",
+      "size_bytes": 11563,
+      "sha256": "2f10c0b7f399baa3401d3f44eea83e15c57cb4e938eb9f77c8a801116c539f9e",
+      "row_count": 75,
+      "columns": [
+        "seed",
+        "feature_set",
+        "model",
+        "cv_spearman",
+        "test_spearman",
+        "test_pearson",
+        "test_mae",
+        "test_r2",
+        "generalization_gap"
+      ],
+      "num_columns": 9,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Multi-seed evaluation"
+    },
+    "viralscore_full/results/seed_sensitivity_full_summary.csv": {
+      "path": "viralscore_full/results/seed_sensitivity_full_summary.csv",
+      "size_bytes": 1681,
+      "sha256": "258dd9202017365de70ec4616ad003852c01b454c03bf3c1e14705f167d5e4e1",
+      "row_count": 15,
+      "columns": [
+        "feature_set",
+        "model",
+        "cv_spearman_mean",
+        "cv_spearman_std",
+        "test_spearman_mean",
+        "test_spearman_std",
+        "test_spearman_min",
+        "test_spearman_max",
+        "test_r2_mean",
+        "test_r2_std",
+        "test_mae_mean",
+        "gap_mean"
+      ],
+      "num_columns": 12,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Multi-seed evaluation"
+    },
+    "viralscore_full/results/seed_sensitivity_raw.csv": {
+      "path": "viralscore_full/results/seed_sensitivity_raw.csv",
+      "size_bytes": 1455,
+      "sha256": "6fc6378e43afe0b514014dc06a308d6ce79c5ff3255c07d134130fc6e7606a08",
+      "row_count": 10,
+      "columns": [
+        "seed",
+        "feature_set",
+        "model",
+        "n_train_creators",
+        "n_test_creators",
+        "n_train_videos",
+        "n_test_videos",
+        "test_spearman",
+        "test_pearson",
+        "test_mae",
+        "test_r2"
+      ],
+      "num_columns": 11,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Multi-seed evaluation"
+    },
+    "viralscore_full/results/seed_sensitivity_summary.csv": {
+      "path": "viralscore_full/results/seed_sensitivity_summary.csv",
+      "size_bytes": 212,
+      "sha256": "a26e1fd75fab987a366a53cdecc27329b6d4d05397e3fc7e3f041c0b45045d94",
+      "row_count": 2,
+      "columns": [
+        "feature_set",
+        "spearman_mean",
+        "spearman_std",
+        "spearman_min",
+        "spearman_max",
+        "r2_mean",
+        "r2_std"
+      ],
+      "num_columns": 7,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Multi-seed evaluation"
+    },
+    "viralscore_full/results/shap_feature_importance.csv": {
+      "path": "viralscore_full/results/shap_feature_importance.csv",
+      "size_bytes": 1237,
+      "sha256": "0e354e41f166e46f3219ed56319d680c77cc7a6fd1ffac1e28415fec9b305976",
+      "row_count": 23,
+      "columns": [
+        "feature",
+        "mean_abs_shap",
+        "group"
+      ],
+      "num_columns": 3,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "SHAP interpretability"
+    },
+    "viralscore_full/results/shap_feature_importance_creatordisjoint.csv": {
+      "path": "viralscore_full/results/shap_feature_importance_creatordisjoint.csv",
+      "size_bytes": 2372,
+      "sha256": "47d9d0c8a608c79026b5c17edd3682b10a05d0000a79a33bcf4681c7a40707f5",
+      "row_count": 43,
+      "columns": [
+        "feature",
+        "mean_abs_shap",
+        "group"
+      ],
+      "num_columns": 3,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Creator-disjoint evaluation"
+    },
+    "viralscore_full/results/shap_feature_multiseed_avg.csv": {
+      "path": "viralscore_full/results/shap_feature_multiseed_avg.csv",
+      "size_bytes": 2405,
+      "sha256": "58cf83950049ef952e6f3747cab0685897771401dd54f8597da634fff0095d8e",
+      "row_count": 43,
+      "columns": [
+        "feature",
+        "group",
+        "mean_abs_shap"
+      ],
+      "num_columns": 3,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "SHAP interpretability"
+    },
+    "viralscore_full/results/shap_feature_multiseed_raw.csv": {
+      "path": "viralscore_full/results/shap_feature_multiseed_raw.csv",
+      "size_bytes": 13353,
+      "sha256": "382d4085603c9e4c171d45e760a3e658b1856d53d4cc8845dd71c6d04104487a",
+      "row_count": 215,
+      "columns": [
+        "feature",
+        "mean_abs_shap",
+        "group",
+        "rank",
+        "seed"
+      ],
+      "num_columns": 5,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "SHAP interpretability"
+    },
+    "viralscore_full/results/shap_feature_rank_stability.csv": {
+      "path": "viralscore_full/results/shap_feature_rank_stability.csv",
+      "size_bytes": 1493,
+      "sha256": "d8b5989359937eae578cebc4151cf703654ae3d32fd5103d2de6e793be60130a",
+      "row_count": 43,
+      "columns": [
+        "feature",
+        "mean_rank",
+        "std_rank",
+        "n_top15",
+        "mean_abs_shap"
+      ],
+      "num_columns": 5,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "SHAP interpretability"
+    },
+    "viralscore_full/results/shap_group_importance.csv": {
+      "path": "viralscore_full/results/shap_group_importance.csv",
+      "size_bytes": 99,
+      "sha256": "d2a0d77783ca8a0156074af25983041285ba0af0f0fc5377952fa18c4a9d3dd2",
+      "row_count": 4,
+      "columns": [
+        "group",
+        "mean_abs_shap"
+      ],
+      "num_columns": 2,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "SHAP interpretability"
+    },
+    "viralscore_full/results/shap_group_importance_creatordisjoint.csv": {
+      "path": "viralscore_full/results/shap_group_importance_creatordisjoint.csv",
+      "size_bytes": 126,
+      "sha256": "75fe47751ae9a07c598d9b6a728733992d0fc28ed16736b0edbb5ab09c764960",
+      "row_count": 5,
+      "columns": [
+        "group",
+        "mean_abs_shap"
+      ],
+      "num_columns": 2,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Creator-disjoint evaluation"
+    },
+    "viralscore_full/results/shap_group_multiseed_raw.csv": {
+      "path": "viralscore_full/results/shap_group_multiseed_raw.csv",
+      "size_bytes": 691,
+      "sha256": "cccfa6224ab5d391f91925e2a572dde3f255268819f4eeebc2003f6f42a1ef18",
+      "row_count": 25,
+      "columns": [
+        "seed",
+        "group",
+        "pct"
+      ],
+      "num_columns": 3,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "SHAP interpretability"
+    },
+    "viralscore_full/results/shap_group_multiseed_summary.csv": {
+      "path": "viralscore_full/results/shap_group_multiseed_summary.csv",
+      "size_bytes": 217,
+      "sha256": "f867bff3aeb62a616566988e059ea13ffc8472baacd4fc31fd62800c995b0244",
+      "row_count": 5,
+      "columns": [
+        "group",
+        "mean",
+        "std",
+        "min",
+        "max"
+      ],
+      "num_columns": 5,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "SHAP interpretability"
+    },
+    "viralscore_full/results/topic_ablation.csv": {
+      "path": "viralscore_full/results/topic_ablation.csv",
+      "size_bytes": 532,
+      "sha256": "0a431b3b578c0b3eedd3c9ca9ef79e102ae8f49026f174902a5c87b25d7dcd3d",
+      "row_count": 3,
+      "columns": [
+        "feature_set",
+        "spearman_with_topic",
+        "spearman_without_topic",
+        "r2_with_topic",
+        "r2_without_topic",
+        "spearman_drop",
+        "spearman_drop_pct"
+      ],
+      "num_columns": 7,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Standard/Historical evaluation"
+    },
+    "viralscore_full/results/topk_precision_raw.csv": {
+      "path": "viralscore_full/results/topk_precision_raw.csv",
+      "size_bytes": 4831,
+      "sha256": "23a8e12b6f10c00eeda7b2413da2f14819f918ff9c6696de5908b417897d5cd0",
+      "row_count": 75,
+      "columns": [
+        "seed",
+        "feature_set",
+        "model",
+        "n_test",
+        "n_top",
+        "precision_at_top10pct"
+      ],
+      "num_columns": 6,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Standard/Historical evaluation"
+    },
+    "viralscore_full/results/topk_precision_summary.csv": {
+      "path": "viralscore_full/results/topk_precision_summary.csv",
+      "size_bytes": 960,
+      "sha256": "45608f21d770270a73718c76d49c88cec2e77e393afa52a5c180c35018a2b935",
+      "row_count": 15,
+      "columns": [
+        "feature_set",
+        "model",
+        "precision_mean",
+        "precision_std",
+        "precision_min",
+        "precision_max"
+      ],
+      "num_columns": 6,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Standard/Historical evaluation"
+    },
+    "viralscore_full/results/weight_sensitivity.csv": {
+      "path": "viralscore_full/results/weight_sensitivity.csv",
+      "size_bytes": 246,
+      "sha256": "287efce6d45a7beffad2036a061bdde2c0b467fb65aa175bb697d7d625f3bde2",
+      "row_count": 3,
+      "columns": [
+        "weight_set",
+        "cv_spearman_groupkfold",
+        "stream_spearman"
+      ],
+      "num_columns": 3,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Standard/Historical evaluation"
+    },
+    "viralscore_full/results/weight_sensitivity_creatordisjoint.csv": {
+      "path": "viralscore_full/results/weight_sensitivity_creatordisjoint.csv",
+      "size_bytes": 555,
+      "sha256": "07d1034f0effc9b6199720252758fd202be324e92bb00eb5e6b61f8313a78d1b",
+      "row_count": 6,
+      "columns": [
+        "weight_set",
+        "cv_spearman",
+        "test_spearman",
+        "abs_diff_vs_goc"
+      ],
+      "num_columns": 4,
+      "unique_vids": null,
+      "unique_creators": null,
+      "null_counts": {},
+      "classification": "Creator-disjoint evaluation"
+    }
+  },
+  "manuscripts_audit": {
+    "paper_upgrade/CURRENT_PAPER.pdf": {
+      "path": "paper_upgrade/CURRENT_PAPER.pdf",
+      "size_bytes": 601573,
+      "sha256": "cd81fa88672d407bc1f60b7cc9ff4c67f9a87466610508ff61541fe9c52477e8",
+      "lines": 3862
+    },
+    "paper_upgrade/REVIEWERS.md": {
+      "path": "paper_upgrade/REVIEWERS.md",
+      "size_bytes": 8683,
+      "sha256": "db01ccf0de59043bff17bd2c4c63df5b8bcfae66f2d77ef209a9f85dc2c753c8",
+      "lines": 220
+    },
+    "paper_upgrade/TEAM_REVISION.pdf": {
+      "path": "paper_upgrade/TEAM_REVISION.pdf",
+      "size_bytes": 682226,
+      "sha256": "e20281737df2bf5ca3faefee44f7ef6e3c41a35e3d561017ddd3662bb3674350",
+      "lines": 4145
+    },
+    "paper_upgrade/EXPERIMENT_PLAN.md": {
+      "path": "paper_upgrade/EXPERIMENT_PLAN.md",
+      "size_bytes": 19179,
+      "sha256": "c988870b37c0fb5c2a1b74148ab52fded81f43355ce07838ef9fc44be6964bee",
+      "lines": 245
+    },
+    "paper_upgrade/RESEARCH_AUDIT.md": {
+      "path": "paper_upgrade/RESEARCH_AUDIT.md",
+      "size_bytes": 19162,
+      "sha256": "e930b57e44d31826467d54458dcb72fcadd45db4c160ec2a9569cae4d9142064",
+      "lines": 195
+    },
+    "paper_upgrade/CLAIM_EVIDENCE_MATRIX.md": {
+      "path": "paper_upgrade/CLAIM_EVIDENCE_MATRIX.md",
+      "size_bytes": 6757,
+      "sha256": "d85ec38fa17d80d42ee01d929dfbdf2cdfc53a6c935fff7489d530ab22a7f1a7",
+      "lines": 35
+    },
+    "paper_upgrade/REVIEWER_ACTION_MATRIX.md": {
+      "path": "paper_upgrade/REVIEWER_ACTION_MATRIX.md",
+      "size_bytes": 5867,
+      "sha256": "2b38bcff1ca9f60a82989f05b8e8733ed2d10b8cbc27d10bf084d205ff2212bd",
+      "lines": 26
+    },
+    "paper_upgrade/GEMINI_TASKS.md": {
+      "path": "paper_upgrade/GEMINI_TASKS.md",
+      "size_bytes": 17699,
+      "sha256": "cbb6fdd1e7d907fb744bc7323cee08ebbfe53ea69437e71a16b0bbd2cffe1ad8",
+      "lines": 157
+    },
+    "VN_ViTIED_Hook_Paper_VI.md": {
+      "path": "VN_ViTIED_Hook_Paper_VI.md",
+      "size_bytes": 66622,
+      "sha256": "9563e377a431fca715a67c50d8afe5168016df0fe133c572de530a168b843c8d",
+      "lines": 327
+    },
+    "DEFI_VN-ViTIED-Hook_IEEE.pdf": {
+      "path": "DEFI_VN-ViTIED-Hook_IEEE.pdf",
+      "size_bytes": 682226,
+      "sha256": "e20281737df2bf5ca3faefee44f7ef6e3c41a35e3d561017ddd3662bb3674350",
+      "lines": 4145
+    },
+    "Main-Reference/CSoNet2026_Viral_Score_Prediction.md": {
+      "path": "Main-Reference/CSoNet2026_Viral_Score_Prediction.md",
+      "size_bytes": 34415,
+      "sha256": "2743918be76292af1f4588acafec19cb965d5eea197bca8beda6752ec81f27bc",
+      "lines": 279
+    }
+  },
+  "incompatibility_warnings": [
+    {
+      "issue": "FEATURE_SET_C_DEFINITION_MISMATCH",
+      "severity": "CRITICAL",
+      "details": "data/feats_train_c.csv contains 23 columns (Set A + 14 Hook features, 0 text features). However, viralscore_full/08_full_creator_disjoint_pipeline.py defines Set C as 43 columns (Set B + 14 Hook features, i.e., A + Text + Hook). In TEAM_REVISION.pdf, Set C is defined as A+Hook (23 cols) and Set D is defined as A+Text+Hook (43 cols)."
+    },
+    {
+      "issue": "SCRAPE_TIME_FEATURE_IN_PUBLICATION_BUDGET",
+      "severity": "HIGH",
+      "details": "feats_train_a.csv contains 'music_nused' and 'log_music_nused'. This metric represents platform-wide music usage accumulated up to scrape time (June/July 2025), not music usage at the exact moment of video publication. It is a scrape-time leakage risk and must be quarantined."
+    },
+    {
+      "issue": "MISSING_EXCLUSION_PROVENANCE_LOGS",
+      "severity": "HIGH",
+      "details": "The original snapshot of 9,114 rows and individual exclusion identifiers for the 1,345 dead links and 723 Seedance 2.0 refused videos are absent from the repository. All experiments in this workspace strictly execute on the N=7,046 retained cohort."
+    },
+    {
+      "issue": "NOMINAL_TRAIN_STREAM_CREATOR_OVERLAP",
+      "severity": "HIGH",
+      "details": "Nominal training_data.csv and streaming_data.csv share 322 / 324 creators (99.38%). The nominal train/stream split is NOT creator-disjoint. Repeated GroupShuffleSplit with zero creator overlap is strictly required."
+    },
+    {
+      "issue": "INCOMPATIBLE_RESULT_GENERATIONS",
+      "severity": "CRITICAL",
+      "details": "viralscore_full/results/ contains incompatible pipeline generations: Generation 1 (model_comparison_creatordisjoint.csv) uses older ratio-based target (Spearman ~0.22); Generation 2 (seed_sensitivity_full_summary.csv) uses log lifetime-average velocity target (Spearman ~0.435). These tables must never be pooled or cross-compared."
+    }
+  ],
+  "cohort_summary": {
+    "nominal_train_rows": 5819,
+    "nominal_stream_rows": 1227,
+    "total_retained_rows": 7046,
+    "unique_vid_ids": 7046,
+    "vid_id_cross_file_overlap": 0,
+    "nominal_train_creators": 356,
+    "nominal_stream_creators": 324,
+    "total_unique_creators": 358,
+    "nominal_creator_overlap_count": 322,
+    "nominal_creator_overlap_pct": 99.38,
+    "csonet_reported_rows": 9114,
+    "missing_exclusion_gap": 2068,
+    "claimed_exclusions": {
+      "inaccessible_links_removed": 1345,
+      "seedance_refused_removed": 723,
+      "total_claimed_excluded": 2068
+    },
+    "exclusion_provenance_logs_present": false,
+    "authoritative_retained_entry_point": "data/training_data.csv + data/streaming_data.csv pooled to N=7,046"
+  },
+  "target_generations": {
+    "generation_1": {
+      "target_name": "viral_score_ratio",
+      "formula": "ln(1 + total_interactions / view_count)",
+      "representative_result_file": "viralscore_full/results/model_comparison_creatordisjoint.csv",
+      "reported_metrics": "Spearman ~0.22, MAE ~11.4",
+      "status": "SUPERSEDED / INCOMPATIBLE"
+    },
+    "generation_2": {
+      "target_name": "engagement_velocity_v1",
+      "formula": "ln(1 + min(sum(w_i * interaction_i), q99) / max(existtime_hours, 1))",
+      "weights": {
+        "view": 1.0,
+        "like": 3.0,
+        "comment": 5.0,
+        "share": 7.0,
+        "save": 4.0
+      },
+      "representative_result_file": "viralscore_full/results/seed_sensitivity_full_summary.csv",
+      "reported_metrics": "Spearman ~0.42-0.435, MAE ~1.75",
+      "status": "AUTHORITATIVE_TARGET_V1"
+    }
+  },
+  "feature_generations": {
+    "legacy_budget_definitions": {
+      "Set_A": "Duration + posting time + scrape-time music_nused (9 cols)",
+      "Set_B": "Set A + TF-IDF SVD text (29 cols)",
+      "Set_C_csv": "Set A + 14 Hook features without text (23 cols, in feats_train_c.csv)",
+      "Set_C_pipeline": "Set B + 14 Hook features with text (43 cols, in 08_full_creator_disjoint_pipeline.py)"
+    },
+    "authoritative_frozen_budgets": {
+      "Budget_A": "Clean metadata: vid_duration_sec + 5 cyclical time transforms (6 cols, music_nused quarantined)",
+      "Budget_B": "Budget A + 20 fold-local TF-IDF SVD text components (26 cols)",
+      "Budget_C": "Budget A + 14 Hook multimodal descriptors (20 cols)",
+      "Budget_D": "Budget A + 20 Text + 14 Hook comprehensive (40 cols)"
+    }
+  }
+}

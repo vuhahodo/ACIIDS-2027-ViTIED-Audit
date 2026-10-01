@@ -1,0 +1,4 @@
+[TASK_P0.2-ORCH-R1] Feature availability audit initiated at 2026-09-30T04:27:20.605630+00:00
+Validation checks passed: Budget A=6, Budget B=26, Budget C=20, Budget D=40; hashtag_count=none (diagnostic-only).
+Wrote CSV artifact: D:\HocTap\NCKH_2026\RIVF\paper_upgrade\artifacts\FEATURE_AVAILABILITY_REPORT.csv (37 candidate features classified)
+Wrote Markdown artifact: D:\HocTap\NCKH_2026\RIVF\paper_upgrade\artifacts\FEATURE_AVAILABILITY_REPORT.md

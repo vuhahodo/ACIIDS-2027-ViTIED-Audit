@@ -1,0 +1,231 @@
+{
+  "task_id": "TASK_A02",
+  "audit_timestamp_utc": "2026-09-30T02:58:32.270860+00:00",
+  "reproducibility_status": "REPRODUCIBLE_ON_RETAINED_COHORT_WITH_FORMAL_EXCLUSION_BOUNDS",
+  "cohort_governance": {
+    "official_starting_universe_size": 7046,
+    "training_data_rows": 5819,
+    "streaming_data_rows": 1227,
+    "unique_vids_total": 7046,
+    "vid_collision_count": 0,
+    "unique_creators_total": 358,
+    "training_creators_count": 356,
+    "streaming_creators_count": 324,
+    "raw_streaming_creator_overlap_count": 322,
+    "raw_streaming_creator_overlap_pct": 99.38,
+    "historical_9114_cohort_status": "OFFICIALLY_UNAVAILABLE_IN_REPOSITORY",
+    "historical_exclusion_logs_status": "OFFICIALLY_UNAVAILABLE_IN_REPOSITORY",
+    "claimed_exclusion_summary": {
+      "original_vitied_rows": 9114,
+      "dead_source_links_excluded": 1345,
+      "seedance_refused_excluded": 723,
+      "net_expected_retained": 7046,
+      "repository_actual_retained": 7046,
+      "discrepancy": 0
+    },
+    "cohort_boundary_declaration": "Because the raw 9,114 snapshot and the exclusion log files (1,345 dead links, 723 Seedance refusals) do not exist anywhere in the repository or local archives, all claims in the upgraded paper are strictly bounded to the verified N=7,046 cohort as an independent, selected study population."
+  },
+  "target_governance": {
+    "canonical_target_id": "TARGET_ENGAGEMENT_VELOCITY_V2",
+    "canonical_target_formula": "log(1 + min(vid_nview + 3*vid_nlike + 5*vid_ncomment + 7*vid_nshare + 4*vid_nsave, q99) / max(vid_existtime_hrs, 1.0))",
+    "canonical_weights": {
+      "view": 1.0,
+      "like": 3.0,
+      "comment": 5.0,
+      "share": 7.0,
+      "save": 4.0
+    },
+    "canonical_winsor_percentile": 99.0,
+    "canonical_winsor_fitting_rule": "Fitted ONLY on training fold (GroupKFold / GroupShuffleSplit) to prevent data leakage",
+    "legacy_target_id": "TARGET_RATIO_WINSORIZED_V1",
+    "legacy_target_formula": "100 * winsorized((likes + comments + shares + saves) / max(views, 1) * 100)",
+    "target_generation_reconciliation": {
+      "generation_1_artifacts": [
+        "viralscore_full/results/model_comparison_creatordisjoint.csv"
+      ],
+      "generation_1_characteristics": "Evaluates legacy ratio target; reports Spearman ~0.22, MAE ~11.4; incompatible units.",
+      "generation_2_artifacts": [
+        "viralscore_full/results/seed_sensitivity_full_summary.csv",
+        "viralscore_full/results/seed_sensitivity_full_raw.csv",
+        "viralscore_full/results/model_comparison.csv"
+      ],
+      "generation_2_characteristics": "Evaluates canonical log engagement velocity; reports Spearman ~0.435, MAE ~1.75.",
+      "reconciliation_action": "Generation 1 artifacts are officially quarantined and must NEVER be pooled with Generation 2."
+    }
+  },
+  "quarantined_features": [
+    {
+      "feature_name": "music_nused",
+      "reason": "Scrape-time metric accumulated up to June/July 2025; constitutes temporal leakage for publication-time prediction.",
+      "status": "QUARANTINED_FROM_CLEAN_BUDGETS"
+    },
+    {
+      "feature_name": "log_music_nused",
+      "reason": "Log transform of scrape-time metric; constitutes temporal leakage.",
+      "status": "QUARANTINED_FROM_CLEAN_BUDGETS"
+    },
+    {
+      "feature_name": "user_nfollower",
+      "reason": "Creator profile feature; excluded to guarantee pure content-centric cold-start evaluation.",
+      "status": "EXCLUDED_FROM_CONTENT_BUDGETS"
+    },
+    {
+      "feature_name": "user_total_likes",
+      "reason": "Creator profile feature; excluded for cold-start evaluation.",
+      "status": "EXCLUDED_FROM_CONTENT_BUDGETS"
+    },
+    {
+      "feature_name": "user_nvideo",
+      "reason": "Creator profile feature; excluded for cold-start evaluation.",
+      "status": "EXCLUDED_FROM_CONTENT_BUDGETS"
+    }
+  ],
+  "canonical_feature_budgets": {
+    "BUDGET_A_CLEAN_METADATA": {
+      "description": "Clean publication-time video metadata and temporal cyclical features (excludes scrape-time music_nused)",
+      "total_features": 7,
+      "feature_names": [
+        "vid_duration_sec",
+        "post_hour",
+        "post_hour_sin",
+        "post_hour_cos",
+        "post_day_num",
+        "is_weekend",
+        "music_originality"
+      ],
+      "leakage_safe": true
+    },
+    "BUDGET_B_METADATA_PLUS_TEXT": {
+      "description": "Budget A + Caption SVD (10) + Hashtag SVD (10) fit strictly inside training folds",
+      "total_features": 27,
+      "feature_names": [
+        "vid_duration_sec",
+        "post_hour",
+        "post_hour_sin",
+        "post_hour_cos",
+        "post_day_num",
+        "is_weekend",
+        "music_originality",
+        "caption_svd_0",
+        "caption_svd_1",
+        "caption_svd_2",
+        "caption_svd_3",
+        "caption_svd_4",
+        "caption_svd_5",
+        "caption_svd_6",
+        "caption_svd_7",
+        "caption_svd_8",
+        "caption_svd_9",
+        "hashtag_svd_0",
+        "hashtag_svd_1",
+        "hashtag_svd_2",
+        "hashtag_svd_3",
+        "hashtag_svd_4",
+        "hashtag_svd_5",
+        "hashtag_svd_6",
+        "hashtag_svd_7",
+        "hashtag_svd_8",
+        "hashtag_svd_9"
+      ],
+      "leakage_safe": true
+    },
+    "BUDGET_C_METADATA_PLUS_HOOK": {
+      "description": "Budget A + 14 rule-based hook features extracted from first 5s multimodal JSON (TEAM_REVISION Set C)",
+      "total_features": 21,
+      "feature_names": [
+        "vid_duration_sec",
+        "post_hour",
+        "post_hour_sin",
+        "post_hour_cos",
+        "post_day_num",
+        "is_weekend",
+        "music_originality",
+        "hook_has_speech",
+        "hook_has_onscreen_text",
+        "hook_has_music",
+        "hook_has_sfx",
+        "hook_has_ambient",
+        "hook_has_voice",
+        "hook_n_scene_changes",
+        "hook_n_camera_moves",
+        "hook_n_speech_segments",
+        "hook_n_text_segments",
+        "hook_speech_word_count",
+        "hook_text_char_count",
+        "hook_scene_change_rate",
+        "hook_avg_words_per_speech_seg"
+      ],
+      "leakage_safe": true
+    },
+    "BUDGET_D_ALL_CONTENT": {
+      "description": "Budget A + Text SVD (20) + Hook features (14) (TEAM_REVISION Set D / script 08 Set C)",
+      "total_features": 41,
+      "feature_names": [
+        "vid_duration_sec",
+        "post_hour",
+        "post_hour_sin",
+        "post_hour_cos",
+        "post_day_num",
+        "is_weekend",
+        "music_originality",
+        "caption_svd_0",
+        "caption_svd_1",
+        "caption_svd_2",
+        "caption_svd_3",
+        "caption_svd_4",
+        "caption_svd_5",
+        "caption_svd_6",
+        "caption_svd_7",
+        "caption_svd_8",
+        "caption_svd_9",
+        "hashtag_svd_0",
+        "hashtag_svd_1",
+        "hashtag_svd_2",
+        "hashtag_svd_3",
+        "hashtag_svd_4",
+        "hashtag_svd_5",
+        "hashtag_svd_6",
+        "hashtag_svd_7",
+        "hashtag_svd_8",
+        "hashtag_svd_9",
+        "hook_has_speech",
+        "hook_has_onscreen_text",
+        "hook_has_music",
+        "hook_has_sfx",
+        "hook_has_ambient",
+        "hook_has_voice",
+        "hook_n_scene_changes",
+        "hook_n_camera_moves",
+        "hook_n_speech_segments",
+        "hook_n_text_segments",
+        "hook_speech_word_count",
+        "hook_text_char_count",
+        "hook_scene_change_rate",
+        "hook_avg_words_per_speech_seg"
+      ],
+      "leakage_safe": true
+    },
+    "HISTORICAL_FEATS_TRAIN_C_CSV_EXPLANATION": "data/feats_train_c.csv in the repository has 23 columns (Set A [9] + Hook [14]). This corresponds exactly to BUDGET_C_METADATA_PLUS_HOOK (when including music_nused). In script 08, 'Set C' was defined as 43 columns (A + Text + Hook), which is now formally designated as BUDGET_D_ALL_CONTENT. This eliminates all naming ambiguities across TEAM_REVISION.pdf and scripts."
+  },
+  "automated_assertion_checks": {
+    "all_passed": true,
+    "details": {
+      "CHECK_EXACT_7046_ROWS": true,
+      "CHECK_VID_UNIQUENESS": true,
+      "CHECK_RAW_OVERLAP_DETECTED": true,
+      "CHECK_NO_NULL_VID_OR_USER": true,
+      "CHECK_TARGET_COLUMN_VALIDITY": true,
+      "CHECK_MUSIC_NUSED_QUARANTINED": true
+    }
+  },
+  "summary_and_verdict": {
+    "determination": "REPRODUCIBLE_ON_RETAINED_COHORT_WITH_FORMAL_EXCLUSION_BOUNDS",
+    "action_summary": [
+      "1. Bounded study population strictly to N=7,046 verified videos (formalized missing 9,114 snapshot).",
+      "2. Quarantined 'music_nused' and 'log_music_nused' from publication-time predictors.",
+      "3. Established canonical Budget nomenclature: Budget A (Metadata, 7), Budget B (A+Text, 27), Budget C (A+Hook, 21), Budget D (All Content, 41).",
+      "4. Standardized canonical Target 2 (log velocity) and quarantined Generation 1 ratio-target result files.",
+      "5. Automated assertion suite passed (6/6 checks)."
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+[TASK_C0-ORCH] Chronological support & confounding audit initiated at 2026-09-30T05:25:51.473948+00:00
+Loaded authoritative raw cohort: 5819 train + 1227 streaming = 7046 rows.
+Global correlation Spearman(post_epoch, age): -0.9933 (Pearson: -0.9998)
+
+--- Evaluating Candidate: CUTOFF_JUN01 (2025-06-01 00:00:00+07:00) ---
+Result: Train=3249 (266 cr), Test=1820 (92 unseen cr), Dropped=1977. Retained=71.9%. Top5 Cr Share=7.0%
+Target shift: Train median=3.985 vs Test median=4.147 (KS stat=0.155, p=8.12e-25)
+Age shift: Train median=1491.2h vs Test median=225.8h (KS stat=0.989)
+OOV rate: Token OOV=28.03%, Type OOV=57.04%, Doc OOV=90.22%
+
+--- Evaluating Candidate: CUTOFF_JUN10 (2025-06-10 00:00:00+07:00) ---
+Result: Train=4132 (305 cr), Test=999 (53 unseen cr), Dropped=1915. Retained=72.8%. Top5 Cr Share=12.2%
+Target shift: Train median=4.277 vs Test median=3.567 (KS stat=0.111, p=5.03e-09)
+Age shift: Train median=1152.1h vs Test median=176.3h (KS stat=0.978)
+OOV rate: Token OOV=25.56%, Type OOV=48.10%, Doc OOV=89.99%
+
+--- Evaluating Candidate: CUTOFF_JUN15 (2025-06-15 00:00:00+07:00) ---
+Result: Train=4793 (325 cr), Test=603 (33 unseen cr), Dropped=1650. Retained=76.6%. Top5 Cr Share=20.1%
+Target shift: Train median=4.419 vs Test median=3.212 (KS stat=0.192, p=7.71e-18)
+Age shift: Train median=961.8h vs Test median=150.9h (KS stat=0.970)
+OOV rate: Token OOV=24.55%, Type OOV=42.74%, Doc OOV=84.58%
+Wrote artifact: D:\HocTap\NCKH_2026\RIVF\paper_upgrade\artifacts\TEMPORAL_SUPPORT_TABLE.csv
+Wrote artifact: D:\HocTap\NCKH_2026\RIVF\paper_upgrade\artifacts\TEMPORAL_SUPPORT_REPORT.md
+Wrote artifact: D:\HocTap\NCKH_2026\RIVF\paper_upgrade\artifacts\TEMPORAL_CONFOUNDING_REPORT.md
+Wrote artifact: D:\HocTap\NCKH_2026\RIVF\paper_upgrade\artifacts\STAGE_C_FEASIBILITY_DECISION.md

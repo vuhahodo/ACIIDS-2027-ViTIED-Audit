@@ -1,0 +1,173 @@
+=== TASK_B09: INFERENCE CONSISTENCY CORRECTION ===
+Timestamp (UTC): 2026-09-30T18:45:34.468468+00:00
+Python: 3.10.11 | NumPy: 2.2.6 | SciPy: 1.15.3 | Statsmodels: 0.14.6
+Input Predictions: D:\HocTap\NCKH_2026\RIVF\paper_upgrade\artifacts\ROW_LEVEL_PREDICTIONS.csv
+Settings: n_boot=10000, n_perm=10000, seed=42
+Loaded ROW_LEVEL_PREDICTIONS.csv: 83448 rows.
+Missing values across entire dataset: 0
+Pivoted table: 20862 rows total (6954 rows per model).
+  Model Ridge | Seed 42: 1335 held-out test rows
+  Model Ridge | Seed 123: 1441 held-out test rows
+  Model Ridge | Seed 456: 1375 held-out test rows
+  Model Ridge | Seed 789: 1455 held-out test rows
+  Model Ridge | Seed 1010: 1348 held-out test rows
+  Model RandomForest | Seed 42: 1335 held-out test rows
+  Model RandomForest | Seed 123: 1441 held-out test rows
+  Model RandomForest | Seed 456: 1375 held-out test rows
+  Model RandomForest | Seed 789: 1455 held-out test rows
+  Model RandomForest | Seed 1010: 1348 held-out test rows
+  Model CatBoost | Seed 42: 1335 held-out test rows
+  Model CatBoost | Seed 123: 1441 held-out test rows
+  Model CatBoost | Seed 456: 1375 held-out test rows
+  Model CatBoost | Seed 789: 1455 held-out test rows
+  Model CatBoost | Seed 1010: 1348 held-out test rows
+Total unique test creators evaluated across 5 seeds: 241
+
+--- 1. Computing Observed Estimand (Mean Paired Spearman Difference across 5 Seeds) ---
+[Ridge] BUDGET_B_vs_BUDGET_A: T_obs = +0.066710 | Seed deltas: [np.float64(0.11799), np.float64(0.0588), np.float64(0.096028), np.float64(0.081241), np.float64(-0.020509)]
+[Ridge] BUDGET_C_vs_BUDGET_A: T_obs = +0.011938 | Seed deltas: [np.float64(0.01787), np.float64(0.010183), np.float64(0.025332), np.float64(0.026774), np.float64(-0.020471)]
+[Ridge] BUDGET_D_vs_BUDGET_B: T_obs = +0.001081 | Seed deltas: [np.float64(0.004173), np.float64(0.001951), np.float64(0.002821), np.float64(-0.008411), np.float64(0.004871)]
+[Ridge] BUDGET_D_vs_BUDGET_C: T_obs = +0.055853 | Seed deltas: [np.float64(0.104293), np.float64(0.050568), np.float64(0.073517), np.float64(0.046055), np.float64(0.004833)]
+[RandomForest] BUDGET_B_vs_BUDGET_A: T_obs = +0.031401 | Seed deltas: [np.float64(0.019716), np.float64(0.034429), np.float64(0.058783), np.float64(0.046984), np.float64(-0.002909)]
+[RandomForest] BUDGET_C_vs_BUDGET_A: T_obs = +0.050881 | Seed deltas: [np.float64(0.042555), np.float64(0.057819), np.float64(0.08252), np.float64(0.048264), np.float64(0.023249)]
+[RandomForest] BUDGET_D_vs_BUDGET_B: T_obs = +0.034981 | Seed deltas: [np.float64(0.034811), np.float64(0.030868), np.float64(0.060278), np.float64(0.022925), np.float64(0.026023)]
+[RandomForest] BUDGET_D_vs_BUDGET_C: T_obs = +0.015500 | Seed deltas: [np.float64(0.011972), np.float64(0.007478), np.float64(0.036542), np.float64(0.021645), np.float64(-0.000135)]
+[CatBoost] BUDGET_B_vs_BUDGET_A: T_obs = +0.010515 | Seed deltas: [np.float64(-0.012394), np.float64(0.013956), np.float64(0.070138), np.float64(-0.00843), np.float64(-0.010696)]
+[CatBoost] BUDGET_C_vs_BUDGET_A: T_obs = +0.045807 | Seed deltas: [np.float64(0.032333), np.float64(0.046597), np.float64(0.075403), np.float64(0.041813), np.float64(0.032887)]
+[CatBoost] BUDGET_D_vs_BUDGET_B: T_obs = +0.045202 | Seed deltas: [np.float64(0.056484), np.float64(0.043982), np.float64(0.044993), np.float64(0.046865), np.float64(0.033686)]
+[CatBoost] BUDGET_D_vs_BUDGET_C: T_obs = +0.009910 | Seed deltas: [np.float64(0.011756), np.float64(0.01134), np.float64(0.039729), np.float64(-0.003377), np.float64(-0.009898)]
+
+--- 2. Computing Dependency-Aware 95% Percentile Bootstrap CIs (10000 Replicates) ---
+Running Bootstrap for model: Ridge...
+  [Ridge] BUDGET_B_vs_BUDGET_A: 95% CI [+0.005406, +0.126217] (Valid reps: 10000, Invalid: 0)
+  [Ridge] BUDGET_C_vs_BUDGET_A: 95% CI [-0.032361, +0.056535] (Valid reps: 10000, Invalid: 0)
+  [Ridge] BUDGET_D_vs_BUDGET_B: 95% CI [-0.021920, +0.023639] (Valid reps: 10000, Invalid: 0)
+  [Ridge] BUDGET_D_vs_BUDGET_C: 95% CI [+0.009815, +0.102112] (Valid reps: 10000, Invalid: 0)
+Model Ridge bootstrap completed in 37.60s
+Running Bootstrap for model: RandomForest...
+  [RandomForest] BUDGET_B_vs_BUDGET_A: 95% CI [-0.015867, +0.076112] (Valid reps: 10000, Invalid: 0)
+  [RandomForest] BUDGET_C_vs_BUDGET_A: 95% CI [+0.014932, +0.085041] (Valid reps: 10000, Invalid: 0)
+  [RandomForest] BUDGET_D_vs_BUDGET_B: 95% CI [+0.009618, +0.059772] (Valid reps: 10000, Invalid: 0)
+  [RandomForest] BUDGET_D_vs_BUDGET_C: 95% CI [-0.024370, +0.056024] (Valid reps: 10000, Invalid: 0)
+Model RandomForest bootstrap completed in 36.73s
+Running Bootstrap for model: CatBoost...
+  [CatBoost] BUDGET_B_vs_BUDGET_A: 95% CI [-0.038527, +0.058637] (Valid reps: 10000, Invalid: 0)
+  [CatBoost] BUDGET_C_vs_BUDGET_A: 95% CI [+0.012207, +0.077340] (Valid reps: 10000, Invalid: 0)
+  [CatBoost] BUDGET_D_vs_BUDGET_B: 95% CI [+0.021645, +0.068773] (Valid reps: 10000, Invalid: 0)
+  [CatBoost] BUDGET_D_vs_BUDGET_C: 95% CI [-0.029358, +0.049801] (Valid reps: 10000, Invalid: 0)
+Model CatBoost bootstrap completed in 42.35s
+Total bootstrap execution time: 116.69s
+
+--- 3. Computing Paired Two-Sided Randomization Test (10000 Permutations) ---
+  [Ridge] BUDGET_B_vs_BUDGET_A: raw p = 0.040196 (|T_perm| >= |T_obs| count: 401/10000)
+  [Ridge] BUDGET_C_vs_BUDGET_A: raw p = 0.615038 (|T_perm| >= |T_obs| count: 6150/10000)
+  [Ridge] BUDGET_D_vs_BUDGET_B: raw p = 0.927907 (|T_perm| >= |T_obs| count: 9279/10000)
+  [Ridge] BUDGET_D_vs_BUDGET_C: raw p = 0.021998 (|T_perm| >= |T_obs| count: 219/10000)
+Model Ridge permutation tests completed in 105.07s
+  [RandomForest] BUDGET_B_vs_BUDGET_A: raw p = 0.178782 (|T_perm| >= |T_obs| count: 1787/10000)
+  [RandomForest] BUDGET_C_vs_BUDGET_A: raw p = 0.008999 (|T_perm| >= |T_obs| count: 89/10000)
+  [RandomForest] BUDGET_D_vs_BUDGET_B: raw p = 0.008499 (|T_perm| >= |T_obs| count: 84/10000)
+  [RandomForest] BUDGET_D_vs_BUDGET_C: raw p = 0.437856 (|T_perm| >= |T_obs| count: 4378/10000)
+Model RandomForest permutation tests completed in 96.54s
+  [CatBoost] BUDGET_B_vs_BUDGET_A: raw p = 0.665333 (|T_perm| >= |T_obs| count: 6653/10000)
+  [CatBoost] BUDGET_C_vs_BUDGET_A: raw p = 0.013199 (|T_perm| >= |T_obs| count: 131/10000)
+  [CatBoost] BUDGET_D_vs_BUDGET_B: raw p = 0.000400 (|T_perm| >= |T_obs| count: 3/10000)
+  [CatBoost] BUDGET_D_vs_BUDGET_C: raw p = 0.615238 (|T_perm| >= |T_obs| count: 6152/10000)
+Model CatBoost permutation tests completed in 94.46s
+Total permutation execution time: 296.07s
+
+--- 4. Multiplicity Adjustment (Single Preregistered 12-Contrast Family) ---
+Verified exact mathematical agreement between statsmodels and manual cummax step-down algorithm.
+  [Ridge       ] BUDGET_B_vs_BUDGET_A   | raw p=0.040196 -> Holm p=0.281372 | Sig: False
+  [Ridge       ] BUDGET_C_vs_BUDGET_A   | raw p=0.615038 -> Holm p=1.000000 | Sig: False
+  [Ridge       ] BUDGET_D_vs_BUDGET_B   | raw p=0.927907 -> Holm p=1.000000 | Sig: False
+  [Ridge       ] BUDGET_D_vs_BUDGET_C   | raw p=0.021998 -> Holm p=0.175982 | Sig: False
+  [RandomForest] BUDGET_B_vs_BUDGET_A   | raw p=0.178782 -> Holm p=1.000000 | Sig: False
+  [RandomForest] BUDGET_C_vs_BUDGET_A   | raw p=0.008999 -> Holm p=0.093491 | Sig: False
+  [RandomForest] BUDGET_D_vs_BUDGET_B   | raw p=0.008499 -> Holm p=0.093491 | Sig: False
+  [RandomForest] BUDGET_D_vs_BUDGET_C   | raw p=0.437856 -> Holm p=1.000000 | Sig: False
+  [CatBoost    ] BUDGET_B_vs_BUDGET_A   | raw p=0.665333 -> Holm p=1.000000 | Sig: False
+  [CatBoost    ] BUDGET_C_vs_BUDGET_A   | raw p=0.013199 -> Holm p=0.118788 | Sig: False
+  [CatBoost    ] BUDGET_D_vs_BUDGET_B   | raw p=0.000400 -> Holm p=0.004800 | Sig: True
+  [CatBoost    ] BUDGET_D_vs_BUDGET_C   | raw p=0.615238 -> Holm p=1.000000 | Sig: False
+
+Saved corrected contrasts table to: D:\HocTap\NCKH_2026\RIVF\paper_upgrade\artifacts\STATISTICAL_CONTRASTS_CORRECTED.csv
+
+--- 5. Comparison: Deprecated B02 vs. Corrected B09 ---
+Model: Ridge | BUDGET_B_vs_BUDGET_A:
+  Estimand: 0.064773 -> 0.066710
+  95% CI:   [-0.041366, 0.173313] -> [0.005406, 0.126217]
+  Raw p:    0.277600 -> 0.040196
+  Holm p:   1.000000 -> 0.281372
+  Sig:      False -> False
+Model: Ridge | BUDGET_C_vs_BUDGET_A:
+  Estimand: 0.010544 -> 0.011938
+  95% CI:   [-0.065989, 0.089849] -> [-0.032361, 0.056535]
+  Raw p:    0.640000 -> 0.615038
+  Holm p:   1.000000 -> 1.000000
+  Sig:      False -> False
+Model: Ridge | BUDGET_D_vs_BUDGET_B:
+  Estimand: 0.000569 -> 0.001081
+  95% CI:   [-0.038623, 0.040752] -> [-0.021920, 0.023639]
+  Raw p:    0.841200 -> 0.927907
+  Holm p:   0.841200 -> 1.000000
+  Sig:      False -> False
+Model: Ridge | BUDGET_D_vs_BUDGET_C:
+  Estimand: 0.054798 -> 0.055853
+  95% CI:   [-0.024096, 0.130927] -> [0.009815, 0.102112]
+  Raw p:    0.307600 -> 0.021998
+  Holm p:   0.922800 -> 0.175982
+  Sig:      False -> False
+Model: RandomForest | BUDGET_B_vs_BUDGET_A:
+  Estimand: 0.030048 -> 0.031401
+  95% CI:   [-0.054544, 0.112300] -> [-0.015867, 0.076112]
+  Raw p:    0.531600 -> 0.178782
+  Holm p:   1.000000 -> 1.000000
+  Sig:      False -> False
+Model: RandomForest | BUDGET_C_vs_BUDGET_A:
+  Estimand: 0.049118 -> 0.050881
+  95% CI:   [-0.010666, 0.108688] -> [0.014932, 0.085041]
+  Raw p:    0.173200 -> 0.008999
+  Holm p:   0.519600 -> 0.093491
+  Sig:      False -> False
+Model: RandomForest | BUDGET_D_vs_BUDGET_B:
+  Estimand: 0.034445 -> 0.034981
+  95% CI:   [-0.008899, 0.078664] -> [0.009618, 0.059772]
+  Raw p:    0.165200 -> 0.008499
+  Holm p:   0.660800 -> 0.093491
+  Sig:      False -> False
+Model: RandomForest | BUDGET_D_vs_BUDGET_C:
+  Estimand: 0.015376 -> 0.015500
+  95% CI:   [-0.056981, 0.087445] -> [-0.024370, 0.056024]
+  Raw p:    0.702000 -> 0.437856
+  Holm p:   0.702000 -> 1.000000
+  Sig:      False -> False
+Model: CatBoost | BUDGET_B_vs_BUDGET_A:
+  Estimand: 0.009402 -> 0.010515
+  95% CI:   [-0.079886, 0.096345] -> [-0.038527, 0.058637]
+  Raw p:    0.661600 -> 0.665333
+  Holm p:   1.000000 -> 1.000000
+  Sig:      False -> False
+Model: CatBoost | BUDGET_C_vs_BUDGET_A:
+  Estimand: 0.044291 -> 0.045807
+  95% CI:   [-0.008162, 0.099298] -> [0.012207, 0.077340]
+  Raw p:    0.150400 -> 0.013199
+  Holm p:   0.451200 -> 0.118788
+  Sig:      False -> False
+Model: CatBoost | BUDGET_D_vs_BUDGET_B:
+  Estimand: 0.044441 -> 0.045202
+  95% CI:   [0.003127, 0.087656] -> [0.021645, 0.068773]
+  Raw p:    0.053600 -> 0.000400
+  Holm p:   0.214400 -> 0.004800
+  Sig:      False -> True
+Model: CatBoost | BUDGET_D_vs_BUDGET_C:
+  Estimand: 0.009552 -> 0.009910
+  95% CI:   [-0.061869, 0.082121] -> [-0.029358, 0.049801]
+  Raw p:    0.710000 -> 0.615238
+  Holm p:   0.710000 -> 1.000000
+  Sig:      False -> False
+
+--- 6. Verifying Deterministic Re-run Equality (Sample Test) ---
+Deterministic reproducibility verified: seed produces identical replicate streams.
+
+Task B09 completed successfully in 412.97 seconds.

@@ -1,0 +1,3 @@
+regime,description,train_videos,test_videos,train_creators,test_creators,creator_overlap_pct,spearman,kendall,mae,rmse,r2,precision_top10,spearman_std
+Pure_Chronological_Shift,"Train on earlier 80%, Test on strictly later 20% (96.7% creator overlap)",5637,1409,349,271,96.7,0.6327528509045882,0.4412542744693206,1.710806928030485,2.1093758165902283,0.23541637015659667,0.2624113475177305,
+Joint_Chronological_Plus_Creator_Disjoint,"Train on earlier videos of train creators, Test on later videos of UNSEEN creators (5 seeds)",4521,275,286,72,0.0,0.5423927024159799,0.37075345768162626,1.8735228939896096,2.241168721992345,0.11276649809086388,0.2974088810295707,0.020256311908593234
