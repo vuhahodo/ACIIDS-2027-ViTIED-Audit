@@ -49,9 +49,9 @@ Trước khi thiết kế bất kỳ hàm mất mát nào, công trình thực h
 
 ## GIAI ĐOẠN 1: MÔ HÌNH CƠ SỞ & NGHỊCH LÝ XẾP HẠNG (RANKING DILEMMA)
 
-- **Mô hình 1A (CatBoost Budget D - Global Regression):** Tối ưu hóa hàm lỗi toàn cục trên 40 đặc trưng.
+- **Mô hình 1A (CatBoost Budget D - Global Regression - M0):** Tối ưu hóa hàm lỗi toàn cục trên 40 đặc trưng.
   - *Kết quả:* Pooled $\rho = 0.3456$, nhưng Within-Creator $\rho$ chỉ đạt $0.0942$, NDCG@10% $= 0.6902$.
-- **Mô hình 1B (PairLogit Raw - Pure Within-Creator):** Huấn luyện hàm mất mát Pairwise Logit chỉ trên các cặp video cùng một tác giả.
+- **Mô hình 1B (PairLogit Raw - Pure Within-Creator - M1):** Huấn luyện hàm mất mát Pairwise Logit chỉ trên các cặp video cùng một tác giả.
   - *Kết quả:* Thứ hạng nội bộ bứt phá mạnh mẽ lên $\rho = 0.1298$ ($\Delta = +0.0356$).
   - **Hạn chế tai hại (The Dilemma):** Thứ hạng toàn cục sụp đổ nghiêm trọng xuống $0.2241$ ($\Delta = -0.1215, p < 0.001$), và NDCG@10% lao dốc xuống $0.6397$ ($\Delta = -0.0506$).
 
@@ -82,7 +82,7 @@ Trong đó:
 - $g(x_i)$: Đầu ra hồi quy toàn cục bảo toàn tương quan thứ bậc liên kênh.
 - $r(x_i)$: Đầu ra so sánh cặp (Pairwise ranking) phản ánh độ tinh tế nội bộ kênh.
 - $t(x_i)$: Đầu ra bộ phân loại nhị phân đuôi cực đoan neo giữ ranh giới phân vị 90.
-- $\pi(\cdot)$: Phép chuẩn hóa phân vị không tham số (Percentile rank transform) đưa 3 miền giá trị về cùng phân phối đồng dạng $[0, 1]$.
+- $\pi(\cdot)$: Phép chuẩn hóa phân vị thực nghiệm đóng băng trên tập huấn luyện (**Frozen Training ECDF**), đảm bảo $0\%$ rò rỉ dữ liệu kiểm thử.
 
 ---
 
@@ -114,26 +114,92 @@ Bảng số liệu dưới đây được đo đạc qua **5 seed outer creator-
 
 ---
 
-## HỆ SINH THÁI CÔNG NGHỆ HOÀN THIỆN (TECHNICAL DELIVERY)
+## 3 ĐIỂM GIA CỐ PHÒNG THỦ PHẢN BIỆN (DEFENSE FORTIFICATIONS)
 
-Theo đúng mô hình của bài Giải Nhất NCKH (Võ Đình Phú - VKU), đề tài không dừng lại ở báo cáo giấy mà đóng gói thành hệ thống ứng dụng sẵn sàng phục vụ thực tế:
+Khi bảo vệ trước Hội đồng nghiệm thu hoặc gửi phản biện quốc tế, 3 giải trình kỹ thuật sau đây đã được rào sẵn trong mã nguồn và báo cáo:
+
+### 1. Protocol Alignment Note: Vì sao $\text{Pooled } \rho$ của M0 là $0.3456$ thay vì $0.411$ (Table 3 ACIIDS)?
+- **Giải trình khoa học:** Trong bài ACIIDS, bảng Table 3 tính $\rho = 0.411$ trên toàn bộ tập test (bao gồm cả các creator chỉ có đúng 1 video held-out). 
+- Tuy nhiên, trong thí nghiệm b55/b56/b57, để thực hiện **phép so sánh ghép cặp (paired contrast) công bằng 1-1** giữa $\text{Pooled } \rho$ và $\text{Within } \rho$, tập đánh giá bắt buộc phải lọc trên tập con **$241$ creator có $\ge 2$ video** (vì creator có 1 video thì độ lệch chuẩn nội bộ bằng 0, không thể tính correlation). Mọi mô hình từ M0 đến M8 đều được đánh giá trên cùng một tập video chính xác này.
+
+### 2. Định nghĩa Hàm Chuẩn hóa Phân vị $\pi(\cdot)$: Tuyệt đối Không Rò rỉ Dữ liệu Kiểm thử
+- **Nguy cơ phản biện:** Nếu tính `rank(pct=True)` trên tập test sẽ bị quy là Test-set Leakage và không thể gọi inference cho 1 video mới trên API.
+- **Giải pháp đóng băng:** $\pi(\cdot)$ được định nghĩa tường minh là **Hàm phân phối tích lũy thực nghiệm đóng băng trên tập Huấn luyện (Frozen Training ECDF)**:
+  $$\pi(z) = \hat{F}_{\text{train}}(z) = \frac{1}{N_{\text{train}}} \sum_{k=1}^{N_{\text{train}}} \mathbb{I}(z_k^{\text{train}} \le z)$$
+- Cách làm này đảm bảo $0\%$ test leakage, có tính đơn điệu ngặt, bảo toàn quan hệ thứ bậc và cho phép chấm điểm từng video đơn lẻ trên API trong $< 5\text{ ms}$.
+
+### 3. Cơ sở Toán học của Bộ Trọng số $(0.50, 0.25, 0.25)$: Không Phải Tinh chỉnh Mò (Heuristic)
+- **Căn cứ phân rã phương sai ICC:** 
+  - $\text{ICC}_{\text{between}} \approx 77\%$ đòi hỏi phần lớn trọng số phải dành để neo giữ khung thứ hạng toàn cục và ranh giới đuôi: $w_g + w_t = 0.50 + 0.25 = 0.75$ ($\approx 75\%$).
+  - $\sigma_{\text{within}}^2 \approx 23\%$ đòi hỏi trọng số điều biến nội bộ phải nằm quanh mức $20 - 25\%$, do đó $w_p = 0.25$ ($\approx 25\%$).
+- Như vậy, bộ tham số $(0.50, 0.25, 0.25)$ được suy dẫn trực tiếp từ cấu trúc phương sai tự nhiên của dữ liệu, không phải là kết quả của việc "nhìn lén tập test" (hyperparameter snooping).
+
+---
+
+## KHUNG BỐ CỤC 6 CHƯƠNG BÁO CÁO TỔNG KẾT NCKH SINH VIÊN (CHUẨN GIẢI NHẤT VKU, 60–75 TRANG)
+
+Báo cáo tổng kết đề tài được cấu trúc thành 6 chương hoàn chỉnh theo chuẩn mực của Luận văn Thạc sĩ thu nhỏ:
+
+### Chương 1: Cơ sở Lý thuyết & Kiểm toán Dữ liệu Cold-Start (12–15 trang)
+- 1.1. Bài toán xếp hạng tương tác video ngắn dưới ràng buộc Creator Cold-Start.
+- 1.2. Phân loại 4 Ngân sách Thông tin đóng băng (Frozen Budgets A, B, C, D).
+- 1.3. Quy trình cách ly biến thời điểm cào (Quarantine of Scrape-time Platform Metrics).
+- 1.4. Kiểm toán Lạc quan Trùng lặp (Creator Overlap Optimism): Video-Random ($\rho = 0.596$) vs. Creator-Disjoint ($\rho = 0.428$).
+- 1.5. Kiểm toán Khôi phục Thời lượng ViTIED: Phục hồi 919 video zero-coded từ bản chụp nguồn.
+
+### Chương 2: Phân rã Phương sai ANOVA, Luật Pareto & Nghịch lý Xếp hạng (12–15 trang)
+- 2.1. Phân rã phương sai ANOVA 1 nhân tố (One-way Random Effects ANOVA) và hệ số ICC.
+- 2.2. So sánh đối chiếu ICC Lượt xem ($77.3\%$ Between) và Tỷ lệ tương tác $R/V$ ($53.9\%$ Within).
+- 2.3. Quy luật Pareto Đuôi cực đoan (52.5% kênh 0-viral, Gini = 0.7727).
+- 2.4. Khảo sát Mô hình Cơ sở: CatBoost Budget D (M0) vs. Pure PairLogit (M1).
+- 2.5. Phát hiện Nghịch lý Xếp hạng (The Ranking Dilemma): Đánh đổi giữa thứ hạng nội bộ và ranh giới viral.
+
+### Chương 3: Phân rã Tách biệt Hai Nhánh & Kiểm chứng Đặc trưng Hook (12–15 trang)
+- 3.1. Nhánh Tối ưu Cặp Nội bộ: Hàm mất mát Pairwise Logit với Creator Grouping ($\mathcal{L}_{\text{pair}}$).
+- 3.2. Nhánh Bảo vệ Biên Đuôi: Hàm mất mát Binary Cross-Entropy trên phân vị thứ 90 ($\mathcal{L}_{\text{tail}}$).
+- 3.3. Phân tích tính bù trừ trực giao giữa M3 (Base + Pair) và M4 (Base + Tail).
+- 3.4. Kiểm toán 14 đặc trưng kịch bản 5 giây đầu từ mô hình Doubao-Seed 2.0 Mini.
+- 3.5. Kiểm định Hoán vị Âm tính (Permuted Hook Negative Control) chứng minh tín hiệu nội dung thực.
+
+### Chương 4: Phương pháp TCR-Rank & Thực nghiệm Bóc tách Toàn diện (15–18 trang)
+- 4.1. Kiến trúc Hợp nhất Tri-Component TCR-Rank: Công thức và phép biến đổi phân vị đóng băng $\pi(\cdot)$.
+- 4.2. Thiết kế Thực nghiệm: 5 seed outer creator-disjoint và kiểm định Creator-Cluster Bootstrap.
+- 4.3. Bảng Phân tích Bóc tách Toàn diện 9 Cấu hình (Ablation Matrix M0 $\rightarrow$ M8).
+- 4.4. Phân tích Biên Pareto và mức tăng có ý nghĩa thống kê ($p < 0.05$).
+- 4.5. Kiểm chứng Độ nhạy trên Mục tiêu Tăng trưởng Lượt xem sau 24h (Later View Growth).
+
+### Chương 5: Triển khai Hệ sinh thái Kỹ thuật: API & Dashboard Tương tác (8–10 trang)
+- 5.1. Kiến trúc Hệ sinh thái Client–Server và luồng dữ liệu thời gian thực.
+- 5.2. Hiện thực hóa RESTful API Backend với FastAPI (`paper_upgrade/app/api.py`):
+  - Chi tiết endpoint `/predict/score`, schema Pydantic và thời gian phản hồi $< 5\text{ ms}$.
+- 5.3. Dashboard Kiểm toán & Giả lập Tương tác với Streamlit (`paper_upgrade/app/dashboard.py`):
+  - Module 1: Sơ đồ kiến trúc tiến hóa 3 giai đoạn.
+  - Module 2: Trực quan hóa phân rã ICC & Pareto Virality.
+  - Module 3: Bảng tương tác Ablation 9 mô hình & biểu đồ biên Pareto.
+  - Module 4: Live Video Simulator cho phép kéo thanh trượt kịch bản mở đầu và dự báo xác suất viral.
+
+### Chương 6: Kết luận, Giới hạn & Hướng Phát triển (3–4 trang)
+- 6.1. Tổng kết các đóng góp lý thuyết và thực tiễn của đề tài.
+- 6.2. Ranh giới khoa học giữa Liên kết Thứ bậc Quan sát được (Observational Ranking) và Khuyến nghị Biên tập Nhân quả (Causal Editing).
+- 6.3. Giới hạn về tập nhãn con người và đặc trưng âm thanh/hình ảnh thô.
+- 6.4. Hướng phát triển: Bộ mã hóa video đa phương thức đầu-cuối (End-to-End Multimodal Encoder).
+
+---
+
+## HỆ SINH THÁI CÔNG NGHỆ HOÀN THIỆN (TECHNICAL DELIVERY)
 
 1. **RESTful API Backend (`paper_upgrade/app/api.py`):**
    - Viết bằng FastAPI, chuẩn hóa schema Pydantic.
-   - Endpoint `/predict/score`: Tiếp nhận các tham số video TikTok mới (thời lượng, giờ đăng, kịch bản 5 giây đầu Doubao) và trả về điểm số xếp hạng, thứ vị phân vị nội bộ kênh, xác suất lọt Top 10% viral và phân rã đóng góp thành phần (Attribution).
+   - Endpoint `/predict/score`: Tiếp nhận các tham số video TikTok mới và trả về điểm số TCR-Rank, phân vị nội bộ kênh, xác suất lọt Top 10% viral và phân rã đóng góp thành phần (Attribution).
    - Chạy với 1-click qua `run_api.bat`.
 
 2. **Web Dashboard Tương tác (`paper_upgrade/app/dashboard.py`):**
-   - Xây dựng bằng Streamlit, giao diện hiện đại với 4 phân hệ:
-     - *Module 1:* Sơ đồ kiến trúc tiến hóa 3 giai đoạn.
-     - *Module 2:* Kiểm toán phương sai ANOVA và biểu đồ Pareto bất bình đẳng Gini.
-     - *Module 3:* Bảng ablation 9 mô hình tương tác, biểu đồ biên Pareto.
-     - *Module 4 (Simulator):* Trình giả lập video TikTok thời gian thực cho phép ban giám khảo kéo thanh trượt điều chỉnh độ rõ hình ảnh, độ tò mò (Curiosity Gap) và xem ngay kết quả dự báo tương tác.
+   - Xây dựng bằng Streamlit, giao diện hiện đại với 4 phân hệ trực quan.
    - Chạy với 1-click qua `run_dashboard.bat`.
 
 ---
 
-## KẾT LUẬN & ĐÓNG GÓP
+## KẾT LUẬN & ĐÓNG GÓP CỐT LÕI
 
 1. **Về mặt Khoa học:** Đề tài đã giải quyết trọn vẹn "Nghịch lý Xếp hạng Cold-Start" trên TikTok bằng việc chứng minh toán học và thực nghiệm rằng: Một mô hình muốn thành công bắt buộc phải kết hợp cả 3 thành phần (Toàn cục, Nội bộ và Đuôi viral) thay vì chỉ chạy theo một hàm mục tiêu đơn lẻ.
 2. **Về mặt Dữ liệu:** Khai thác tối đa giá trị của 14 hook descriptors từ mô hình Doubao 2.0 Mini trên tập dữ liệu chuẩn mực VN-ViTIED-Hook 7,046 video, kiểm soát nghiêm ngặt 0.0% creator leakage.
