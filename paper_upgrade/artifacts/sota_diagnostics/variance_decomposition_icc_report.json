@@ -1,0 +1,71 @@
+{
+  "date_utc": "2026-10-19T14:36:10.402582+00:00",
+  "icc_decomposition": {
+    "Primary Target (Velocity proxy)": {
+      "k_creators": 358,
+      "N_videos": 7046,
+      "grand_mean": 4.3994068743001495,
+      "grand_std": 2.3531098947542026,
+      "SS_between": 30567.797595838816,
+      "SS_within": 8441.25631964768,
+      "MSB": 85.62408290150928,
+      "MSW": 1.262149569325311,
+      "effective_n0": 19.67732253275991,
+      "sigma2_between": 4.287266887643555,
+      "sigma2_within": 1.262149569325311,
+      "icc": 0.7725617496700352,
+      "pct_variance_between_creators": 77.25617496700352,
+      "pct_variance_within_creators": 22.743825032996476
+    },
+    "Log Views (Reach)": {
+      "k_creators": 358,
+      "N_videos": 7046,
+      "grand_mean": 10.56854445900944,
+      "grand_std": 2.505954628588535,
+      "SS_between": 35283.51370245412,
+      "SS_within": 8957.737888380501,
+      "MSB": 98.83337171555776,
+      "MSW": 1.3393746842674195,
+      "effective_n0": 19.67732253275991,
+      "sigma2_between": 4.95463734301132,
+      "sigma2_within": 1.3393746842674195,
+      "icc": 0.787198582007396,
+      "pct_variance_between_creators": 78.7198582007396,
+      "pct_variance_within_creators": 21.28014179926039
+    },
+    "Interaction Rate (Conditional engagement)": {
+      "k_creators": 358,
+      "N_videos": 7046,
+      "grand_mean": 0.03985430504184838,
+      "grand_std": 0.03667920671187357,
+      "SS_between": 4.622571196722767,
+      "SS_within": 4.855519627589247,
+      "MSB": 0.01294837870230467,
+      "MSW": 0.0007260047290055693,
+      "effective_n0": 19.67732253275991,
+      "sigma2_between": 0.0006211400942862326,
+      "sigma2_within": 0.0007260047290055693,
+      "icc": 0.46107893045118353,
+      "pct_variance_between_creators": 46.10789304511835,
+      "pct_variance_within_creators": 53.89210695488165
+    }
+  },
+  "support_and_tail_concentration": {
+    "n_creators_total": 358,
+    "n_videos_min": 1,
+    "n_videos_median": 21.0,
+    "n_videos_mean": 19.681564245810055,
+    "n_videos_max": 30,
+    "creators_with_ge_5_videos": 347,
+    "creators_with_ge_10_videos": 336,
+    "creators_with_ge_20_videos": 226,
+    "creators_with_zero_top10": 188,
+    "pct_creators_zero_top10": 52.513966480446925,
+    "creators_for_50pct_viral": 28,
+    "creators_for_80pct_viral": 68,
+    "gini_viral_concentration": 0.7726811680335988,
+    "sigma_c_mean": 1.0811863958082413,
+    "sigma_c_median": 0.9727906602195919,
+    "sigma_c_std": 0.521064554720576
+  }
+}
