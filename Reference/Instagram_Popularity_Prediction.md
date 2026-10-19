@@ -1,3 +1,9 @@
+---
+title: Instagram_Popularity_Prediction
+type: note
+permalink: rivf-engagement-benchmark/reference/instagram-popularity-prediction
+---
+
 # Instagram Post Popularity Trend Analysis and Prediction using Hashtag, Image Assessment, and User History Features
 
 **Kristo Radion Purba, David Asirvatham, and Raja Kumar Murugesan**

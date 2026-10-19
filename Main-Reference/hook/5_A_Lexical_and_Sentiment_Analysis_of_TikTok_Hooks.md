@@ -1,3 +1,9 @@
+---
+title: 5_A_Lexical_and_Sentiment_Analysis_of_TikTok_Hooks
+type: note
+permalink: rivf-engagement-benchmark/main-reference/hook/5-a-lexical-and-sentiment-analysis-of-tik-tok-hooks
+---
+
 # A Lexical and Sentiment Analysis of TikTok Hooks and Their Influence on Digital Engagement
 
 **Ludovit Nastisin¹\*, Ondrej Mruz¹, Stefan Gavura², Yvette Nataly Mruzova¹**

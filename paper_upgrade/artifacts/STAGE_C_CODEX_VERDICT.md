@@ -1,3 +1,9 @@
+---
+title: STAGE_C_CODEX_VERDICT
+type: note
+permalink: rivf-engagement-benchmark/paper-upgrade/artifacts/stage-c-codex-verdict
+---
+
 ## Official verdict: PASS_WITH_LIMITATIONS
 
 All six prior REVISE findings are satisfactorily addressed:

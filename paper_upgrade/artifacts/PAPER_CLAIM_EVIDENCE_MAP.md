@@ -1,3 +1,9 @@
+---
+title: PAPER_CLAIM_EVIDENCE_MAP
+type: note
+permalink: rivf-engagement-benchmark/paper-upgrade/artifacts/paper-claim-evidence-map
+---
+
 # Evidence-Grounded Manuscript Claim-Evidence Map (TASK_PAPER-01-R1)
 
 **Audit Execution Timestamp (UTC):** `2026-09-30T05:44:46.827142+00:00`  

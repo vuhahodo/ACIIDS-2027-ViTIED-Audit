@@ -1,3 +1,9 @@
+---
+title: 3_Counting_How_the_Seconds_Count
+type: note
+permalink: rivf-engagement-benchmark/main-reference/hook/3-counting-how-the-seconds-count
+---
+
 # Counting How the Seconds Count: Understanding Algorithm-User Interplay in TikTok via ML-driven Analysis of Video Content
 
 **Maleeha Masood, Shreya Kannan, Zikun Liu, Deepak Vasisht, Indranil Gupta**

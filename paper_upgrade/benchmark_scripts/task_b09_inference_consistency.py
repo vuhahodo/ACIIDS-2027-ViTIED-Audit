@@ -71,20 +71,26 @@ def fast_spearman_norm(rx_norm, ry_norm, ry_denom):
         return np.nan
     return np.sum(rx_norm * ry_norm) / (rx_denom * ry_denom)
 
-def run_inference_audit(n_boot=N_BOOT, n_perm=N_PERM, seed=MASTER_SEED):
+def run_inference_audit(n_boot=N_BOOT, n_perm=N_PERM, seed=MASTER_SEED,
+                        predictions_path=None, corrected_csv_path=None, log_path=None):
+    global log_lines
+    log_lines = []
+    predictions_path = Path(predictions_path) if predictions_path else PREDICTIONS_CSV_PATH
+    corrected_csv_path = Path(corrected_csv_path) if corrected_csv_path else CORRECTED_CSV_PATH
+    log_path = Path(log_path) if log_path else LOG_PATH
     t0 = time.time()
     timestamp = datetime.datetime.now(datetime.timezone.utc).isoformat()
     log_print(f"=== TASK_B09: INFERENCE CONSISTENCY CORRECTION ===")
     log_print(f"Timestamp (UTC): {timestamp}")
     log_print(f"Python: {sys.version.split()[0]} | NumPy: {np.__version__} | SciPy: 1.15.3 | Statsmodels: 0.14.6")
-    log_print(f"Input Predictions: {PREDICTIONS_CSV_PATH}")
+    log_print(f"Input Predictions: {predictions_path}")
     log_print(f"Settings: n_boot={n_boot}, n_perm={n_perm}, seed={seed}")
 
-    if not PREDICTIONS_CSV_PATH.exists():
-        raise FileNotFoundError(f"Predictions file not found at {PREDICTIONS_CSV_PATH}")
+    if not predictions_path.exists():
+        raise FileNotFoundError(f"Predictions file not found at {predictions_path}")
 
     # 1. Load predictions and pivot
-    df_raw = pd.read_csv(PREDICTIONS_CSV_PATH)
+    df_raw = pd.read_csv(predictions_path)
     log_print(f"Loaded ROW_LEVEL_PREDICTIONS.csv: {len(df_raw)} rows.")
 
     # Validation: zero missing
@@ -351,8 +357,8 @@ def run_inference_audit(n_boot=N_BOOT, n_perm=N_PERM, seed=MASTER_SEED):
         'mean_delta_spearman', 'bootstrap_ci_95_lower', 'bootstrap_ci_95_upper',
         'raw_p_value', 'holm_adjusted_p_value', 'statistically_significant'
     ]]
-    out_df.to_csv(CORRECTED_CSV_PATH, index=False)
-    log_print(f"\nSaved corrected contrasts table to: {CORRECTED_CSV_PATH}")
+    out_df.to_csv(corrected_csv_path, index=False)
+    log_print(f"\nSaved corrected contrasts table to: {corrected_csv_path}")
 
     # 7. Compare Deprecated B02 vs Corrected B09
     log_print("\n--- 5. Comparison: Deprecated B02 vs. Corrected B09 ---")
@@ -383,9 +389,9 @@ def run_inference_audit(n_boot=N_BOOT, n_perm=N_PERM, seed=MASTER_SEED):
     total_time = time.time() - t0
     log_print(f"\nTask B09 completed successfully in {total_time:.2f} seconds.")
 
-    with open(LOG_PATH, 'w', encoding='utf-8') as f:
+    with open(log_path, 'w', encoding='utf-8') as f:
         f.write('\n'.join(log_lines) + '\n')
-    log_print(f"Log written to: {LOG_PATH}")
+    log_print(f"Log written to: {log_path}")
 
     return out_df, total_time
 

@@ -1,3 +1,9 @@
+---
+title: FINAL_CHANGELOG
+type: note
+permalink: rivf-engagement-benchmark/paper-upgrade/artifacts/final-changelog
+---
+
 # Final Manuscript Finalization Changelog (Phase 6 Deliverable)
 
 **Target Manuscript:** `paper_upgrade/aciids_lncs_draft/main_lncs.tex` and `paper_upgrade/MANUSCRIPT_RECONSTRUCTED.md`  

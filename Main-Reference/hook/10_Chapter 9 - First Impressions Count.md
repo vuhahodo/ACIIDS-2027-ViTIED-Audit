@@ -1,3 +1,9 @@
+---
+title: 10_Chapter 9 - First Impressions Count
+type: note
+permalink: rivf-engagement-benchmark/main-reference/hook/10-chapter-9-first-impressions-count
+---
+
 # Chapter 9
 
 ## First Impressions Count: How Visual Design in YouTube Thumbnails Influences User Engagement

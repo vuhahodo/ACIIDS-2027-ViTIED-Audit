@@ -1,3 +1,9 @@
+---
+title: B06_TARGET_REPORT
+type: note
+permalink: rivf-engagement-benchmark/paper-upgrade/artifacts/b06-target-report
+---
+
 # TASK_B06: Target-Construct Weight Sensitivity Report
 
 **Task ID:** TASK_B06  

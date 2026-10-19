@@ -1,3 +1,9 @@
+---
+title: B01_PROTOCOL
+type: note
+permalink: rivf-engagement-benchmark/paper-upgrade/artifacts/b01-protocol
+---
+
 # Confirmatory Benchmark Protocol & Manifest Specification (TASK_B01)
 
 **Timestamp (UTC):** `2026-09-30T02:59:55.150124+00:00`  

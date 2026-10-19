@@ -1,3 +1,9 @@
+---
+title: VN_ViTIED_Hook_Paper_VI
+type: note
+permalink: rivf-engagement-benchmark/vn-vi-tied-hook-paper-vi
+---
+
 # Dự Báo Điểm Lan Truyền (Viral Score) TikTok Từ Nội Dung Video Ngắn Tiếng Việt: Nghiên Cứu Tập Trung Vào Hook Trên Bộ Dữ Liệu VN-ViTIED-Hook
 
 

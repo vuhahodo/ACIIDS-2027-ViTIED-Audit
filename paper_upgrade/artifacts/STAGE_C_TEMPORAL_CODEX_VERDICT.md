@@ -1,3 +1,9 @@
+---
+title: STAGE_C_TEMPORAL_CODEX_VERDICT
+type: note
+permalink: rivf-engagement-benchmark/paper-upgrade/artifacts/stage-c-temporal-codex-verdict
+---
+
 ## Official review verdict: NOT_FEASIBLE for clean chronological benchmarking
 
 The submitted audit is internally consistent and scientifically useful as a support/feasibility diagnostic, but it does not establish a valid chronological predictive benchmark because posting time is nearly identical to observed video age:

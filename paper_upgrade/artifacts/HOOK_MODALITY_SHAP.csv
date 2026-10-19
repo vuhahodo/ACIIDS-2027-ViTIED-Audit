@@ -1,0 +1,16 @@
+seed,modality,mean_abs_shap
+42,Audio/presence cues (includes on-screen text),0.2157865329322438
+42,Linguistic pacing,0.2469060681950246
+42,Visual dynamics,0.052841066696733656
+123,Audio/presence cues (includes on-screen text),0.2561861311696846
+123,Linguistic pacing,0.3039519798327838
+123,Visual dynamics,0.0733656483978952
+456,Audio/presence cues (includes on-screen text),0.22524280839727123
+456,Linguistic pacing,0.3031888712438052
+456,Visual dynamics,0.052993810857042044
+789,Audio/presence cues (includes on-screen text),0.24448743138562357
+789,Linguistic pacing,0.279154838156073
+789,Visual dynamics,0.04599928190788563
+1010,Audio/presence cues (includes on-screen text),0.2538092503372076
+1010,Linguistic pacing,0.27792584483685845
+1010,Visual dynamics,0.05386041891442681

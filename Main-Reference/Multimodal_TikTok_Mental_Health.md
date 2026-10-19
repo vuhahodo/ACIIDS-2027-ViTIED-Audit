@@ -1,3 +1,9 @@
+---
+title: Multimodal_TikTok_Mental_Health
+type: note
+permalink: rivf-engagement-benchmark/main-reference/multimodal-tik-tok-mental-health
+---
+
 # Interpreting Multimodal Communication at Scale in Short-Form Video: Visual, Audio, and Textual Mental Health Discourse on TikTok
 
 **Mingyue Zha¹, Ho-Chun Herbert Chang¹**

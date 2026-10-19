@@ -1,3 +1,9 @@
+---
+title: hook_type
+type: note
+permalink: rivf-engagement-benchmark/viralscore-full/hook-type
+---
+
 # Phân Tích Tổng Hợp Các Loại Hook (Hook Types)
 Dựa trên các bài nghiên cứu về "Hook" và "Ấn tượng đầu tiên" (First Impressions) trong thư mục tham khảo, chúng ta có thể hệ thống hóa các dạng hook dưới nhiều góc độ: tâm lý học, ngôn ngữ, chiến lược nội dung, quảng cáo và thiết kế thị giác.
 ## 1. Bản chất tâm lý học của Hook (Ấn tượng đầu tiên)

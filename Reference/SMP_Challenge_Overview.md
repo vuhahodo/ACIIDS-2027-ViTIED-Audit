@@ -1,3 +1,9 @@
+---
+title: SMP_Challenge_Overview
+type: note
+permalink: rivf-engagement-benchmark/reference/smp-challenge-overview
+---
+
 # SMP Challenge: An Overview and Analysis of Social Media Prediction Challenge
 
 **Bo Wu** — MIT-IBM Watson AI Lab

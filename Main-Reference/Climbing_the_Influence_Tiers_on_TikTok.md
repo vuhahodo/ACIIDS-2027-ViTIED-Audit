@@ -1,3 +1,9 @@
+---
+title: Climbing_the_Influence_Tiers_on_TikTok
+type: note
+permalink: rivf-engagement-benchmark/main-reference/climbing-the-influence-tiers-on-tik-tok
+---
+
 # Climbing the Influence Tiers on TikTok: A Multimodal Study
 
 **Pier Paolo Tricomi¹\*, Saurabh Kumar²\*, Mauro Conti¹, V.S. Subrahmanian²**

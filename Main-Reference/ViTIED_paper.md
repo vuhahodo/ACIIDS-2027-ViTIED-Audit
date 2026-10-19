@@ -1,3 +1,9 @@
+---
+title: ViTIED_paper
+type: note
+permalink: rivf-engagement-benchmark/main-reference/vi-tied-paper
+---
+
 # ViTIED: A Vietnamese TikTok Influencer Engagement Dataset and Big Data–Driven Predictive Framework
 
 **Mai Ngoc Ho¹˒³, Nhung Thi-Hong Duong¹˒³, Phuc Ngoc-Thien Le¹˒³, Anh Thi-Hoang Nguyen¹˒³, Trong-Hop Do²˒³**

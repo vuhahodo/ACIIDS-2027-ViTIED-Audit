@@ -1,3 +1,9 @@
+---
+title: 1_attention_web_designers_50ms
+type: note
+permalink: rivf-engagement-benchmark/main-reference/hook/1-attention-web-designers-50ms
+---
+
 # Attention web designers: You have 50 milliseconds to make a good first impression!
 
 **Tác giả:** Gitte Lindgaard†*, Gary Fernandes‡, Cathy Dudek§ và J. Brown¶

@@ -1,3 +1,9 @@
+---
+title: LATEX_CONVERSION_REPORT
+type: note
+permalink: rivf-engagement-benchmark/paper-upgrade/latex-draft/latex-conversion-report
+---
+
 # LaTeX Conversion and Traceability Audit Report
 
 **Generated (UTC):** 2026-09-30T10:12:05.162883+00:00  

@@ -1,3 +1,9 @@
+---
+title: PopularityPredictionofInstagramPosts
+type: note
+permalink: rivf-engagement-benchmark/main-reference/popularity-predictionof-instagram-posts
+---
+
 # Popularity Prediction of Instagram Posts
 
 **Authors:** Salvatore Carta, Alessandro Sebastian Podda*, Diego Reforgiato Recupero, Roberto Saia, Giovanni Usai

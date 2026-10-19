@@ -1,0 +1,13 @@
+{
+  "n_video": 7046,
+  "n_features": 14,
+  "json_parseable": 7046,
+  "five_expected_segments_present": 7045,
+  "all_segments_have_nonempty_visual_dict": 7045,
+  "all_segments_have_nonempty_audio_dict": 7045,
+  "unique_canonical_json_hashes": 7046,
+  "feature_rows_reproduced_exactly": 7046,
+  "mismatch_row_count": 0,
+  "zero_coded_duration_count": 3621,
+  "warning": "Structure and deterministic extraction do not establish semantic descriptor accuracy."
+}

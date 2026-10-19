@@ -1,3 +1,9 @@
+---
+title: 4-website-gist-rsvp
+type: note
+permalink: rivf-engagement-benchmark/main-reference/hook/4-website-gist-rsvp
+---
+
 # Exploring website gist through rapid serial visual presentation
 
 **Tác giả:** Justin W. Owens¹˒², Barbara S. Chaparro¹˒³, Evan M. Palmer¹˒⁴*

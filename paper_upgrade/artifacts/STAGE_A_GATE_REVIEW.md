@@ -1,3 +1,9 @@
+---
+title: STAGE_A_GATE_REVIEW
+type: note
+permalink: rivf-engagement-benchmark/paper-upgrade/artifacts/stage-a-gate-review
+---
+
 # Stage A Scientific Gate Review
 
 **Decision:** PASS_WITH_LIMITATIONS for the confirmatory creator-disjoint benchmark.

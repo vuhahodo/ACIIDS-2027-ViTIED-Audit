@@ -1,0 +1,41 @@
+{
+  "public_source_rows_total": 34750,
+  "candidate_video_count": 7046,
+  "candidate_source_snapshot_rows": 26957,
+  "snapshot_count_distribution": {
+    "3": 1227,
+    "4": 5819
+  },
+  "unique_creators": 358,
+  "zero_duration_candidate_videos": 3621,
+  "zero_duration_recovered_positive": 919,
+  "positive_duration_with_zero_snapshot": 492,
+  "videos_with_conflicting_positive_durations": 1,
+  "videos_with_inconsistent_creator_ids": 0,
+  "videos_with_inconsistent_post_times": 1179,
+  "max_post_time_discrepancy_seconds": 59.0,
+  "elapsed_first_last_h_quantiles": {
+    "0.0": 7.966388888888889,
+    "0.1": 47.124583333333334,
+    "0.25": 65.98409722222222,
+    "0.5": 72.69597222222222,
+    "0.75": 102.43979166666666,
+    "0.9": 110.72041666666667,
+    "1.0": 123.56611111111111
+  },
+  "first_last_negative_view_deltas": 94,
+  "first_last_zero_view_deltas": 1935,
+  "first_last_positive_view_deltas": 5017,
+  "48h_followup_42_to_54h_count": 1593,
+  "48h_followup_creator_count": 235,
+  "48h_negative_view_deltas": 15,
+  "48h_zero_view_deltas": 586,
+  "48h_positive_view_deltas": 992,
+  "48h_actual_h_quantiles": {
+    "0.0": 42.00083333333333,
+    "0.25": 42.471666666666664,
+    "0.5": 45.995555555555555,
+    "0.75": 49.278888888888886,
+    "1.0": 53.948055555555555
+  }
+}

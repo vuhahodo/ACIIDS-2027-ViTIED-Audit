@@ -1,3 +1,9 @@
+---
+title: STAGE_C_ALIGNMENT_REPORT
+type: note
+permalink: rivf-engagement-benchmark/paper-upgrade/artifacts/stage-c-alignment-report
+---
+
 # Manuscript Alignment & Section Drafting Report (STAGE_C - Revision 2)
 
 **Target Manuscript:** `VN_ViTIED_Hook_Paper_VI.md`  

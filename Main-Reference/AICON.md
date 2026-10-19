@@ -1,3 +1,9 @@
+---
+title: AICON
+type: note
+permalink: rivf-engagement-benchmark/main-reference/aicon
+---
+
 # Beyond Virality Prediction: An Explainable Creator-Centric Framework for Breakout Content Discovery on TikTok
 
 **Nga Le-Thi-Thu**¹'²'* [0000-0003-3709-1076], **Thanh Truong-Cong-Hoang**¹ [0009-0005-4436-3799], **Bich Le-Thi-Ngoc**¹ [0009-0000-4081-8075], **Ha Do-Phuc-Vu**¹ [0009-0004-8291-3563]

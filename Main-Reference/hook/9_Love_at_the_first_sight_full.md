@@ -1,3 +1,9 @@
+---
+title: 9_Love_at_the_first_sight_full
+type: note
+permalink: rivf-engagement-benchmark/main-reference/hook/9-love-at-the-first-sight-full
+---
+
 # Love at the first sight, does it truly exist? Examining the formation of implicit first impression on a new product image
 
 **Tác giả:** Thi Khue Thu Ngo, Widya Paramita, Thu Hang Nguyen

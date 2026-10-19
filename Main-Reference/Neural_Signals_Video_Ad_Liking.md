@@ -1,3 +1,9 @@
+---
+title: Neural_Signals_Video_Ad_Liking
+type: note
+permalink: rivf-engagement-benchmark/main-reference/neural-signals-video-ad-liking
+---
+
 # Neural Signals of Video Advertisement Liking: Insights into Psychological Processes and Their Temporal Dynamics
 
 **Journal of Marketing Research**

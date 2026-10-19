@@ -1,0 +1,11 @@
+seed,population,creators_ge2
+42,duration_positive,52
+42,duration_zero,45
+123,duration_positive,48
+123,duration_zero,55
+456,duration_positive,49
+456,duration_zero,50
+789,duration_positive,51
+789,duration_zero,51
+1010,duration_positive,49
+1010,duration_zero,49

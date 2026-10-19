@@ -1,3 +1,9 @@
+---
+title: B04_ROBUSTNESS_REPORT
+type: note
+permalink: rivf-engagement-benchmark/paper-upgrade/artifacts/b04-robustness-report
+---
+
 # Feature Group Ablation & Chronological Stress Test Report (TASK_B04)
 
 **Execution Runtime:** `87.7s`  

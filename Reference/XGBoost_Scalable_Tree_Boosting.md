@@ -1,3 +1,9 @@
+---
+title: XGBoost_Scalable_Tree_Boosting
+type: note
+permalink: rivf-engagement-benchmark/reference/xgboost-scalable-tree-boosting
+---
+
 # XGBoost: A Scalable Tree Boosting System
 
 **Tianqi Chen** — University of Washington — tqchen@cs.washington.edu

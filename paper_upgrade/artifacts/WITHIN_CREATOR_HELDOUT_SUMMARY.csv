@@ -1,0 +1,3 @@
+model,budget,mean_within_creator_rho,sd_across_seeds,mean_creators_n_ge3
+CatBoost,BUDGET_B,0.095381253362051,0.020981874432178714,70.0
+CatBoost,BUDGET_D,0.10127964707520161,0.03444458563776558,70.0

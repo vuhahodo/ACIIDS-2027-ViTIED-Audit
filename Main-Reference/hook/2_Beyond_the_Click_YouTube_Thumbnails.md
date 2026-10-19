@@ -1,3 +1,9 @@
+---
+title: 2_Beyond_the_Click_YouTube_Thumbnails
+type: note
+permalink: rivf-engagement-benchmark/main-reference/hook/2-beyond-the-click-you-tube-thumbnails
+---
+
 # Beyond the Click: How YouTube Thumbnails Shape User Interaction and Algorithmic Recommendations
 
 **Diwash Poudel, Mert Can Cakmak, and Nitin Agarwal**

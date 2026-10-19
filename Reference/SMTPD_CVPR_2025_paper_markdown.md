@@ -1,8 +1,10 @@
 ---
-title: "SMTPD: A New Benchmark for Temporal Prediction of Social Media Popularity"
-source_pdf: "Xu_SMTPD_A_New_Benchmark_for_Temporal_Prediction_of_Social_Media_CVPR_2025_paper.pdf"
+title: 'SMTPD: A New Benchmark for Temporal Prediction of Social Media Popularity'
+source_pdf: Xu_SMTPD_A_New_Benchmark_for_Temporal_Prediction_of_Social_Media_CVPR_2025_paper.pdf
 converted_to: markdown
-notes: "Text extracted from the PDF in reading order. Figures and tables are represented by extracted captions/text."
+notes: Text extracted from the PDF in reading order. Figures and tables are represented
+  by extracted captions/text.
+permalink: rivf-engagement-benchmark/reference/smtpd-cvpr-2025-paper-markdown
 ---
 
 <!-- Page 1 -->

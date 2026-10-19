@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cẩm Nang Tư Duy & Phương Pháp Luận Nghiên Cứu AI Toàn Diện</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #eff6ff;
+            --secondary: #4f46e5;
+            --dark: #0f172a;
+            --dark-surface: #1e293b;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #059669;
+            --success-light: #ecfdf5;
+            --warning: #d97706;
+            --warning-light: #fffbeb;
+            --danger: #dc2626;
+            --danger-light: #fef2f2;
+            --card-bg: #ffffff;
+            --bg: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg);
+            line-height: 1.65;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 0 1px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        /* Top Action Bar */
+        .action-bar {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            padding: 14px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(8px);
+            background-color: rgba(255, 255, 255, 0.95);
+        }
+
+        .action-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-title span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+        }
+
+        .btn-print {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-print:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        /* Header Cover */
+        .cover {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            padding: 60px 48px;
+            position: relative;
+            border-bottom: 4px solid var(--primary);
+        }
+
+        .badge-tag {
+            display: inline-block;
+            background: rgba(37, 99, 235, 0.3);
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            color: #93c5fd;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 16px;
+        }
+
+        .cover h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 14px;
+            letter-spacing: -0.02em;
+        }
+
+        .cover p.subtitle {
+            font-size: 1.15rem;
+            color: #cbd5e1;
+            max-width: 800px;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        .cover-meta {
+            display: flex;
+            gap: 24px;
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        .cover-meta strong {
+            color: #f1f5f9;
+        }
+
+        /* Content Area */
+        .content {
+            padding: 48px;
+        }
+
+        h2 {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h2:first-of-type {
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: var(--dark-surface);
+            margin-top: 24px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            margin-bottom: 14px;
+            color: #334155;
+            font-size: 0.98rem;
+        }
+
+        /* Callout Box */
+        .callout {
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin: 20px 0;
+            border-left: 4px solid;
+            font-size: 0.95rem;
+        }
+
+        .callout-info {
+            background-color: var(--primary-light);
+            border-color: var(--primary);
+            color: #1e3a8a;
+        }
+
+        .callout-success {
+            background-color: var(--success-light);
+            border-color: var(--success);
+            color: #064e3b;
+        }
+
+        .callout-warning {
+            background-color: var(--warning-light);
+            border-color: var(--warning);
+            color: #78350f;
+        }
+
+        .callout strong {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        /* Comparison Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            font-size: 0.92rem;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        th {
+            background: #f1f5f9;
+            color: var(--dark);
+            text-align: left;
+            padding: 12px 16px;
+            font-weight: 700;
+            border-bottom: 2px solid var(--border);
+        }
+
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            color: #334155;
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        /* Steps & Cards */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .step-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            position: relative;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+            transition: all 0.2s ease;
+        }
+
+        .step-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: var(--primary);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .step-card h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .step-card p {
+            font-size: 0.9rem;
+            margin-bottom: 0;
+            color: var(--text-muted);
+        }
+
+        /* Code & Formulas */
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            background: #f1f5f9;
+            color: #d946ef;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.88em;
+        }
+
+        pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 16px 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.88rem;
+            margin: 16px 0;
+            line-height: 1.5;
+        }
+
+        /* Pill tags */
+        .pill {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+        .pill-blue { background: #dbeafe; color: #1e40af; }
+        .pill-green { background: #dcfce7; color: #166534; }
+        .pill-purple { background: #f3e8ff; color: #6b21a8; }
+        .pill-amber { background: #fef3c7; color: #92400e; }
+
+        /* Print Optimization */
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+                font-size: 10.5pt;
+            }
+
+            .container {
+                box-shadow: none;
+                border: none;
+                max-width: 100%;
+            }
+
+            .action-bar {
+                display: none !important;
+            }
+
+            .cover {
+                padding: 32px;
+                background: #ffffff !important;
+                color: #000000 !important;
+                border-bottom: 2px solid #000000;
+            }
+
+            .cover h1 {
+                color: #000000;
+                font-size: 20pt;
+            }
+
+            .cover p.subtitle {
+                color: #444444;
+            }
+
+            .cover-meta {
+                color: #666666;
+                border-top: 1px solid #cccccc;
+            }
+
+            .badge-tag {
+                border: 1px solid #000;
+                color: #000;
+                background: transparent;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .step-card {
+                page-break-inside: avoid;
+                border: 1px solid #ccc;
+            }
+
+            table {
+                page-break-inside: avoid;
+            }
+
+            h2, h3 {
+                page-break-after: avoid;
+            }
+
+            .callout {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Action Bar -->
+    <div class="action-bar">
+        <div class="action-title">
+            <span></span> Tài liệu Phương Pháp Luận Nghiên Cứu AI
+        </div>
+        <button class="btn-print" onclick="window.print()">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+            In / Lưu thành PDF
+        </button>
+    </div>
+
+    <!-- Cover -->
+    <div class="cover">
+        <div class="badge-tag">Academic Research & Engineering Blueprint</div>
+        <h1>CẨM NANG PHƯƠNG PHÁP LUẬN & TƯ DUY NGHIÊN CỨU AI TOÀN DIỆN</h1>
+        <p class="subtitle">Từ "Thợ bấm nút Deep Learning" tiến lên "Nhà nghiên cứu AI thực thụ": Bản đồ trường phái, lý thuyết đồng thuận, giải quyết xung đột và khung tư duy 4 bước vạn năng.</p>
+        
+        <div class="cover-meta">
+            <div>Chủ đề: <strong>Phương pháp luận AI & NCKH</strong></div>
+            <div>Trọng tâm: <strong>Consensus Theory, Hybrid AI, Pragmatics</strong></div>
+            <div>Ứng dụng: <strong>NLP, Computer Vision, Time Series</strong></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+
+        <!-- Section 1 -->
+        <h2>1. Nghịch lý của người làm AI: Vì sao chỉ train model là chưa đủ?</h2>
+        <p>Trong nghiên cứu khoa học và môi trường kỹ nghệ cấp cao, việc tải một mô hình tiền huấn luyện (như PhoBERT, YOLO, ResNet) về rồi gọi lệnh <code>trainer.train()</code> thường bị xem là <strong>"Fit/Predict Engineering" (Thợ bấm nút)</strong> chứ chưa đạt đến tầm vóc của một đề tài AI thực thụ.</p>
+
+        <div class="callout callout-warning">
+            <strong>Lời căn dặn của Giáo sư / Chuyên gia:</strong>
+            "Nếu chỉ lấy model rồi train thì bình thường quá rồi không phải ngành AI. AI thực thụ phải thêm luật, kết hợp các mô hình, mổ xẻ xung đột và nghiên cứu cải tiến để giải thích được chữ VÌ SAO."
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 20%;">Tiêu chí</th>
+                    <th style="width: 40%;">"Thợ gọi mô hình" (Model User)</th>
+                    <th style="width: 40%;">Nhà nghiên cứu / Kỹ sư AI thực thụ (AI Researcher)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Cách nhìn nhận bài toán</strong></td>
+                    <td>Coi mô hình là "chiếc hộp đen vạn năng", ném dữ liệu vào và hy vọng độ chính xác tăng.</td>
+                    <td>Phân tích cấu trúc logic, đặc thù ngôn ngữ/vật lý, tìm ra các điểm mù mà mô hình thống kê bỏ sót.</td>
+                </tr>
+                <tr>
+                    <td><strong>Xử lý dữ liệu khó</strong></td>
+                    <td>Chỉ dùng hàm Loss mặc định; dữ liệu lỗi thì coi là "nhiễu" và loại bỏ.</td>
+                    <td>Can thiệp vào hàm mục tiêu (Focal Loss, Contrastive Loss), bóc tách ngữ cảnh chuyên gia thành đặc trưng bổ trợ.</td>
+                </tr>
+                <tr>
+                    <td><strong>Kiến trúc hệ thống</strong></td>
+                    <td>Dùng 1 mô hình duy nhất và cố gắng tăng số epoch/layer.</td>
+                    <td>Xây dựng hệ thống đa tác nhân (Multi-agent), kết hợp nhiều mô hình (Ensemble) và luật (Hybrid) để bù trừ điểm yếu.</td>
+                </tr>
+                <tr>
+                    <td><strong>Đóng góp khoa học</strong></td>
+                    <td>Không có tính đóng góp (Novelty = 0), chỉ là chạy lại thư viện có sẵn.</td>
+                    <td>Đề xuất cơ chế mới, giải quyết xung đột (Conflict Resolution), chứng minh tường minh qua Ablation Study.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Section 2 -->
+        <h2>2. Bản đồ 5 Trường phái AI trong lịch sử & Xu thế thời đại</h2>
+        <p>Để biết bạn nên đi theo hướng nào, cần hiểu rõ bản đồ 5 trường phái tư tưởng lớn cấu thành nên toàn bộ nền khoa học trí tuệ nhân tạo:</p>
+
+        <div class="grid-2">
+            <div class="step-card">
+                <span class="pill pill-purple">Trường phái 1</span>
+                <h4 style="margin-top: 8px;">Ký hiệu & Logic (Symbolic AI)</h4>
+                <p><strong>Cốt lõi:</strong> Trí tuệ là các quy tắc logic, quan hệ nhân quả. Bắt chước tư duy ý thức của con người bằng luật IF-THEN, Cây quyết định, Đồ thị tri thức (Knowledge Graph).</p>
+                <p style="margin-top: 6px;"><em>Ưu/Nhược:</em> Giải thích được 100% nhưng rất cứng nhắc, không tự học được khi dữ liệu thay đổi.</p>
+            </div>
+
+            <div class="step-card">
+                <span class="pill pill-blue">Trường phái 2</span>
+                <h4 style="margin-top: 8px;">Kết nối & Học sâu (Connectionist AI)</h4>
+                <p><strong>Cốt lõi:</strong> Bắt chước mạng nơ-ron sinh học, học biểu diễn qua dữ liệu lớn bằng lan truyền ngược (Backpropagation). Đại diện: CNN, RNN, Transformers, LLM.</p>
+                <p style="margin-top: 6px;"><em>Ưu/Nhược:</em> Hiệu năng cực cao trên dữ liệu phi cấu trúc, nhưng là "hộp đen" và rất dễ bị ảo giác (hallucination).</p>
+            </div>
+
+            <div class="step-card">
+                <span class="pill pill-green">Trường phái 3 (Gu của Lab)</span>
+                <h4 style="margin-top: 8px;">Trí tuệ Tập thể & Tiến hóa (Collective & Evolutionary)</h4>
+                <p><strong>Cốt lõi:</strong> Trí tuệ không nằm ở một cá thể mà sinh ra từ <em>sự tương tác của tập thể</em>. Đại diện: Giải thuật Di truyền (Genetic Algorithm), Lý thuyết Đồng thuận (Consensus Theory), Bầu chọn, Giải quyết xung đột.</p>
+                <p style="margin-top: 6px;"><em>Ưu/Nhược:</em> Cực kỳ mạnh trong giải quyết tối ưu phức tạp (NP-hard) và hòa giải các nguồn dữ liệu mâu thuẫn.</p>
+            </div>
+
+            <div class="step-card">
+                <span class="pill pill-amber">Trường phái 4</span>
+                <h4 style="margin-top: 8px;">Xác suất Thống kê (Statistical / Bayesian AI)</h4>
+                <p><strong>Cốt lõi:</strong> Thế giới đầy bất định, trí tuệ là việc cập nhật xác suất có điều kiện dựa trên bằng chứng quá khứ. Đại diện: Bayesian Networks, Hidden Markov Model, Naive Bayes.</p>
+                <p style="margin-top: 6px;"><em>Ưu/Nhược:</em> Định lượng được mức độ tự tin (Uncertainty), rất nhẹ, nhưng mô hình hóa ngữ cảnh sâu kém.</p>
+            </div>
+        </div>
+
+        <div class="callout callout-success">
+            <strong>Trường phái 5 (Xu hướng tối thượng hiện đại): AI LAI (Hybrid / Neuro-Symbolic AI)</strong>
+            Thế giới đang hội tụ về đây: <strong>Deep Learning (Cảm nhận ngữ cảnh tốt) + Symbolic AI (Luật chặt chẽ) + Collective Intelligence (Cơ chế đồng thuận phân xử)</strong>. Đây chính là kim chỉ nam giúp bạn làm đề tài đạt điểm tối đa và công bố bài báo khoa học chuẩn quốc tế (RIVF, ACIIDS, CITA).
+        </div>
+
+        <!-- Section 3 -->
+        <h2>3. Khung Phương Pháp Luận 4 Bước Vạn Năng (Universal Framework)</h2>
+        <p>Áp dụng quy trình 4 bước này cho bất kỳ bài toán AI nào (NLP, Computer Vision, Time Series) để luôn có tính sáng tạo và chiều sâu học thuật:</p>
+
+        <div class="step-card" style="margin-bottom: 16px;">
+            <div class="step-number">1</div>
+            <h4>BƯỚC 1: Thiết lập vạch mốc (Baseline First, Not SOTA First)</h4>
+            <p>Tuyệt đối không nhảy vào dùng mô hình phức tạp nhất ngay. Hãy chạy một mô hình cổ điển hoặc Deep Learning chuẩn mực để lấy cột mốc so sánh (Benchmark). Không có mốc này, mọi tuyên bố "mô hình của tôi tốt" đều vô nghĩa.</p>
+        </div>
+
+        <div class="step-card" style="margin-bottom: 16px;">
+            <div class="step-number">2</div>
+            <h4>BƯỚC 2: Mổ xẻ sai số (Error Analysis — Đi tìm "Gót chân Achilles")</h4>
+            <p>Trích xuất 50-100 mẫu mà mô hình đoán <strong>sai tệ hại nhất</strong>. Tự trả lời 3 câu hỏi:</p>
+            <ul style="margin-left: 20px; font-size: 0.92rem; color: #475569; margin-top: 6px;">
+                <li>Mô hình sai vì thiếu nguồn thông tin gì? (Thiếu icon, thiếu ảnh kèm, thiếu chu kỳ thời gian?)</li>
+                <li>Con người dùng logic/quy luật nào để giải mà mô hình chưa được dạy?</li>
+                <li>Phân phối dữ liệu có bị méo mó hay không? (Lệch nhãn, ca khó ca dễ chênh lệch?)</li>
+            </ul>
+        </div>
+
+        <div class="step-card" style="margin-bottom: 16px;">
+            <div class="step-number">3</div>
+            <h4>BƯỚC 3: Chọn "Vũ khí" can thiệp ở 4 tầng</h4>
+            <ul style="margin-left: 20px; font-size: 0.92rem; color: #475569; margin-top: 6px;">
+                <li><strong>Tầng 1 - Dữ liệu (Information Fusion):</strong> Ghép thêm kênh thông tin (Đa phương thức: Text + Emoji; Đa nguồn: Tiêu đề + Nội dung; Metadata: Tuổi, Giờ, Vị trí).</li>
+                <li><strong>Tầng 2 - Tri thức miền (Symbolic / Domain Rules):</strong> Viết luật ràng buộc vật lý, luật ngôn ngữ, từ điển định hướng. Để luật lọc trường hợp hiển nhiên, mô hình chỉ giải ca khó.</li>
+                <li><strong>Tầng 3 - Toán học & Tối ưu (Custom Loss & Metaheuristics):</strong> Thay Cross-Entropy bằng <em>Focal Loss, Contrastive Loss</em> để ép học mẫu khó; dùng Giải thuật Di truyền (GA) tối ưu siêu tham số.</li>
+                <li><strong>Tầng 4 - Quyết định & Đồng thuận (Consensus & Ensemble):</strong> Dùng 3-4 mô hình đa dạng, giải quyết xung đột ý kiến bằng thuật toán đồng thuận (Consensus-based Stacking / Voting).</li>
+            </ul>
+        </div>
+
+        <div class="step-card" style="margin-bottom: 16px;">
+            <div class="step-number">4</div>
+            <h4>BƯỚC 4: Chứng minh giá trị bằng Nghiên cứu triệt tiêu (Ablation Study)</h4>
+            <p>Lập bảng bóc tách từng thành phần để chứng minh chữ "VÌ SAO":</p>
+            <pre>Mô hình Gốc ──> (+ Sửa Loss) ──> (+ Dung hợp Emoji) ──> (+ Luật & Đồng thuận)
+    70%                 74%                    79%                      84%</pre>
+            <p>Mỗi bước tăng điểm phải chứng minh được nó đã giải cứu cụ thể nhóm lỗi nào trong Bước 2.</p>
+        </div>
+
+        <!-- Section 4 -->
+        <h2>4. Chuyên Đề: Giải quyết Xung đột & Ngữ dụng học (Pragmatics)</h2>
+        <p>Khi đối mặt với bài toán xung đột (ví dụ: Chữ khen nhưng Emoji mỉa mai <code>🙂</code>, người già dùng khác người trẻ):</p>
+
+        <div class="callout callout-info">
+            <strong>Bản chất khoa học:</strong>
+            Chuyển bài toán từ <code>Dự đoán = f(Chữ)</code> thành <code>Dự đoán = f(Chữ, Emoji, Nhân khẩu học, Ngữ cảnh văn hóa)</code>.
+        </div>
+
+        <h3>Kiến trúc Đa luồng phát hiện mâu thuẫn (Cross-Modal Incongruity):</h3>
+        <ul style="margin-left: 20px; font-size: 0.93rem; color: #334155; line-height: 1.8;">
+            <li><strong>Nhánh Chữ (PhoBERT):</strong> Rút trích vector ngữ nghĩa văn bản $v_{\text{text}}$ (mang tính tích cực: "phục vụ nhanh").</li>
+            <li><strong>Nhánh Biểu cảm (Emoji2Vec):</strong> Rút trích vector cảm xúc $v_{\text{emoji}}$ (mang tính đối lập: "lạnh lùng/khinh khỉnh").</li>
+            <li><strong>Mạng Cross-Attention:</strong> Đo độ tương đồng ngữ nghĩa $Sim(v_{\text{text}}, v_{\text{emoji}})$. Nếu tích vô hướng âm/thấp ➔ Kích hoạt cờ <em>"Mỉa mai / Xung đột ngữ cảm" (Sarcasm Detection)</em>.</li>
+            <li><strong>Điều phối theo độ tuổi (Demographic Conditioning / FiLM):</strong> Vector người dùng $v_{\text{user}}$ đóng vai trò bộ lọc chuyển dịch trọng số (nếu là người lớn tuổi thì icon <code>🙂</code> là cười hiền, nếu là Gen Z thì dịch chuyển sang cụm mỉa mai).</li>
+        </ul>
+
+        <!-- Section 5 -->
+        <h2>5. Ứng Dụng Khung Tư Duy Vào Các Lĩnh Vực Cụ Thể Trong Lab</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 25%;">Lĩnh vực</th>
+                    <th style="width: 35%;">Điểm mù của Deep Learning cơ bản</th>
+                    <th style="width: 40%;">Giải pháp kết hợp (Hybrid / Consensus)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Xử lý Ngôn ngữ (NLP - ViHSD)</strong></td>
+                    <td>83% dữ liệu là sạch (CLEAN). Ranh giới giữa chửi đùa (OFFENSIVE) và thù ghét có chủ đích (HATE) bị nhầm lẫn.</td>
+                    <td>
+                        • <strong>Toán:</strong> Focal Loss phạt giảm trọng số câu sạch.<br>
+                        • <strong>Đồng thuận:</strong> Stacking 4 mô hình (Baseline + PhoBERT + XLM-R).<br>
+                        • <strong>Luật ngữ dụng:</strong> Bóc tách Mục tiêu (Target) & Ý đồ (Intent).
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Thị giác Máy tính (Computer Vision - PPE)</strong></td>
+                    <td>Người ở xa hoặc bị che khuất thì YOLO bỏ sót nón bảo hộ hoặc nhận diện nhầm vật thể khác trên đầu.</td>
+                    <td>
+                        • <strong>Luật hình học:</strong> Bbox của nón bắt buộc phải giao cắt với đỉnh bbox của người.<br>
+                        • <strong>Đồng thuận thời gian:</strong> Nếu 5 khung hình trước có nón, khung hình thứ 6 bị chớp tắt vẫn đồng thuận là có nón.
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Chuỗi Thời gian (Time Series)</strong></td>
+                    <td>LSTM/Transformer dự báo sai lệch lớn vào các ngày lễ Tết, biến động sự kiện đột xuất.</td>
+                    <td>
+                        • <strong>Dung hợp đa nguồn:</strong> Ghép chuỗi số liệu + Ma trận lịch nghỉ lễ + Tin tức vĩ mô.<br>
+                        • <strong>Luật vật lý:</strong> Chặn ngưỡng trần/sàn kỹ thuật bằng Heuristics.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Section 6 -->
+        <h2>6. Kịch Bản Báo Cáo & Bảo Vệ Ý Tưởng Trước Giảng Viên / Hội Đồng</h2>
+
+        <div class="callout callout-info" style="font-style: italic; background-color: #f8fafc; border-color: #3b82f6;">
+            "Thưa Thầy và Hội đồng, nếu chỉ dừng lại ở việc áp dụng một mô hình Deep Learning có sẵn, bài toán sẽ chỉ mang tính chất gọi thư viện thực thi. 
+            <br><br>
+            Trong nghiên cứu này, xuất phát từ việc phân tích sâu <strong>điểm mù dữ liệu và các trường hợp xung đột ngữ cảnh</strong>, nhóm chúng em đã xây dựng một <strong>hệ thống lai (Hybrid Architecture)</strong>:
+            <br>
+            1. Can thiệp vào hàm mục tiêu với <strong>Focal Loss</strong> để giải quyết triệt để sự mất cân bằng dữ liệu;
+            <br>
+            2. Áp dụng <strong>cơ chế đồng thuận đa mô hình (Consensus-based Stacking)</strong> để bù trừ điểm yếu giữa nhận diện từ khóa trực tiếp và hiểu ngữ cảnh sâu;
+            <br>
+            3. Dung hợp thêm các <strong>đặc trưng ngữ dụng về đối tượng và ý đồ</strong> nhằm phân xử chính xác ranh giới mong manh giữa ngôn từ thô tục và thù ghét có chủ đích.
+            <br><br>
+            Kết quả từ nghiên cứu triệt tiêu (Ablation Study) đã chứng minh rõ ràng đóng góp của từng thành phần vào sự tăng trưởng hiệu năng toàn diện của hệ thống."
+        </div>
+
+        <div style="margin-top: 40px; text-align: center; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border); padding-top: 20px;">
+            Tài liệu được tổng hợp & định dạng cho mục đích nghiên cứu học thuật và báo cáo khóa luận tốt nghiệp.
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

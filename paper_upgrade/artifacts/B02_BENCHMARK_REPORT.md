@@ -1,3 +1,9 @@
+---
+title: B02_BENCHMARK_REPORT
+type: note
+permalink: rivf-engagement-benchmark/paper-upgrade/artifacts/b02-benchmark-report
+---
+
 # Confirmatory Benchmark & Clustered Statistical Contrasts Report (TASK_B02)
 
 **Execution Runtime:** `119.1s`  

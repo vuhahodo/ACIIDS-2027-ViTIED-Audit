@@ -1,3 +1,9 @@
+---
+title: A_survey_on_predicting_the_popularity_of_web_content
+type: note
+permalink: rivf-engagement-benchmark/reference/a-survey-on-predicting-the-popularity-of-web-content
+---
+
 # A survey on predicting the popularity of web content
 
 **Tatar et al. Journal of Internet Services and Applications 2014, 5:8**

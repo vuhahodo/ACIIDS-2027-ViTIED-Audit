@@ -1,3 +1,9 @@
+---
+title: B08_LATEX_BUILD_AUDIT
+type: note
+permalink: rivf-engagement-benchmark/paper-upgrade/artifacts/b08-latex-build-audit
+---
+
 # TASK_B08: Evidence-Locked LNCS Synchronization & Build Audit (R1 Re-Audit)
 
 **Task ID:** TASK_B08 (R1 Correction)  

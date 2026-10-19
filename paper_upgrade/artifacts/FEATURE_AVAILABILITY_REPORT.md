@@ -1,3 +1,9 @@
+---
+title: FEATURE_AVAILABILITY_REPORT
+type: note
+permalink: rivf-engagement-benchmark/paper-upgrade/artifacts/feature-availability-report
+---
+
 # Feature Availability and Quarantine Audit Report (TASK_P0.2-ORCH-R1)
 
 **Audit Timestamp (UTC):** `2026-09-30T04:27:20.605630+00:00`  

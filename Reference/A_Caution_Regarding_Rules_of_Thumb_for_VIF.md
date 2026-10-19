@@ -1,3 +1,9 @@
+---
+title: A_Caution_Regarding_Rules_of_Thumb_for_VIF
+type: note
+permalink: rivf-engagement-benchmark/reference/a-caution-regarding-rules-of-thumb-for-vif
+---
+
 # A Caution Regarding Rules of Thumb for Variance Inflation Factors
 
 **DOI 10.1007/s11135-006-9018-6**

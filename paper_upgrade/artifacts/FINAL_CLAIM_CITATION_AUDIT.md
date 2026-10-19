@@ -1,3 +1,9 @@
+---
+title: FINAL_CLAIM_CITATION_AUDIT
+type: note
+permalink: rivf-engagement-benchmark/paper-upgrade/artifacts/final-claim-citation-audit
+---
+
 # Final Claim and Citation Audit (Phase 3 Deliverable)
 
 **Target Manuscript:** `paper_upgrade/aciids_lncs_draft/main_lncs.tex` and `paper_upgrade/MANUSCRIPT_RECONSTRUCTED.md`  

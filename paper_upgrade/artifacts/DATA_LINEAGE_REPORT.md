@@ -1,3 +1,9 @@
+---
+title: DATA_LINEAGE_REPORT
+type: note
+permalink: rivf-engagement-benchmark/paper-upgrade/artifacts/data-lineage-report
+---
+
 # Authoritative Data Lineage and Artifact Inventory Report (TASK_P0.1-ORCH)
 
 **Audit Timestamp (UTC):** `2026-09-30T04:22:16.036644+00:00`  

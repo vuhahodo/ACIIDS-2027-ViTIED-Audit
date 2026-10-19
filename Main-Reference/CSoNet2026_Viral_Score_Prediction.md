@@ -1,3 +1,9 @@
+---
+title: CSoNet2026_Viral_Score_Prediction
+type: note
+permalink: rivf-engagement-benchmark/main-reference/cso-net2026-viral-score-prediction
+---
+
 # Predicting TikTok Viral Score from Public Video Snapshots: A Controlled Study of Metadata, Caption–Hashtag, and Creator Signals
 
 **Nga Le-Thi-Thu**<sup>1,*</sup> [ORCID: 0000-0003-3709-1076]  

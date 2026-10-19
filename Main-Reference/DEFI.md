@@ -1,3 +1,9 @@
+---
+title: DEFI
+type: note
+permalink: rivf-engagement-benchmark/main-reference/defi
+---
+
 **Explainable Attribution of Multimodal-Derived TikTok Video Features to
 Viral Engagement: A Robustness-Audited Analysis for Digital Commerce**
 

@@ -1,3 +1,9 @@
+---
+title: Popularity_Prediction_for_Social_Media_over_Arbitrary_Time_Horizons
+type: note
+permalink: rivf-engagement-benchmark/reference/popularity-prediction-for-social-media-over-arbitrary-time-horizons
+---
+
 Popularity Prediction for Social Media
 over Arbitrary Time Horizons
 Daniel Haimovich

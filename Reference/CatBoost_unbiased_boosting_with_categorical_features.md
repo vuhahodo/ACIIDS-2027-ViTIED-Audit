@@ -1,3 +1,9 @@
+---
+title: CatBoost_unbiased_boosting_with_categorical_features
+type: note
+permalink: rivf-engagement-benchmark/reference/cat-boost-unbiased-boosting-with-categorical-features
+---
+
 # CatBoost: unbiased boosting with categorical features
 
 **Liudmila Prokhorenkova¹˒², Gleb Gusev¹˒², Aleksandr Vorobev¹, Anna Veronika Dorogush¹, Andrey Gulin¹**

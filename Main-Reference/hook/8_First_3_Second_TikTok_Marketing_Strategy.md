@@ -1,3 +1,9 @@
+---
+title: 8_First_3_Second_TikTok_Marketing_Strategy
+type: note
+permalink: rivf-engagement-benchmark/main-reference/hook/8-first-3-second-tik-tok-marketing-strategy
+---
+
 # First "3 Second" Impression of Tiktok Marketing Strategy
 
 **Journal of Economics, Finance and Management Studies**

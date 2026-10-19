@@ -1,3 +1,9 @@
+---
+title: GEMINI_TASK_STATUS
+type: note
+permalink: rivf-engagement-benchmark/paper-upgrade/artifacts/gemini-task-status
+---
+
 # Gemini Task Status (Stage A + B)
 
 | Task | Codex status | Evidence | Notes |

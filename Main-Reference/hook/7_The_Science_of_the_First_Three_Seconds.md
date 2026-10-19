@@ -1,3 +1,9 @@
+---
+title: 7_The_Science_of_the_First_Three_Seconds
+type: note
+permalink: rivf-engagement-benchmark/main-reference/hook/7-the-science-of-the-first-three-seconds
+---
+
 # The Science of the First Three Seconds: An Empirical Analysis of Emotional Tone, Rhetorical Style, and Category Norms in Viral TikTok Hooks
 
 **Shruti Mishra**

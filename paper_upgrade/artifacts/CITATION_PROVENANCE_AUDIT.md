@@ -1,3 +1,9 @@
+---
+title: CITATION_PROVENANCE_AUDIT
+type: note
+permalink: rivf-engagement-benchmark/paper-upgrade/artifacts/citation-provenance-audit
+---
+
 # Citation Provenance and Quantitative-Claim Traceability Audit (TASK_PAPER-03)
 
 **Generated (UTC):** 2026-09-30T10:07:03.741430+00:00  

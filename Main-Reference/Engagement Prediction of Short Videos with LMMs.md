@@ -1,3 +1,9 @@
+---
+title: Engagement Prediction of Short Videos with LMMs
+type: note
+permalink: rivf-engagement-benchmark/main-reference/engagement-prediction-of-short-videos-with-lmms
+---
+
 # Engagement Prediction of Short Videos with Large Multimodal Models
 
 **Wei Sun¹\*, Linhan Cao²\*, Yuqin Cao², Weixia Zhang¹†, Wen Wen³, Kaiwei Zhang², Zijian Chen², Fangfang Lu⁴, Xiongkuo Min²†, Guangtao Zhai²†**

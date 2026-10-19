@@ -1,3 +1,9 @@
+---
+title: VQualA_2025_ISRGC-Q_Challenge_Paper
+type: note
+permalink: rivf-engagement-benchmark/reference/vqual-a-2025-isrgc-q-challenge-paper
+---
+
 # VQualA 2025 Challenge on Image Super-Resolution Generated Content Quality Assessment: Methods and Results
 
 **Authors:** Yixiao Li*, Xin Li*, Chris Wei Zhou*, Shuo Xing, Hadi Amirpour, Xiaoshuai Hao, Guanghui Yue, Baoquan Zhao, Weide Liu, Xiaoyuan Yang, Zhengzhong Tu, Xinyu Li, Chuanbiao Song, Chenqi Zhang, Jun Lan, Huijia Zhu, Weiqiang Wang, Xiaoyan Sun, Shishun Tian, Dongyang Yan, Weixia Zhang, Junlin Chen, Wei Sun, Zhihua Wang, Zhuohang Shi, Zhizun Luo, Hang Ouyang, Tianxin Xiao, Fan Yang, Zhaowang Wu, Kaixin Deng

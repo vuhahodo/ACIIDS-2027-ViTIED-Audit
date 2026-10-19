@@ -1,3 +1,9 @@
+---
+title: MVP_SMP_Challenge_2025
+type: note
+permalink: rivf-engagement-benchmark/reference/mvp-smp-challenge-2025
+---
+
 # MVP: Winning Solution to SMP Challenge 2025 Video Track
 
 **Liliang Ye, Yunyao Zhang, Yafeng Wu, Yi-Ping Phoebe Chen, Junqing Yu, Wei Yang, Zikai Song***

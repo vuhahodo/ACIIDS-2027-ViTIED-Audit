@@ -1,0 +1,2 @@
+estimand,delta_D_minus_B,ci95_low,ci95_high,bootstrap_se,n_boot,n_creators
+posthoc_prediction_centering,-0.0014929011016268229,-0.021690122643911403,0.017462375368342376,0.009994513158534824,10000,241

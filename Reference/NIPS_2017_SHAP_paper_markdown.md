@@ -1,3 +1,9 @@
+---
+title: NIPS_2017_SHAP_paper_markdown
+type: note
+permalink: rivf-engagement-benchmark/reference/nips-2017-shap-paper-markdown
+---
+
 # A Unified Approach to Interpreting Model Predictions
 
 **Authors:** Scott M. Lundberg, Su-In Lee  

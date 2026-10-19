@@ -6,7 +6,7 @@ __pycache__/
 *.tsv
 catboost_info/learn/events.out.tfevents
 
-# LaTeX auxiliary
+# LaTeX auxiliary & logs
 *.aux
 *.bbl
 *.blg
@@ -14,3 +14,9 @@ catboost_info/learn/events.out.tfevents
 *.fdb_latexmk
 *.synctex.gz
 *.out
+*.log
+*.xdv
+
+# Large reference PDFs
+DASA26_Submitted_Paper_INTERNAL_REFERENCE.pdf
+cach_viet_paper.pdf

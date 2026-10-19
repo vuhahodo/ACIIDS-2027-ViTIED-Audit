@@ -1,3 +1,9 @@
+---
+title: B03_EXPLAINABILITY_REPORT
+type: note
+permalink: rivf-engagement-benchmark/paper-upgrade/artifacts/b03-explainability-report
+---
+
 # Model Interpretability & TreeSHAP Explainability Report (TASK_B03)
 
 **Execution Runtime:** `8.0s`  

@@ -1,3 +1,9 @@
+---
+title: B05_R1_REPORT
+type: note
+permalink: rivf-engagement-benchmark/paper-upgrade/artifacts/b05-r1-report
+---
+
 # TASK_B05-R1: Contamination Sensitivity Report (Revised Protocol)
 
 **Task ID:** TASK_B05-R1  

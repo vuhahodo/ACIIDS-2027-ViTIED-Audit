@@ -1,0 +1,5 @@
+source_cohort,budget,mean_spearman,sd_spearman,mean_videos,mean_creators
+Initial training-data cohort,BUDGET_B,0.3678441688971982,0.02924808567410594,1155.2,71.4
+Initial training-data cohort,BUDGET_D,0.41131533815723376,0.03029983586172543,1155.2,71.4
+Streaming cohort,BUDGET_B,0.33792982175373226,0.05566857303903244,235.6,65.2
+Streaming cohort,BUDGET_D,0.394522948695489,0.05989292793153861,235.6,65.2

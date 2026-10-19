@@ -1,0 +1,147 @@
+---
+title: AGENTS
+type: note
+permalink: rivf-engagement-benchmark/agents
+---
+
+# AGENTS.md — RIVF Project Context & Architectural Guide
+
+## 1. Project Overview & Scope
+- **Repository Root:** `D:\HocTap\NCKH_2026\RIVF`
+- **Topic:** Auditable Information-Budget Benchmarking for TikTok Short-Video Engagement under Creator Cold-Start Constraints.
+- **Target Venue:** Springer LNCS format (ACIIDS / RIVF conference).
+- **Core Manuscript:** `paper_upgrade/aciids_lncs_draft/main_lncs.tex`
+- **Compiled Master PDF:** `paper_upgrade/TEAM_REVISION.pdf` (Round 7 build: 25 pages; see `paper_upgrade/artifacts/ROUND7_RESEARCH_AND_ACCEPTANCE_AUDIT.md`).
+- **Scientific Framing:** Auditable benchmark & negative-results paper on retrospective engagement velocity. NOT early virality forecasting; NOT causal claims.
+
+---
+
+## 2. Dataset & Information Budget Taxonomy
+- **Universe:** VN-ViTIED-Hook (7,046 videos across 358 creators).
+- **Evaluation Design:** Five repeated `GroupShuffleSplit` outer seeds (`42, 123, 456, 789, 1010`) with **0.0% creator overlap** between train (286 creators) and test (72 creators).
+- **Four Frozen Budgets:**
+  - **Budget A (6 feats):** Publication metadata (duration, post_hour, post_day, cyclic sine/cosine).
+  - **Budget B (26 feats):** Budget A + 10 caption + 10 hashtag TF-IDF/SVD components (fitted exclusively on train fold).
+  - **Budget C (20 feats):** Budget A + 14 machine-derived opening 5-second hook descriptors (Doubao-Seed 2.0 Mini).
+  - **Budget D (40 feats):** Comprehensive (Budget B + 14 hook descriptors).
+- **Strict Quarantine:** Scrape-time platform statistics (`music_nused`, follower counts, total likes) are strictly excluded from all budgets to prevent leakage.
+
+---
+
+## 3. Ground Truth Benchmarks & Primary Findings
+- **Primary Target:**
+  $$y_i = \ln\left(1 + \frac{\min(W_i,\, q_{99})}{\max(T_{\text{exist}, i},\, 1.0)}\right)$$
+  where $W_i = \text{views} + 3\text{likes} + 5\text{comments} + 7\text{shares} + 4\text{saves}$ (winsorized at train 99th percentile $q_{99} \approx 6{,}788{,}146$).
+  - *Views-Dominated Composite:* Views count is orders of magnitude larger than comments or shares; $W_i$ has $\rho = 0.9996$ with an unweighted sum. Heuristic weights do not alter rank metrics.
+  - *CatBoost Budget D vs. B:* $\Delta\rho = +0.0466$ (95% CI $[+0.0233, +0.0697]$; within-target 12-test Holm $p_{\text{adj}} = 0.0036$; broader 36-test sensitivity-family $p_{\text{adj}} = 0.0108$).
+  - *Random Forest Budget D vs. B:* $\Delta\rho = +0.0378$ (95% CI $[+0.0124, +0.0628]$, Holm $p_{\text{adj}} = 0.0473$).
+  - *Standardized Ridge (scaled + creator-grouped alpha tuning):* $\Delta\rho = -0.0008$ (95% CI $[-0.0249, +0.0228]$, Holm $p_{\text{adj}} = 1.0000$).
+- **Top-Decile Divergence (NDCG@Top-10%):**
+  CatBoost NDCG falls from $0.7323$ (Budget B) to $0.7091$ (Budget D); Ridge falls from $0.7155$ to $0.6974$. Global ranking improvements do not transfer to top-decile retrieval.
+- **PCA Alternative Target Sensitivity (Eq. 3):**
+  $$y_i^{\text{PCA}} = s_i - \ln\left(\max(T_{\text{exist}, i},\, 1.0)\right)$$
+  - High agreement with primary target: Pearson $r = 0.8494$, Spearman $\rho = 0.8498$.
+  - **No contrast survives the within-target Holm adjustment:** CatBoost D-B $\Delta\rho = +0.0305$ ($p_{\text{adj}} = 0.2340$); Random Forest D-B $\Delta\rho = +0.0240$ ($p_{\text{adj}} = 0.7754$); Ridge D-B $\Delta\rho = +0.0046$ ($p_{\text{adj}} = 1.0000$). This indicates target sensitivity; it does not establish absence of a gain (Table 3 in LaTeX).
+
+---
+
+## 4. Key Reviewer Controls & Diagnostics
+- **Permuted Hook Negative Control (50 evaluations: 5 seeds $\times$ 10 perms):**
+  - Ridge noise delta: $-0.0051 \pm 0.0047$.
+  - Random Forest noise delta: $+0.0004 \pm 0.0038$ (nearly 100% of RF gain $+0.0378$ is genuine content signal).
+  - CatBoost noise delta: $+0.0055 \pm 0.0064$ (aligned $+0.0466$, net content contrast $+0.0411$).
+- **Age Predictability Audit (`AGE_PREDICTABILITY_AUDIT.csv`):**
+  Predicting $\ln(T_{\text{exist}})$ yields $\rho = 0.0256$ (A), $0.1152$ (B), $0.1225$ (D) for Ridge; CatBoost Budget D $\rho = 0.1775$ ($R^2 < 0.03$, increment $+0.011$ over text). This diagnostic finds weak age predictability from the descriptors; it does not rule out other confounding.
+- **Creator Overlap Optimism Diagnostic:**
+  Video-random 5-fold CV yields CatBoost $\rho = 0.5963$ vs. creator-disjoint $\rho = 0.4108$ ($+0.1854$ absolute gap, $45.1\%$ relative optimism when creator overlap is permitted).
+
+---
+
+## 5. Build, Execution & Memory Integration
+- **Build Master PDF:**
+  ```cmd
+  cmd.exe /c "paper_upgrade\build_and_sync_pdf.bat"
+  ```
+  Runs bundled Tectonic compiler in 2 deterministic passes, synchronizes to `paper_upgrade/TEAM_REVISION.pdf`.
+- **GitNexus Index:** Initialized via `npx gitnexus analyze`, provides code graph and symbol references.
+- **Serena Memory:** Activated on `RIVF` project (`session_id: ef1f7d68`), memory `benchmark_state` holds complete quantitative state.
+- **CDP Bridge:** Port 9222 (`paper_upgrade/CDP_CONNECTION_STATUS.md`).
+
+---
+
+## 6. Latest Cross-Session Handoff (Reviewer Round 5; 2026-10-18)
+
+This section supersedes older numbers/interpretations above wherever they conflict. The complete report is `paper_upgrade/artifacts/ROUND5_REVIEW_RESOLUTION.md`.
+
+- **Current framing:** pooled cross-creator ranking association; the incremental within-creator signal remains unresolved. Do not describe the result as a demonstrated video-level causal/content effect.
+- **Within-creator control:** CatBoost creator-centered pooled D--B Spearman delta `-0.001493`, creator-cluster bootstrap 95% CI `[-0.020159, +0.017320]` (2,000 resamples; 241 creators). This differs from averaging per-creator correlations. Among creators with >=10 held-out videos, descriptive mean rho is B `0.1017`, D `0.1062` (about 67 creators/seed).
+- **Within-creator feature-row permutation:** permute complete descriptor rows among videos of the same creator separately inside train and test partitions. CatBoost pooled D--B `+0.0285` (5-seed SD `0.0090`, range `[+0.0178,+0.0426]`); aligned `+0.0466`; difference `+0.0181` (SD `0.0104`). Five seed summaries are descriptive, not 50 independent evaluations.
+- **Coarse domain control:** with six topic indicators, CatBoost B+domain rho `0.4262` (SD `0.0414`), D+domain `0.4549` (SD `0.0339`), paired D--B `+0.0287` (SD `0.0125`, range `[+0.0068,+0.0377]`). Exploratory; not full creator/domain adjustment.
+- **Same-K overlap diagnostic:** video-random KFold(5) CatBoost D rho `0.5963` (SD `0.0146`) vs creator-grouped GroupKFold(5) `0.4278` (SD `0.0508`); difference `+0.1684`, 39.4% relative to grouped mean. Call this a cross-protocol optimism diagnostic, not a causal leakage estimate.
+- **Tail retrieval:** paired creator-cluster bootstrap D--B intervals for NDCG@Top-10% and P@Top-10% include zero for Ridge, Random Forest, and CatBoost; say “no evidence of improvement,” not “proven no improvement.” Exact intervals are in the Round 5 report.
+- **Multiplicity/target sensitivity:** primary CatBoost D--B Holm-adjusted p across the 36-test sensitivity family is `0.0108`; Random Forest `0.1505`; PCA CatBoost `0.5654`; view-excluded CatBoost `0.4830`. Keep these distinct from within-target 12-test adjusted values in the manuscript.
+- **Cohort robustness:** CatBoost D--B initial `+0.0435`, streaming `+0.0566`; reported intervals are t intervals over five paired seed differences, not creator-cluster intervals. Median age differs (`543.4 h` vs `990.4 h`).
+- **Unfinished / author decisions:** no engagement-rate or log-views reruns, spline-Ridge, richer campaign/domain adjustment, or separate human validation of automated descriptors. Age-residualized target D--B contrasts have seed SD only, no creator-bootstrap CI/raw p. Authors must establish ethics/data-governance status and confirm double-blind requirements; do not invent these statements.
+- **Build:** run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File paper_upgrade/build_and_sync_pdf.ps1` or `cmd.exe /c "paper_upgrade\\build_and_sync_pdf.bat"`; latest synced artifact is `paper_upgrade/TEAM_REVISION.pdf` (24 pages).
+- **Persistence note:** GitNexus MCP repo `RIVF` is indexed at `D:\HocTap\NCKH_2026\RIVF` (2,697 nodes, 3,177 edges, 117 communities, 27 processes; indexed 2026-10-18). Read `gitnexus://repo/RIVF/context` first in a new session. Serena/basic-memory tools were not available in the 2026-10-18 Codex session; this file is the verified workspace handoff, not a claim that Serena was updated.
+
+## 7. Round 6 continuation
+
+Round 6 reviewer response and manuscript pass are complete. Read `paper_upgrade/artifacts/ROUND6_HANDOFF.md` for exact current status, creator-centered/refit and age-residual bootstrap results, top-tail audit, Round 6 PDF build, and author/venue questions that must not be guessed before submission.
+
+## 8. Round 7 research and submission audit (2026-10-19)
+
+Read `paper_upgrade/artifacts/ROUND7_RESEARCH_AND_ACCEPTANCE_AUDIT.md` before using the manuscript. It records a critical duration provenance issue (3,621 zero-coded durations; no positive duration below five seconds), target construct limitations, prior-paper applicability, split advice, validation still requiring author access to media, and ACIIDS 2027 page guidance. The current synced PDF has **25 pages**. A paired creator bootstrap comparing CatBoost D--B gains for log views and interactions/views is saved at `paper_upgrade/artifacts/ROUND7_BETWEEN_TARGET_GAIN_BOOTSTRAP.csv`; its gain-difference CI spans zero. Do not infer that the reach gain is statistically larger. The TeX source before table compaction is preserved at `paper_upgrade/artifacts/main_lncs_full_before_compaction_2026-10-19.tex`.
+
+## 9. ACIIDS submission draft (2026-10-19)
+
+The concise submission version is `paper_upgrade/aciids_lncs_draft/submission_lncs.tex` with upload copy `paper_upgrade/ACIIDS_FINAL_FOR_SUBMISSION.pdf`. The DASA-inspired writing revision is 14 pages and supersedes the earlier 12/13-page builds described in `paper_upgrade/artifacts/ACIIDS_SUBMISSION_HANDOFF.md`. It gives RQ1/RQ2 explicitly, defines A--D in a feature-set table, and aligns Results with those questions. `paper_upgrade/TEAM_REVISION.pdf` remains the 25-page research master. Human descriptor labeling is explicitly deferred and its absence disclosed as a limitation.
+
+## 10. Round 8 source-panel and duration repair audit (2026-10-19)
+
+Read `paper_upgrade/artifacts/ROUND8_SOURCE_PANEL_AND_REPAIR.md` before new analysis or manuscript edits. Public ViTIED source snapshots exist for all 7,046 selected videos. Of 3,621 selected zero-coded durations, 919 have a positive duration at another scrape. Repairing those 919 values in a post-hoc refit changes CatBoost D--B from `+0.0466` to `+0.0285`; paired creator-bootstrap change `-0.0181`, CI `[-0.0358,-0.0011]`. A later scrape-to-scrape view-growth outcome gives D--B `+0.0184`, CI `[+0.0037,+0.0335]`; the near-48-hour subset remains unresolved. These analyses are outside the 12/36-test families and do not establish a fixed post-publication horizon. Retained descriptor JSON reproduces stored features but does not validate accuracy. Human labels, exact LLM settings, and the meaning of remaining zero durations are unresolved. Academic reuse of the published ViTIED CSVs is documented; do not invent claims about the authors' own approval or unrestricted release of derived media/JSON.
+
+<!-- gitnexus:start -->
+# GitNexus — Code Intelligence
+
+This project is indexed by GitNexus as **RIVF** (2697 symbols, 3177 relationships, 27 execution flows). Use the GitNexus MCP tools to understand code, assess impact, and navigate safely.
+
+> Index stale? Run `node .gitnexus/run.cjs analyze` from the project root — it auto-selects an available runner. No `.gitnexus/run.cjs` yet? `npx gitnexus analyze` (npm 11 crash → `npm i -g gitnexus`; #1939).
+
+## Always Do
+
+- **MUST run impact analysis before editing any symbol.** Before modifying a function, class, or method, run `impact({target: "symbolName", direction: "upstream"})` and report the blast radius (direct callers, affected processes, risk level) to the user.
+- **MUST run `detect_changes()` before committing** to verify your changes only affect expected symbols and execution flows. For regression review, compare against the default branch: `detect_changes({scope: "compare", base_ref: "main"})`.
+- **MUST warn the user** if impact analysis returns HIGH or CRITICAL risk before proceeding with edits.
+- When exploring unfamiliar code, use `query({search_query: "concept"})` to find execution flows instead of grepping. It returns process-grouped results ranked by relevance.
+- When you need full context on a specific symbol — callers, callees, which execution flows it participates in — use `context({name: "symbolName"})`.
+- For security review, `explain({target: "fileOrSymbol"})` lists taint findings (source→sink flows; needs `analyze --pdg`).
+
+## Never Do
+
+- NEVER edit a function, class, or method without first running `impact` on it.
+- NEVER ignore HIGH or CRITICAL risk warnings from impact analysis.
+- NEVER rename symbols with find-and-replace — use `rename` which understands the call graph.
+- NEVER commit changes without running `detect_changes()` to check affected scope.
+
+## Resources
+
+| Resource | Use for |
+|----------|---------|
+| `gitnexus://repo/RIVF/context` | Codebase overview, check index freshness |
+| `gitnexus://repo/RIVF/clusters` | All functional areas |
+| `gitnexus://repo/RIVF/processes` | All execution flows |
+| `gitnexus://repo/RIVF/process/{name}` | Step-by-step execution trace |
+
+## CLI
+
+| Task | Read this skill file |
+|------|---------------------|
+| Understand architecture / "How does X work?" | `.claude/skills/gitnexus/gitnexus-exploring/SKILL.md` |
+| Blast radius / "What breaks if I change X?" | `.claude/skills/gitnexus/gitnexus-impact-analysis/SKILL.md` |
+| Trace bugs / "Why is X failing?" | `.claude/skills/gitnexus/gitnexus-debugging/SKILL.md` |
+| Rename / extract / split / refactor | `.claude/skills/gitnexus/gitnexus-refactoring/SKILL.md` |
+| Tools, resources, schema reference | `.claude/skills/gitnexus/gitnexus-guide/SKILL.md` |
+| Index, status, clean, wiki CLI commands | `.claude/skills/gitnexus/gitnexus-cli/SKILL.md` |
+
+<!-- gitnexus:end -->

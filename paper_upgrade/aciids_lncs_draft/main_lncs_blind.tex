@@ -1,7 +1,7 @@
 % Springer LNCS ACIIDS Conference Paper Draft
 % Fully synchronized with accepted MANUSCRIPT_RECONSTRUCTED.md
 % Strictly preserves audited quantitative results, limitations, and non-causal claims.
-\documentclass[runningheads]{llncs}
+\documentclass[runningheads,a4paper]{llncs}
 
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{cite}
@@ -14,6 +14,10 @@
 \usepackage{url}
 \def\UrlBreaks{\do\/\do\-\do\_}
 \usepackage{microtype}
+% Force physical A4 page dimensions (210 x 297 mm).
+% llncs.cls does not set \paperwidth/\paperheight; without this,
+% Tectonic/pdfTeX defaults to US Letter (612 x 792 pt).
+\usepackage[a4paper,pass]{geometry}
 
 % Enable line-breaking at underscores in monospaced and general text
 \renewcommand{\_}{\textunderscore\allowbreak}

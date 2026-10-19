@@ -1,3 +1,9 @@
+---
+title: Popularity_Prediction_Hawkes
+type: note
+permalink: rivf-engagement-benchmark/reference/popularity-prediction-hawkes
+---
+
 # Popularity Prediction for Social Media over Arbitrary Time Horizons
 
 **Daniel Haimovich** — Core Data Science, Meta Platforms — danielha@fb.com

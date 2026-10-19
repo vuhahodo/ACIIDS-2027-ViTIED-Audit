@@ -1,3 +1,9 @@
+---
+title: 6_Decoding_the_Hook
+type: note
+permalink: rivf-engagement-benchmark/main-reference/hook/6-decoding-the-hook
+---
+
 # Decoding the Hook: A Multimodal LLM Framework for Analyzing the Hooking Period of Video Ads
 
 **Kunpeng Zhang** — kpzhang@umd.edu — University of Maryland, College Park, College Park, Maryland, USA

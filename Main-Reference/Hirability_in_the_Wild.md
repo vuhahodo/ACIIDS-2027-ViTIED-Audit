@@ -1,3 +1,9 @@
+---
+title: Hirability_in_the_Wild
+type: note
+permalink: rivf-engagement-benchmark/main-reference/hirability-in-the-wild
+---
+
 # Hirability in the Wild: Analysis of Online Conversational Video Resumes
 
 **Laurent Son Nguyen and Daniel Gatica-Perez**

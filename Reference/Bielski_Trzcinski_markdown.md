@@ -1,3 +1,9 @@
+---
+title: Bielski_Trzcinski_markdown
+type: note
+permalink: rivf-engagement-benchmark/reference/bielski-trzcinski-markdown
+---
+
 # Understanding Multimodal Popularity Prediction of Social Media Videos With Self-Attention
 
 **Authors:** Adam Bielski; Tomasz Trzciński

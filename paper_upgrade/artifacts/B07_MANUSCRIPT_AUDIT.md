@@ -1,3 +1,9 @@
+---
+title: B07_MANUSCRIPT_AUDIT
+type: note
+permalink: rivf-engagement-benchmark/paper-upgrade/artifacts/b07-manuscript-audit
+---
+
 # TASK_B07: Manuscript Evidence-Lock & Claim Traceability Audit
 
 **Task ID:** TASK_B07  

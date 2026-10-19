@@ -1,3 +1,9 @@
+---
+title: thumbnail_design_study
+type: note
+permalink: rivf-engagement-benchmark/main-reference/thumbnail-design-study
+---
+
 # A Study on Video Thumbnails Design Attributes and Their Influence to the Outcome of the Video
 
 **Tác giả:** Shi Dong¹,ᵃ,*

@@ -1,3 +1,9 @@
+---
+title: ACIIDS_DRAFT_STATUS
+type: note
+permalink: rivf-engagement-benchmark/paper-upgrade/aciids-lncs-draft/aciids-draft-status
+---
+
 # ACIIDS 2027 LNCS Draft Status
 
 Independent Springer LNCS conversion generated from the audited draft.

@@ -1,3 +1,9 @@
+---
+title: FINAL_SUBMISSION_CHECKLIST
+type: note
+permalink: rivf-engagement-benchmark/paper-upgrade/artifacts/final-submission-checklist
+---
+
 # Final Submission Readiness Checklist (Phase 6 Deliverable)
 
 **Target Manuscript:** `paper_upgrade/aciids_lncs_draft/main_lncs.tex`  

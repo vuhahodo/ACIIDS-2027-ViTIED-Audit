@@ -1,3 +1,9 @@
+---
+title: DATASET_RECONCILIATION_REPORT
+type: note
+permalink: rivf-engagement-benchmark/paper-upgrade/artifacts/dataset-reconciliation-report
+---
+
 # Dataset Reconciliation and Information Budget Governance Report (TASK_A02)
 
 **Audit Timestamp (UTC):** `2026-09-30T02:58:32.270860+00:00`  

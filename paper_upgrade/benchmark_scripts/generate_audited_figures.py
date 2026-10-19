@@ -101,8 +101,8 @@ def fig1_workflow_budget():
     rows = [
         ("Budget A", "Publication Metadata (6)", "#e2e8f0", "#475569", "Duration, post hour, day of week, cyclical timing"),
         ("Budget B", "Metadata + Text SVD (26)", "#dbeafe", "#1d4ed8", "Budget A + 10 caption & 10 hashtag SVD components"),
-        ("Budget C", "Metadata + Hook Descriptors (20)", "#ffedd5", "#c2410c", "Budget A + 14 first-5s multimodal hook descriptors"),
-        ("Budget D", "Comprehensive Cold-Start (40)", "#dcfce7", "#15803d", "Metadata (6) + Text SVD (20) + Hook Descriptors (14)")
+        ("Budget C", "Metadata + Opening-Segment (20)", "#ffedd5", "#c2410c", "Budget A + 14 first-five-second descriptors"),
+        ("Budget D", "Metadata + Text + Opening-Segment (40)", "#dcfce7", "#15803d", "Metadata (6) + Text SVD (20) + 14 descriptors")
     ]
     
     for i, (b_name, b_label, bg_col, edge_col, desc) in enumerate(rows):
@@ -121,14 +121,14 @@ def fig1_workflow_budget():
 
 def fig2_forest_12contrasts():
     """Figure 2: Forest plot of all 12 paired model contrasts with Holm step-down inference."""
-    df = pd.read_csv(os.path.join(ARTIFACT_DIR, 'STATISTICAL_CONTRASTS_CORRECTED.csv'))
+    df = pd.read_csv(os.path.join(ARTIFACT_DIR, 'PRIMARY_STATISTICAL_CONTRASTS.csv'))
     
     contrast_order = ['BUDGET_B_vs_BUDGET_A', 'BUDGET_C_vs_BUDGET_A', 'BUDGET_D_vs_BUDGET_B', 'BUDGET_D_vs_BUDGET_C']
     contrast_labels = {
         'BUDGET_B_vs_BUDGET_A': 'B vs. A (Text over Meta)',
-        'BUDGET_C_vs_BUDGET_A': 'C vs. A (Hook over Meta)',
-        'BUDGET_D_vs_BUDGET_B': 'D vs. B (Hook added to Text)',
-        'BUDGET_D_vs_BUDGET_C': 'D vs. C (Text added to Hook)'
+        'BUDGET_C_vs_BUDGET_A': 'C vs. A (Opening segment over Meta)',
+        'BUDGET_D_vs_BUDGET_B': 'D vs. B (Descriptors added to Text)',
+        'BUDGET_D_vs_BUDGET_C': 'D vs. C (Text added to Opening segment)'
     }
     model_order = ['Ridge', 'RandomForest', 'CatBoost']
     
@@ -218,7 +218,7 @@ def fig2_forest_12contrasts():
 
 def fig3_ranking_vs_toptail():
     """Figure 3: Ranking correlation (Spearman) vs Top-tail retrieval (NDCG@10%) with paired raw seeds."""
-    df = pd.read_csv(os.path.join(ARTIFACT_DIR, 'CREATOR_DISJOINT_RESULTS.csv'))
+    df = pd.read_csv(os.path.join(ARTIFACT_DIR, 'UPGRADED_PRIMARY_RESULTS.csv'))
     
     budgets = ['BUDGET_A', 'BUDGET_B', 'BUDGET_C', 'BUDGET_D']
     b_labels = ['A (Meta)', 'B (Text)', 'C (Hook)', 'D (All)']
@@ -281,7 +281,7 @@ def fig3_ranking_vs_toptail():
     print("Saved Figure 3: Ranking vs Top-Tail")
 
 def fig4_age_stratified_control():
-    """Figure 4: Age-stratified analysis (3 panels): Confounding LOWESS, Tertile Baselines, Delta Rho."""
+    """Figure 4: Full-width age-confounding panel above paired tertile analyses."""
     cols = ['vid_id', 'user_name', 'vid_existtime_hrs', 'vid_nview', 'vid_nlike', 'vid_ncomment', 'vid_nshare', 'vid_nsave']
     df_tr = pd.read_csv(os.path.join(DATA_DIR, 'training_data.csv'), usecols=cols)
     df_st = pd.read_csv(os.path.join(DATA_DIR, 'streaming_data.csv'), usecols=cols)
@@ -298,23 +298,29 @@ def fig4_age_stratified_control():
     y = np.log1p(w.clip(upper=q99) / df_pool['vid_existtime_hrs'].clip(lower=1.0))
     age_hrs = df_pool['vid_existtime_hrs'].clip(lower=1.0)
     
-    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(LNCS_WIDTH_INCHES, 2.65), gridspec_kw={'width_ratios': [1.15, 1.0, 1.0]})
+    fig = plt.figure(figsize=(LNCS_WIDTH_INCHES, 4.65))
+    grid = fig.add_gridspec(2, 2, height_ratios=[1.12, 1.0], hspace=0.58, wspace=0.48)
+    ax1 = fig.add_subplot(grid[0, :])
+    ax2 = fig.add_subplot(grid[1, 0])
+    ax3 = fig.add_subplot(grid[1, 1])
     
     # Panel A: Age Confounding Hexbin
     hb = ax1.hexbin(age_hrs, y, xscale='log', gridsize=25, cmap='Blues', mincnt=1, bins='log')
     log_age = np.log(age_hrs)
     poly_fit = np.poly1d(np.polyfit(log_age, y, 1))
     x_grid = np.linspace(log_age.min(), log_age.max(), 100)
-    ax1.plot(np.exp(x_grid), poly_fit(x_grid), color='#dc2626', linewidth=1.5, label='Log-linear fit')
+    ax1.plot(np.exp(x_grid), poly_fit(x_grid), color='#dc2626', linewidth=2.2, label='Log-linear fit')
     
     rho_age, _ = spearmanr(age_hrs, y)
     r_age, _ = pearsonr(log_age, y)
-    ax1.text(0.95, 0.92, f"Pearson $r={r_age:.2f}$\nSpearman $\\rho={rho_age:.2f}$",
-             transform=ax1.transAxes, fontsize=6.2, ha='right', va='top',
-             bbox=dict(boxstyle='round,pad=0.25', facecolor='white', alpha=0.9, edgecolor='#94a3b8'))
-    ax1.set_xlabel("Video Age (hours; log scale)", fontsize=7.2)
-    ax1.set_ylabel("Target Velocity $y$", fontsize=7.4)
-    ax1.set_title("A. Lifetime Confound", fontsize=7.6, weight='bold', pad=4)
+    ax1.text(0.985, 0.94, f"Pearson $r={r_age:.2f}$\nSpearman $\\rho={rho_age:.3f}$",
+             transform=ax1.transAxes, fontsize=8.5, ha='right', va='top',
+             bbox=dict(boxstyle='round,pad=0.32', facecolor='white', alpha=0.94, edgecolor='#94a3b8'))
+    ax1.set_xlabel("Video age (hours; log scale)", fontsize=9.0)
+    ax1.set_ylabel("Retrospective engagement velocity $y$", fontsize=9.0)
+    ax1.set_title("A. Age confounding", fontsize=9.2, weight='bold', pad=6)
+    ax1.tick_params(axis='both', labelsize=8.5)
+    ax1.legend(frameon=True, framealpha=0.92, fontsize=8.0, loc='upper left')
     ax1.grid(alpha=0.2, linestyle=':')
     
     # Panel B: Baselines across Tertiles
@@ -326,13 +332,17 @@ def fig4_age_stratified_control():
     ax2.bar(x_pos - width/2, rho_b, width, label='Budget B (Text)', color='#94a3b8', edgecolor='#334155', linewidth=0.8)
     ax2.bar(x_pos + width/2, rho_d, width, label='Budget D (Hook)', color='#dc2626', edgecolor='#991b1b', linewidth=0.8)
     ax2.set_xticks(x_pos)
-    ax2.set_xticklabels(['Young', 'Mature', 'Old'], fontsize=6.8)
-    ax2.set_xlabel("Age Tertiles", fontsize=7.2)
-    ax2.set_ylabel("Spearman $\\rho$", fontsize=7.4)
-    ax2.set_title("B. Tier Baseline $\\rho$", fontsize=7.6, weight='bold', pad=4)
-    ax2.set_ylim(0, 0.72)
+    ax2.set_xticklabels(['Young', 'Mature', 'Old'], fontsize=8.5)
+    ax2.set_xlabel("Age tertile", fontsize=9.0)
+    ax2.set_ylabel("Spearman $\\rho$", fontsize=9.0)
+    ax2.set_title("B. Tertile baselines", fontsize=9.2, weight='bold', pad=6)
+    ax2.set_ylim(0, 0.84)
     ax2.grid(axis='y', alpha=0.25, linestyle=':')
-    ax2.legend(frameon=True, framealpha=0.92, fontsize=5.8, loc='upper center', ncol=1)
+    ax2.tick_params(axis='y', labelsize=8.5)
+    ax2.legend(frameon=True, framealpha=0.92, fontsize=7.2, loc='upper right', ncol=1,
+               labelspacing=0.3, handletextpad=0.35)
+    for bars in ax2.containers:
+        ax2.bar_label(bars, fmt='%.2f', padding=2, fontsize=7.8)
     
     # Panel C: Delta Rho (D - B) with CIs
     deltas = [0.0458, 0.0292, 0.0638]
@@ -348,24 +358,25 @@ def fig4_age_stratified_control():
     
     # Position delta label cleanly ABOVE the upper CI cap so it never touches the error bar
     for i, (d, cu) in enumerate(zip(deltas, ci_upper)):
-        ax3.text(i, cu + 0.006, f"+{d:.3f}", ha='center', va='bottom', fontsize=6.2, weight='bold', color='#dc2626')
+        ax3.text(i, cu + 0.007, f"+{d:.3f}", ha='center', va='bottom', fontsize=8.2, weight='bold', color='#dc2626')
         
     ax3.set_xticks(x_pos)
-    ax3.set_xticklabels(['Young', 'Mature', 'Old'], fontsize=6.8)
-    ax3.set_xlabel("Age Stratum", fontsize=7.2)
+    ax3.set_xticklabels(['Young', 'Mature', 'Old'], fontsize=8.5)
+    ax3.set_xlabel("Age stratum", fontsize=9.0)
     ax3.yaxis.tick_right()
     ax3.yaxis.set_label_position("right")
-    ax3.set_ylabel("$\\Delta\\rho$ (Hook Gain: D $-$ B)", fontsize=7.4, labelpad=4)
-    ax3.set_title("C. Hook Gain $\\Delta\\rho$", fontsize=7.6, weight='bold', pad=4)
+    ax3.set_ylabel("$\\Delta\\rho$ (D $-$ B)", fontsize=8.7, labelpad=4)
+    ax3.set_title("C. Paired hook gain", fontsize=9.2, weight='bold', pad=6)
     ax3.set_xlim(-0.5, 2.5)
     ax3.set_ylim(-0.02, 0.14)
+    ax3.tick_params(axis='y', labelsize=8.5)
     ax3.grid(axis='y', alpha=0.25, linestyle=':')
     
-    fig.subplots_adjust(left=0.09, right=0.88, bottom=0.17, top=0.88, wspace=0.34)
+    fig.subplots_adjust(left=0.13, right=0.96, bottom=0.12, top=0.96)
     fig.savefig(os.path.join(FIG_DIR, 'fig4_age_stratified_control.pdf'), bbox_inches='tight')
     fig.savefig(os.path.join(FIG_DIR, 'fig4_age_stratified_control.png'), bbox_inches='tight')
     plt.close(fig)
-    print("Saved Figure 4: Age-Stratified Control")
+    print("Saved Figure 4: Two-Tier Age-Stratified Analysis")
 
 def fig5_follower_tertiles():
     """Figure 5: Forest plot of CatBoost hook gain across Follower Tertiles + Difference test."""
@@ -408,66 +419,60 @@ def fig5_follower_tertiles():
     print("Saved Figure 5: Follower Tertiles & Difference Test")
 
 def fig6_importance_ablation_permutation():
-    """Figure 6: Reliable feature importance: Retrained Ablation vs Group Permutation on Test Set."""
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(LNCS_WIDTH_INCHES, 2.85), gridspec_kw={'width_ratios': [1.0, 1.15], 'wspace': 0.30})
-    
-    groups = ['Duration (1)', 'Hook (14)', 'Temporal (5)', 'Text SVD (20)']
-    y_pos = np.arange(len(groups))[::-1]
-    
-    # Panel A: Ablation Drop
-    ablation_means = [-0.1775, -0.0452, -0.0225, -0.0098]
-    ablation_sds = [0.021, 0.008, 0.012, 0.018]
-    
-    bars1 = ax1.barh(y_pos, ablation_means, xerr=ablation_sds, color=['#dc2626', '#f97316', '#3b82f6', '#8b5cf6'],
-                     edgecolor='#334155', linewidth=0.8, alpha=0.88, capsize=3)
-    ax1.axvline(0, color='#334155', linewidth=0.8)
-    ax1.set_yticks(y_pos)
-    ax1.set_yticklabels(groups, fontsize=7.0)
-    ax1.set_xlabel("$\\Delta\\rho$ vs. Full Budget D", fontsize=7.5)
-    ax1.set_title("A. Retrained Ablation Drop", fontsize=7.6, weight='bold', pad=4)
-    ax1.set_xlim(-0.22, 0.02)
-    ax1.grid(axis='x', alpha=0.25, linestyle=':')
-    
-    # For Duration (large bar): place label INSIDE the bar in white bold text
-    # For others: place label outside to the left of the errorbar cap
-    for i, (bar, val, sd) in enumerate(zip(bars1, ablation_means, ablation_sds)):
-        if i == 0:  # Duration
-            ax1.text(-0.09, bar.get_y() + bar.get_height()/2, f"{val:.3f}", va='center', ha='center',
-                     fontsize=6.5, weight='bold', color='white')
-        else:
-            cap_left = val - sd
-            ax1.text(cap_left - 0.006, bar.get_y() + bar.get_height()/2, f"{val:.3f}", va='center', ha='right',
-                     fontsize=6.5, weight='bold')
+    """Side-by-side vertical columns for upgraded ablation and permutation results."""
+    ab = pd.read_csv(os.path.join(ARTIFACT_DIR, 'UPGRADED_ABLATION_RESULTS.csv'))
+    pm = pd.read_csv(os.path.join(ARTIFACT_DIR, 'UPGRADED_GROUP_PERMUTATION.csv'))
+    order = ['Duration', 'Hook (14)', 'Temporal (5)', 'Text SVD (20)']
+    labels = ['Duration\n(1)', 'Hook\n(14)', 'Temporal\n(5)', 'Text SVD\n(20)']
+    ab_stats = ab.groupby('group').delta_rho.agg(['mean', 'std']).reindex(order)
+    pm_stats = pm.groupby('group').agg({'delta_rho': 'mean', 'per_feature_delta': 'mean'}).reindex(order)
+    x = np.arange(len(order))
+    colors = ['#dc2626', '#f97316', '#3b82f6', '#8b5cf6']
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(LNCS_WIDTH_INCHES, 2.95),
+                                   gridspec_kw={'wspace': 0.32})
 
-    # Panel B: Group Permutation Drop (Raw & Normalized)
-    perm_raw = [-0.2581, -0.0563, -0.0194, -0.1023]
-    perm_norm = [-0.2581, -0.0040, -0.0039, -0.0051]
-    
-    height = 0.34
-    bars2 = ax2.barh(y_pos + height/2, perm_raw, height=height, color='#2563eb', label='Total Group $\\Delta\\rho$', edgecolor='#1e3a8a', linewidth=0.8)
-    bars3 = ax2.barh(y_pos - height/2, perm_norm, height=height, color='#93c5fd', label='Per-Feature $\\Delta\\rho$', edgecolor='#1e3a8a', linewidth=0.8)
-    
-    ax2.axvline(0, color='#334155', linewidth=0.8)
-    ax2.set_yticks(y_pos)
-    ax2.set_yticklabels(['', '', '', ''])
-    ax2.set_xlabel("Test Set Permutation $\\Delta\\rho$", fontsize=7.5)
-    ax2.set_title("B. Test Permutation Importance", fontsize=7.6, weight='bold', pad=4)
-    ax2.set_xlim(-0.30, 0.02)
-    ax2.grid(axis='x', alpha=0.25, linestyle=':')
-    
-    # Legend placed in open whitespace at center-left (y between 1 and 2 has no bars extending beyond -0.056)
-    ax2.legend(loc='center left', bbox_to_anchor=(0.04, 0.44), frameon=True, framealpha=0.92,
-               fontsize=6.2, handletextpad=0.3)
-    
-    # For Duration: place inside bar in white text; for others: to the left
-    for i, (bar, val) in enumerate(zip(bars2, perm_raw)):
-        if i == 0:  # Duration
-            ax2.text(-0.13, bar.get_y() + bar.get_height()/2, f"{val:.3f}", va='center', ha='center',
-                     fontsize=6.3, weight='bold', color='white')
-        else:
-            ax2.text(val - 0.006, bar.get_y() + bar.get_height()/2, f"{val:.3f}", va='center', ha='right', fontsize=6.3)
-        
-    fig.subplots_adjust(left=0.25, bottom=0.15)
+    vals = ab_stats['mean'].to_numpy()
+    errs = ab_stats['std'].fillna(0).to_numpy()
+    bars = ax1.bar(x, vals, yerr=errs, width=0.64, color=colors,
+                   edgecolor='#334155', linewidth=0.7, alpha=0.9, capsize=2.5)
+    ax1.axhline(0, color='#334155', linewidth=0.8)
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(labels, fontsize=6.4)
+    ax1.set_ylabel(r"Paired $\Delta\rho$ vs. full Budget D", fontsize=6.8)
+    ax1.set_title("A. Retrained Ablation Drop", fontsize=7.8, weight='bold', pad=6)
+    ax1.set_ylim(-0.22, 0.035)
+    ax1.grid(axis='y', alpha=0.25, linestyle=':')
+    for bar, val, err in zip(bars, vals, errs):
+        ax1.text(bar.get_x()+bar.get_width()/2, val-err-0.006, f'{val:.3f}',
+                 va='top', ha='center', fontsize=5.8, weight='bold')
+
+    raw = pm_stats['delta_rho'].to_numpy()
+    norm = pm_stats['per_feature_delta'].to_numpy()
+    width = 0.34
+    braw = ax2.bar(x-width/2, raw, width=width, color='#2563eb', label=r'Total Group $\Delta\rho$',
+                   edgecolor='#1e3a8a', linewidth=0.7)
+    bnorm = ax2.bar(x+width/2, norm, width=width, color='#93c5fd', label=r'Per-Feature $\Delta\rho$',
+                    edgecolor='#1e3a8a', linewidth=0.7)
+    ax2.axhline(0, color='#334155', linewidth=0.8)
+    ax2.set_xticks(x)
+    ax2.set_xticklabels(labels, fontsize=6.4)
+    ax2.set_ylabel(r"Test-set $\Delta\rho$", fontsize=6.8)
+    ax2.set_title("B. Test Permutation Drop", fontsize=7.8, weight='bold', pad=6)
+    ax2.set_ylim(-0.32, 0.14)
+    ax2.grid(axis='y', alpha=0.25, linestyle=':')
+    ax2.legend(loc='upper right', bbox_to_anchor=(0.99, 0.99), frameon=True,
+               framealpha=0.95, fontsize=5.8, handletextpad=0.3, borderpad=0.3)
+    for bar, val in zip(braw, raw):
+        ax2.text(bar.get_x()+bar.get_width()/2, val-0.006, f'{val:.3f}',
+                 va='top', ha='center', fontsize=5.3)
+    for i, (bar, val) in enumerate(zip(bnorm, norm)):
+        # Duration has one feature, so its two values coincide; label it once.
+        if i == 0:
+            continue
+        ax2.text(bar.get_x()+bar.get_width()/2, 0.006, f'{val:.3f}',
+                 va='bottom', ha='center', fontsize=5.3)
+
+    fig.subplots_adjust(left=0.12, right=0.99, top=0.82, bottom=0.24, wspace=0.32)
     fig.savefig(os.path.join(FIG_DIR, 'fig6_importance_ablation_permutation.pdf'), bbox_inches='tight')
     fig.savefig(os.path.join(FIG_DIR, 'fig6_importance_ablation_permutation.png'), bbox_inches='tight')
     plt.close(fig)

@@ -315,45 +315,65 @@ Package microtype Info: Loading configuration file microtype.cfg.
  (microtype.cfg
 File: microtype.cfg 2022/03/14 v3.0d microtype main configuration file (RS)
 ))
-(l3backend-xetex.def
+(geometry.sty
+Package: geometry 2020/01/02 v5.9 Page Geometry
+ (ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+ (iftex.sty
+Package: iftex 2022/02/03 v1.0f TeX engine tests
+))
+\Gm@cnth=\count305
+\Gm@cntv=\count306
+\c@Gm@tempcnt=\count307
+\Gm@bindingoffset=\dimen193
+\Gm@wd@mp=\dimen194
+\Gm@odd@mp=\dimen195
+\Gm@even@mp=\dimen196
+\Gm@layoutwidth=\dimen197
+\Gm@layoutheight=\dimen198
+\Gm@layouthoffset=\dimen199
+\Gm@layoutvoffset=\dimen256
+\Gm@dimlist=\toks29
+) (l3backend-xetex.def
 File: l3backend-xetex.def 2022-02-07 L3 backend support: XeTeX
-\c__kernel_sys_dvipdfmx_version_int=\count305
-\l__color_backend_stack_int=\count306
-\g__color_backend_stack_int=\count307
-\g__graphics_track_int=\count308
+\c__kernel_sys_dvipdfmx_version_int=\count308
+\l__color_backend_stack_int=\count309
+\g__color_backend_stack_int=\count310
+\g__graphics_track_int=\count311
 \l__pdf_internal_box=\box102
-\g__pdf_backend_object_int=\count309
-\g__pdf_backend_annotation_int=\count310
-\g__pdf_backend_link_int=\count311
+\g__pdf_backend_object_int=\count312
+\g__pdf_backend_annotation_int=\count313
+\g__pdf_backend_link_int=\count314
 ) (main_lncs.aux)
 \openout1 = `main_lncs.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 21.
-LaTeX Font Info:    ... okay on input line 21.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 21.
-LaTeX Font Info:    ... okay on input line 21.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 21.
-LaTeX Font Info:    ... okay on input line 21.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 21.
-LaTeX Font Info:    ... okay on input line 21.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 21.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 26.
+LaTeX Font Info:    ... okay on input line 26.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 26.
+LaTeX Font Info:    ... okay on input line 26.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 26.
+LaTeX Font Info:    ... okay on input line 26.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 26.
+LaTeX Font Info:    ... okay on input line 26.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 26.
 LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 2
-1.
- (ts1cmr.fd
+6.
+
+(ts1cmr.fd
 File: ts1cmr.fd 2019/12/16 v2.5j Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 21.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 21.
-LaTeX Font Info:    ... okay on input line 21.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 21.
-LaTeX Font Info:    ... okay on input line 21.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 21.
-LaTeX Font Info:    ... okay on input line 21.
-LaTeX Info: Redefining \microtypecontext on input line 21.
-Package microtype Info: Applying patch `item' on input line 21.
-Package microtype Info: Applying patch `toc' on input line 21.
-Package microtype Info: Applying patch `eqnum' on input line 21.
-Package microtype Info: Applying patch `footnote' on input line 21.
+LaTeX Font Info:    ... okay on input line 26.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 26.
+LaTeX Font Info:    ... okay on input line 26.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 26.
+LaTeX Font Info:    ... okay on input line 26.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 26.
+LaTeX Font Info:    ... okay on input line 26.
+LaTeX Info: Redefining \microtypecontext on input line 26.
+Package microtype Info: Applying patch `item' on input line 26.
+Package microtype Info: Applying patch `toc' on input line 26.
+Package microtype Info: Applying patch `eqnum' on input line 26.
+Package microtype Info: Applying patch `footnote' on input line 26.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
 Package microtype Info: No adjustment of tracking.
@@ -363,18 +383,46 @@ Package microtype Info: No adjustment of kerning.
 File: mt-LatinModernRoman.cfg 2021/02/21 v1.1 microtype config. file: Latin Mod
 ern Roman (RS)
 )
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+*geometry* verbose mode - [ preamble ] result:
+* pass: disregarded the geometry package!
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=347.12354pt
+* \textheight=549.13828pt
+* \oddsidemargin=63.0pt
+* \evensidemargin=63.0pt
+* \topmargin=17.0pt
+* \headheight=12.0pt
+* \headsep=16.0pt
+* \topskip=10.0pt
+* \footskip=30.0pt
+* \marginparwidth=90.0pt
+* \marginparsep=11.0pt
+* \columnsep=10.0pt
+* \skip\footins=9.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidetrue
+* \@mparswitchtrue
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
 (mt-cmr.cfg
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
 (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msa on input line 33.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 38.
 
  (umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 ) (mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 33.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 38.
 
  (umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
@@ -388,23 +436,105 @@ Package microtype Info: Loading generic protrusion settings for font family
  [1
 
 ] [2]
-File: figures//aciids_workflow.png Graphic file (type bmp)
-<figures//aciids_workflow.png>
-File: figures//budget_taxonomy.png Graphic file (type bmp)
-<figures//budget_taxonomy.png>
-File: figures//dataset_overview.png Graphic file (type bmp)
-<figures//dataset_overview.png>
+File: figures//fig1_workflow_budget.pdf Graphic file (type pdf)
+<use figures//fig1_workflow_budget.pdf>
  [3] [4]
 [5] [6]
-File: figures//model_performance.png Graphic file (type bmp)
-<figures//model_performance.png>
- [7] [8] [9]
-File: figures//ablation_sensitivity.png Graphic file (type bmp)
-<figures//ablation_sensitivity.png>
+Underfull \hbox (badness 10000) in paragraph at lines 125--126
+[]\TU/lmr/bx/n/10 Budget D (40 features, extraction-intensive multimodal):
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [7]
+[8]
+Underfull \hbox (badness 1708) in paragraph at lines 174--175
+\TU/lmr/m/n/10 Creator-centered ranking, age-residualized refitting, and paired
+ top-decile
+ []
+
+File: figures//fig3_ranking_vs_toptail.pdf Graphic file (type pdf)
+<use figures//fig3_ranking_vs_toptail.pdf>
+[9] [10]
+Underfull \hbox (badness 1117) in paragraph at lines 260--261
+\TU/lmr/m/n/10 tering outcomes and predictions within each creator and duration
+-status
+ []
+
+[11]
+Underfull \hbox (badness 1331) in paragraph at lines 267--268
+\TU/lmr/m/n/10 P@Top-10% rises from $\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cm
+r/m/n/10 23$ \TU/lmr/m/n/10 under Budget A to $\OT1/cmr/m/n/10 0\OML/cmm/m/it/1
+0 :\OT1/cmr/m/n/10 33$ \TU/lmr/m/n/10 under Budget
+ []
+
+
+Underfull \hbox (badness 1590) in paragraph at lines 267--268
+\TU/lmr/m/n/10 B. A 10,000-resample creator-cluster bootstrap gives percentile 
+inter-
+ []
+
+
+Underfull \hbox (badness 2134) in paragraph at lines 267--268
+\TU/lmr/m/n/10 vals that include zero for NDCG@Top-10% in Ridge ($\OMS/cmsy/m/n
+/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0181$\TU/lmr/m/n/10 ,
+ CI
+ []
+
+[12] [13]
+File: figures//fig6_importance_ablation_permutation.pdf Graphic file (type pdf)
+
+<use figures//fig6_importance_ablation_permutation.pdf>
+ [14]
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <10> not available
-(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 282.
- [10] [11]
-File: figures//temporal_confounding.png Graphic file (type bmp)
-<figures//temporal_confounding.png>
- [12] [13] [14] [15] (main_lncs.aux) )
-Output written on main_lncs.xdv (15 pages, 337436 bytes).
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 293.
+ [15] [16]
+Underfull \vbox (badness 5105) has occurred while \output is active []
+
+ [17]
+File: figures//fig4_age_stratified_control.pdf Graphic file (type pdf)
+<use figures//fig4_age_stratified_control.pdf>
+
+[18] [19]
+Underfull \hbox (badness 2269) in paragraph at lines 353--355
+\TU/lmr/m/n/10 but unresolved for the unweighted interaction-per-view target ($
+\OT1/cmr/m/n/10 +0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0076$\TU/lmr/m/n/10 ,
+ []
+
+
+Underfull \hbox (badness 1189) in paragraph at lines 353--355
+\TU/lmr/m/n/10 with observed reach than with interactions conditional on views,
+ but a
+ []
+
+[20] [21] [22]
+Underfull \hbox (badness 2875) in paragraph at lines 384--386
+\TU/lmr/m/n/10 (95% creator-cluster CI $\OT1/cmr/m/n/10 [+0\OML/cmm/m/it/10 :\O
+T1/cmr/m/n/10 0182\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 +0\OML/cmm/m/it/10 :\OT1/c
+mr/m/n/10 0660]$\TU/lmr/m/n/10 ) for log views and $\OT1/cmr/m/n/10 +0\OML/cmm/
+m/it/10 :\OT1/cmr/m/n/10 0076$
+ []
+
+
+Underfull \hbox (badness 1337) in paragraph at lines 384--386
+\TU/lmr/m/n/10 (95% cluster-bootstrap CI $\OT1/cmr/m/n/10 [\OMS/cmsy/m/n/10 ^^@
+\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0217\OML/cmm/m/it/10 ; \OT1/
+cmr/m/n/10 +0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0175]$\TU/lmr/m/n/10 ), and the 
+separate refit on
+ []
+
+
+Underfull \hbox (badness 2334) in paragraph at lines 384--386
+\TU/lmr/m/n/10 families. Ten-thousand-resample paired creator-cluster bootstrap
+ intervals
+ []
+
+[23] [24]
+Underfull \hbox (badness 1052) in paragraph at lines 432--433
+\TU/lmr/m/n/9 “Popularity prediction for social media over arbitrary time horiz
+ons,” \TU/lmr/m/it/9 Pro-
+ []
+
+[25] (main_lncs.aux) )
+Output written on main_lncs.xdv (25 pages, 635276 bytes).

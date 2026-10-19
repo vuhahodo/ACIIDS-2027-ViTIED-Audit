@@ -1,3 +1,9 @@
+---
+title: STATISTICAL_CONTRASTS_REVIEW
+type: note
+permalink: rivf-engagement-benchmark/paper-upgrade/artifacts/statistical-contrasts-review
+---
+
 # Independent Stage B Statistical Review
 
 This review is based on `CREATOR_DISJOINT_RESULTS.csv`, `ROW_LEVEL_PREDICTIONS.csv`, and `STATISTICAL_CONTRASTS.csv`. It does not use the prose “Scientific Findings” section in `B02_BENCHMARK_REPORT.md`, because that section contains values that contradict the machine-readable contrasts and is therefore rejected as a quantitative source.

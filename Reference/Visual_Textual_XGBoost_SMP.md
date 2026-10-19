@@ -1,3 +1,9 @@
+---
+title: Visual_Textual_XGBoost_SMP
+type: note
+permalink: rivf-engagement-benchmark/reference/visual-textual-xgboost-smp
+---
+
 # Social Media Popularity Prediction Based on Visual-Textual Features with XGBoost
 
 **Junhong Chen*** · **Dayong Liang** · **Zhanmo Zhu** · **Xiaojing Zhou** · **Zihan Ye** · **Xiuyun Mo**

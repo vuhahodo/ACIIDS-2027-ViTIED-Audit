@@ -1,3 +1,9 @@
+---
+title: Koppensteiner et al 2015 - More than words
+type: note
+permalink: rivf-engagement-benchmark/main-reference/koppensteiner-et-al-2015-more-than-words
+---
+
 > **[Ảnh đầu trang — mô tả]** Trang bìa bài báo theo mẫu tạp chí Elsevier/ScienceDirect: logo Elsevier ở góc trái, dòng chữ "Contents lists available at ScienceDirect", tên tạp chí "Journal of Research in Personality" ở giữa, đường link trang chủ tạp chí, và ở góc phải là hình thu nhỏ bìa tạp chí (nền xanh, tiêu đề "JOURNAL OF RESEARCH IN PERSONALITY"). Phía trên cùng có dòng trích dẫn: *Journal of Research in Personality 58 (2015) 21–30*.
 
 # More than words: Judgments of politicians and the role of different communication channels

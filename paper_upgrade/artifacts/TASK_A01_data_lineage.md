@@ -1,3 +1,9 @@
+---
+title: TASK_A01_data_lineage
+type: note
+permalink: rivf-engagement-benchmark/paper-upgrade/artifacts/task-a01-data-lineage
+---
+
 # TASK_A01 Data Lineage and Artifact Freeze Audit
 
 Generated (UTC): 2026-09-30T02:28:51.277791+00:00

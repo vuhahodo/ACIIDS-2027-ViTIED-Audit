@@ -1,3 +1,9 @@
+---
+title: B05_CONTAMINATION_REPORT
+type: note
+permalink: rivf-engagement-benchmark/paper-upgrade/artifacts/b05-contamination-report
+---
+
 # TASK_B05: Contamination Sensitivity Report
 
 **Task ID:** TASK_B05  

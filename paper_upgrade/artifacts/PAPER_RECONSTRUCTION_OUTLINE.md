@@ -1,3 +1,9 @@
+---
+title: PAPER_RECONSTRUCTION_OUTLINE
+type: note
+permalink: rivf-engagement-benchmark/paper-upgrade/artifacts/paper-reconstruction-outline
+---
+
 # Evidence-Grounded Manuscript Reconstruction Outline (TASK_PAPER-01-R1)
 
 **Document Version:** 1.1 (TASK_PAPER-01-R1 Correction - Post-Stage C0 Gate)  

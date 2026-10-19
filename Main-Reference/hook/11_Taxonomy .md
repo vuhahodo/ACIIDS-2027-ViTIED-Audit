@@ -1,3 +1,9 @@
+---
+title: '11_Taxonomy '
+type: note
+permalink: rivf-engagement-benchmark/main-reference/hook/11-taxonomy
+---
+
 # Slapping Cats, Bopping Heads, and Oreo Shakes: Understanding Indicators of Virality in TikTok Short Videos
 
 **Chen Ling¹, Jeremy Blackburn², Emiliano De Cristofaro³, and Gianluca Stringhini¹**

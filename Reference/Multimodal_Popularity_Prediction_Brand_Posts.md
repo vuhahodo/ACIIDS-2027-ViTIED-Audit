@@ -1,3 +1,9 @@
+---
+title: Multimodal_Popularity_Prediction_Brand_Posts
+type: note
+permalink: rivf-engagement-benchmark/reference/multimodal-popularity-prediction-brand-posts
+---
+
 # Multimodal Popularity Prediction of Brand-related Social Media Posts
 
 **Masoud Mazloom**† · **Robert Rietveld**⋆ · **Stevan Rudinac**† · **Marcel Worring**†⋆ · **Willemijn van Dolen**⋆

@@ -1,3 +1,9 @@
+---
+title: INFERENCE_CONSISTENCY_AUDIT
+type: note
+permalink: rivf-engagement-benchmark/paper-upgrade/artifacts/inference-consistency-audit
+---
+
 # TASK_B09: P0 Inference Consistency Correction Audit
 
 **Task ID:** TASK_B09  

@@ -1,3 +1,9 @@
+---
+title: hook_lable
+type: note
+permalink: rivf-engagement-benchmark/viralscore-full/hook-lable
+---
+
 # Plan: Phân cụm Archetype không giám sát cho Hook (kiểm tra chéo, không cần gán tay)
 
 Tài liệu này lên kế hoạch triển khai ý tưởng ở mục 6 của `hook_type.md` (phân cụm archetype

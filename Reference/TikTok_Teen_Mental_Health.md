@@ -1,3 +1,9 @@
+---
+title: TikTok_Teen_Mental_Health
+type: note
+permalink: rivf-engagement-benchmark/reference/tik-tok-teen-mental-health
+---
+
 # TikTok and Teen Mental Health: An Analysis of User-Generated Content and Engagement
 
 **Nancy Lau,¹˒²˒\* PhD, Kavin Srinakarin,³ BS, Homer Aalfs,¹ BS, Xin Zhao,² PhD, Tonya M. Palermo,¹˒⁴ PhD**

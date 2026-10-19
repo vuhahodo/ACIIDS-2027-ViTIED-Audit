@@ -1,3 +1,9 @@
+---
+title: popularity_prediction_instagram_posts
+type: note
+permalink: rivf-engagement-benchmark/reference/popularity-prediction-instagram-posts
+---
+
 # Popularity Prediction of Instagram Posts
 
 **Article**
