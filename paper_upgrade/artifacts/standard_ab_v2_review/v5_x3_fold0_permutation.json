@@ -1,0 +1,10 @@
+{
+  "fold": 0,
+  "n_train": 7291,
+  "n_test": 1823,
+  "aligned_rho": 0.5655636279100827,
+  "permuted_rho_seed0": 0.5528372602701955,
+  "permutation_seed": 0,
+  "same_creator_test_rows": 1823,
+  "test_rows": 1823
+}

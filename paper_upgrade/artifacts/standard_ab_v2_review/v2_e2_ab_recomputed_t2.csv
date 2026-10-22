@@ -1,0 +1,11 @@
+experiment,scheme,seed,budget,rho
+E2,creator_disjoint,42,A,0.44704967364332887
+E2,creator_disjoint,42,B,0.46759188983309136
+E2,creator_disjoint,123,A,0.3752039749953125
+E2,creator_disjoint,123,B,0.4231169277211367
+E2,creator_disjoint,456,A,0.25799745461065693
+E2,creator_disjoint,456,B,0.29334215447362805
+E2,creator_disjoint,789,A,0.34528348647231577
+E2,creator_disjoint,789,B,0.3772830562826851
+E2,creator_disjoint,1010,A,0.35913247945278975
+E2,creator_disjoint,1010,B,0.40122469294061675

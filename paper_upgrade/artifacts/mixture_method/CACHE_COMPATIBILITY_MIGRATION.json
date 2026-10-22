@@ -1,0 +1,20 @@
+{
+  "reason": "Selection guards now regression-anchored; head fitting, matrices, labels and split keys unchanged in these three missing-duration core conditions. Duplicate head arrays verified numerically.",
+  "conditions": [
+    {
+      "condition": "vitied\\tfidf_missing_D",
+      "new_fingerprint": "c9f7a68e6d85e25c422923515f6213b0fb303199d9e60501658c6e3285fd4487",
+      "copied_compatible_head_files": 45
+    },
+    {
+      "condition": "vitied\\e5_missing_D",
+      "new_fingerprint": "9c2943922558b84fd2938a755851619ad693c203930532155674374b9dbe54ab",
+      "copied_compatible_head_files": 6
+    },
+    {
+      "condition": "tsinghua\\tfidf_missing_B",
+      "new_fingerprint": "8521348d6804ee6cd98dee39d98775d06493fd275a095209df71765338d228b3",
+      "copied_compatible_head_files": 43
+    }
+  ]
+}

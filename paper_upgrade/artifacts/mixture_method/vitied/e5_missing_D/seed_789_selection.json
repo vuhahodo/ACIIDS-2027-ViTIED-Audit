@@ -1,0 +1,2593 @@
+{
+  "seed": 789,
+  "fingerprint": "9c2943922558b84fd2938a755851619ad693c203930532155674374b9dbe54ab",
+  "baseline": "regression",
+  "selected": "regression",
+  "inner_mean": {
+    "adaptive_0.001": {
+      "macro_pair": 0.5502489357991144,
+      "pooled_rho": 0.4045385825493403,
+      "precision10": 0.2785714285714286,
+      "ndcg10": 0.6979960224546636
+    },
+    "adaptive_0.01": {
+      "macro_pair": 0.550897085555029,
+      "pooled_rho": 0.4055938683430873,
+      "precision10": 0.2839285714285714,
+      "ndcg10": 0.7051234725363973
+    },
+    "adaptive_0.1": {
+      "macro_pair": 0.546226477652626,
+      "pooled_rho": 0.4115066590580897,
+      "precision10": 0.29285714285714287,
+      "ndcg10": 0.7108142121436691
+    },
+    "adaptive_1.0": {
+      "macro_pair": 0.54619210063819,
+      "pooled_rho": 0.4177389962969228,
+      "precision10": 0.3125,
+      "ndcg10": 0.7152772347730684
+    },
+    "fixed_M7": {
+      "macro_pair": 0.5425177790640341,
+      "pooled_rho": 0.44073167808346597,
+      "precision10": 0.31607142857142856,
+      "ndcg10": 0.7252074963622649
+    },
+    "global_0.001": {
+      "macro_pair": 0.5478216899220036,
+      "pooled_rho": 0.3962717530182379,
+      "precision10": 0.28214285714285714,
+      "ndcg10": 0.704446335100011
+    },
+    "global_0.01": {
+      "macro_pair": 0.5467193310260938,
+      "pooled_rho": 0.3984785413591598,
+      "precision10": 0.28035714285714286,
+      "ndcg10": 0.7056680664348085
+    },
+    "global_0.1": {
+      "macro_pair": 0.5453197955766147,
+      "pooled_rho": 0.41088743723500665,
+      "precision10": 0.2946428571428571,
+      "ndcg10": 0.7109952841994109
+    },
+    "global_1.0": {
+      "macro_pair": 0.5458088724360126,
+      "pooled_rho": 0.41746568182211063,
+      "precision10": 0.3125,
+      "ndcg10": 0.7157771213003751
+    },
+    "icc_mixture": {
+      "macro_pair": 0.54091536198469,
+      "pooled_rho": 0.4249157259234626,
+      "precision10": 0.325,
+      "ndcg10": 0.7246753603585926
+    },
+    "pairwise": {
+      "macro_pair": 0.5416881725779863,
+      "pooled_rho": 0.1578636277874567,
+      "precision10": 0.16964285714285715,
+      "ndcg10": 0.6132145927544542
+    },
+    "regression": {
+      "macro_pair": 0.5378170940873307,
+      "pooled_rho": 0.45803040612946255,
+      "precision10": 0.29285714285714287,
+      "ndcg10": 0.7132516913161415
+    },
+    "regression_ecdf": {
+      "macro_pair": 0.5377694937283036,
+      "pooled_rho": 0.45802927781731456,
+      "precision10": 0.29077380952380955,
+      "ndcg10": 0.7132597755857935
+    },
+    "tail": {
+      "macro_pair": 0.526140103480586,
+      "pooled_rho": 0.35715127983795236,
+      "precision10": 0.31785714285714284,
+      "ndcg10": 0.69209174818971
+    },
+    "yetirank": {
+      "macro_pair": 0.5285003193449916,
+      "pooled_rho": 0.14094700848694341,
+      "precision10": 0.1660714285714286,
+      "ndcg10": 0.601443842581586
+    }
+  },
+  "inner_audit": [
+    {
+      "fold": 0,
+      "train_creators": [
+        "2chijbell",
+        "_babymelrz",
+        "_bbhk18",
+        "_halinhtran_",
+        "_khanhlinhh1804_",
+        "_meowmeow18_",
+        "_milourking",
+        "_nhpa92_",
+        "_thanhthuy.hhvn_",
+        "_tradangditam",
+        "_ttb_",
+        "aisha.wyn",
+        "aloynhunghe",
+        "anhthw541",
+        "annaphuonghang_",
+        "anphuongtruong",
+        "aodai_forher",
+        "aophitofthuyn",
+        "apinvy",
+        "bachluuduong",
+        "baokhuyensusan",
+        "baongoc85review",
+        "baothichlammau",
+        "billreview_0105",
+        "blmhuong",
+        "bounreview",
+        "buithuytrangne",
+        "c.b.495",
+        "cakhongmap",
+        "changiu110",
+        "chanhealthy",
+        "chloepham1002",
+        "choubabi28",
+        "chowunboxing",
+        "chucaofood",
+        "chutprincess",
+        "ciin",
+        "crushing.crunchy_",
+        "dangminhreview",
+        "deniegem",
+        "depngo1303",
+        "dinhh.24",
+        "dinhquynhlan_",
+        "do.hoang.quan",
+        "dqlam147",
+        "dt.hacks",
+        "ducdongian.rv",
+        "duongdeofficial",
+        "duongocvlog",
+        "duongthoanco",
+        "duongtieuhuy99",
+        "giadinhduahau07",
+        "gialinhok",
+        "giangruby37",
+        "giangyen_",
+        "giathilinh",
+        "glambaby_",
+        "goovietnam",
+        "hachanhsaneee",
+        "haiphuongbathao",
+        "halinhofficial",
+        "hangluna.official",
+        "hanhvt0711",
+        "hanhvu996",
+        "haureview99",
+        "hieuc0nsau",
+        "hitthatplayground",
+        "hloanphxx",
+        "hoangannn",
+        "hoanglinh01099",
+        "hoangthachhh",
+        "hoayogi",
+        "honganh.tran",
+        "hung.rv",
+        "huongcom26",
+        "huyenkiu1m52",
+        "huylong.ng",
+        "huynhmy075",
+        "huynhtranynhi.1806",
+        "huynhtu150797",
+        "iam_vietbo",
+        "iamjayden94",
+        "imfish9610",
+        "juannguyensuit",
+        "julie_ulie",
+        "kartychang",
+        "kellyhuynh.85",
+        "khanhhuyen_1311",
+        "khanhngan.vivian",
+        "khanhtra243",
+        "khocongnghe",
+        "kim.luyen_laplalaplanh",
+        "kimboopham",
+        "klinhkltinh",
+        "lan_huong0502",
+        "lehuynhbaotran0704",
+        "liendayroi",
+        "lieulunglinh9",
+        "lila68b",
+        "linh.ne2008",
+        "linhh_han",
+        "linhhaman1507",
+        "linkcua",
+        "loncungdautay245",
+        "lovely_mother_pig",
+        "lucie.tuvy68",
+        "lucnguyencris",
+        "maihoangb",
+        "maiyen3366",
+        "mebinreview1",
+        "mecunmiu06",
+        "meembun234",
+        "mehanaxinh",
+        "mei.mei.oi",
+        "mekemsocmo161",
+        "memamgao",
+        "meminne96",
+        "memit6_6",
+        "meomeoporsche",
+        "meowreview38",
+        "meshushi121",
+        "mesudauiu",
+        "metombongtep",
+        "mieriviu247",
+        "miibeo.daily",
+        "mikoxinhne",
+        "mikyeon_z",
+        "minchimoah2",
+        "minhhuyendayroi",
+        "mitao1992",
+        "mnhi_0",
+        "mocthanh07",
+        "morri_26",
+        "my.s.sm3",
+        "mya_house",
+        "mytamne.02",
+        "n_qcheng",
+        "namoinam",
+        "naneuyennhi",
+        "nangmothantho",
+        "ngane232",
+        "ngdiuthen",
+        "ngminhhoang131102",
+        "ngockhanh_review",
+        "ngocruby89hn",
+        "nguyenbinhh.220",
+        "nguyenly_2302",
+        "nguyenlytd252",
+        "nguyennhat.1008",
+        "nguyentrandongthuc1701",
+        "nguyenvo7997",
+        "ngxcnguyen04",
+        "nhabibo16",
+        "nhatlinhneeeee",
+        "nhatranbeautylife0603",
+        "ohnanareview",
+        "oilinhday",
+        "p.vzien08",
+        "p_shiri",
+        "phamquynhhoaa",
+        "phamsontrang",
+        "phanhnguyensvm",
+        "phdi03",
+        "phongka173",
+        "phongsubi98",
+        "phuepwintphyu00",
+        "picpixpik",
+        "plin_minnie13",
+        "ppthaoreview",
+        "ptahyew",
+        "quynhmaioanh",
+        "rinabeauty859",
+        "rosean_24",
+        "salimhwg",
+        "sara12102016",
+        "sssssoulna",
+        "storecuaka",
+        "synaeshy",
+        "tamesamsim",
+        "tantan_ponpon",
+        "taplamreview00",
+        "tasee_tasee",
+        "teoemthonha",
+        "tetelinh",
+        "thaison0420",
+        "thaivanbui",
+        "than_ngoc_hue",
+        "thanh.pahn",
+        "thanhanm65",
+        "thanhmai081218",
+        "thanhnamlx93",
+        "thaotien_family24",
+        "thetrinh_review",
+        "thu.hng3187",
+        "thubee26",
+        "thutiensinh68",
+        "thuycham_05",
+        "thuyjenjenletsgo",
+        "thybui.__",
+        "tienmynee",
+        "tientienreview03",
+        "tieubachtho199",
+        "tieuyen5592",
+        "tii.nefff",
+        "tina_nguyen99",
+        "tolatramyday",
+        "trameebui98",
+        "tramtram_95",
+        "tran_lam18",
+        "trangdaisy_review",
+        "trucanh.nguyen98",
+        "trucdao14.09",
+        "truongshy",
+        "ttruc.__",
+        "tuanngocday",
+        "tuannguyen170221",
+        "tuhuyen2681",
+        "tunauan68",
+        "tuongot_sieucayyy",
+        "tuyetnganoi",
+        "vzy0501",
+        "xunanh_kk",
+        "yencunz94",
+        "yendan7",
+        "yenncd_review",
+        "yennguyenalicia",
+        "yeolan__",
+        "ynhien2411"
+      ],
+      "validation_creators": [
+        "_pghihi",
+        "amypham2159",
+        "bon.yeume",
+        "bon_bosicula",
+        "bychloenguyen",
+        "chukatureview",
+        "danphuongreview",
+        "dtuanh02",
+        "dungomachi",
+        "embeautyinc_news",
+        "giadinhmilkne",
+        "hoanganh.officials",
+        "hoanglut",
+        "hoangyentp",
+        "huongthuf",
+        "huyenxemxinh",
+        "huyquang.2000",
+        "innis_stu",
+        "kamuimammam",
+        "kidkid2908",
+        "klynh.10",
+        "lilymyanhhouse",
+        "loctomo9",
+        "meimei8866",
+        "menhimreview",
+        "menhoilamhet",
+        "mr.cunghe",
+        "muagi.reviewdo",
+        "nammeodeyy",
+        "nanh.mai",
+        "nganhuane",
+        "nghuwgg",
+        "ngocsun.01",
+        "nguyenmyhie_p",
+        "nhung_dailyvlog",
+        "nthcamne21",
+        "nyuyen.dung",
+        "phun.anh",
+        "pnkhaai_18",
+        "samsam_m53",
+        "simplemanlegacy",
+        "soobin.hoangson_official",
+        "susuunbox",
+        "t.zen_n",
+        "tamaianh.94",
+        "teresa_phuonguyen",
+        "thanhhieune3",
+        "thuminhkt",
+        "tnhadinh",
+        "trang.pham.1703",
+        "truong.ngoclan9x",
+        "tuytching04",
+        "vietthienthu",
+        "vuhabangbang",
+        "vyiiee03",
+        "whynotchaooo",
+        "xinhxinh2414",
+        "yenxu984"
+      ],
+      "icc_train": 0.7562586315103351,
+      "gates": {
+        "global_0.001": {
+          "weights": [
+            [
+              0.19129759754089065,
+              0.6195063754611324,
+              -0.8108039730020251
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8448310497760608
+        },
+        "global_0.01": {
+          "weights": [
+            [
+              0.08442594118638028,
+              0.5312085393761021,
+              -0.6156344805624817
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8485604755265205
+        },
+        "global_0.1": {
+          "weights": [
+            [
+              -0.005238472987634538,
+              0.27417306641042005,
+              -0.26893459342278575
+            ]
+          ],
+          "converged": true,
+          "loss": 0.862032133422817
+        },
+        "global_1.0": {
+          "weights": [
+            [
+              0.001821869826362883,
+              0.0447865101900534,
+              -0.046608380016416304
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8732633927431611
+        },
+        "adaptive_0.001": {
+          "weights": [
+            [
+              -0.3029106947588804,
+              1.504323496494826,
+              -1.201412801735936
+            ],
+            [
+              0.4616151917905889,
+              0.1706196769734067,
+              -0.6322348687640071
+            ],
+            [
+              0.9669241384466951,
+              -0.5973869093304667,
+              -0.369537229116226
+            ],
+            [
+              0.5293496021211681,
+              -1.6994810664612625,
+              1.1701314643400924
+            ],
+            [
+              -0.3324804190225158,
+              -1.2136928696793952,
+              1.5461732887019113
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8254164859808232
+        },
+        "adaptive_0.01": {
+          "weights": [
+            [
+              -0.10752525378826869,
+              0.6452138453890046,
+              -0.5376885916007407
+            ],
+            [
+              0.2097866852095322,
+              0.14343652250802116,
+              -0.3532232077175541
+            ],
+            [
+              0.19703812738160167,
+              -0.12323382736440265,
+              -0.07380430001719866
+            ],
+            [
+              0.2290792755672674,
+              -0.42217025996153396,
+              0.19309098439426778
+            ],
+            [
+              -0.04247960401950394,
+              -0.24136733466937096,
+              0.2838469386888748
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8438488683967872
+        },
+        "adaptive_0.1": {
+          "weights": [
+            [
+              -0.015372210888299957,
+              0.23381598601864848,
+              -0.21844377513034804
+            ],
+            [
+              0.036186891764680075,
+              0.11302769133377802,
+              -0.14921458309845811
+            ],
+            [
+              0.008604665703629784,
+              0.02875667843593281,
+              -0.03736134413956236
+            ],
+            [
+              0.03317149491228109,
+              -0.01873792274215832,
+              -0.014433572170122769
+            ],
+            [
+              -0.014312129622311778,
+              0.03605685607041981,
+              -0.021744726448107946
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8591161801876878
+        },
+        "adaptive_1.0": {
+          "weights": [
+            [
+              0.0009469096277687091,
+              0.04322507278086427,
+              -0.04417198240863288
+            ],
+            [
+              0.007315469504095016,
+              0.024423827865183254,
+              -0.031739297369278274
+            ],
+            [
+              -0.00030141719698449984,
+              0.008631368363417772,
+              -0.008329951166433298
+            ],
+            [
+              0.004632244895556662,
+              0.002323799438999283,
+              -0.006956044334555907
+            ],
+            [
+              -0.0014714926858079816,
+              0.012180163793069288,
+              -0.010708671107261319
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8721195444937689
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "train_creators": [
+        "2chijbell",
+        "_bbhk18",
+        "_halinhtran_",
+        "_khanhlinhh1804_",
+        "_meowmeow18_",
+        "_nhpa92_",
+        "_pghihi",
+        "_thanhthuy.hhvn_",
+        "_tradangditam",
+        "aisha.wyn",
+        "aloynhunghe",
+        "amypham2159",
+        "annaphuonghang_",
+        "anphuongtruong",
+        "aodai_forher",
+        "aophitofthuyn",
+        "apinvy",
+        "bachluuduong",
+        "baothichlammau",
+        "bon.yeume",
+        "bon_bosicula",
+        "bounreview",
+        "buithuytrangne",
+        "bychloenguyen",
+        "c.b.495",
+        "cakhongmap",
+        "changiu110",
+        "chanhealthy",
+        "chloepham1002",
+        "choubabi28",
+        "chowunboxing",
+        "chukatureview",
+        "chutprincess",
+        "ciin",
+        "crushing.crunchy_",
+        "dangminhreview",
+        "danphuongreview",
+        "deniegem",
+        "depngo1303",
+        "dinhh.24",
+        "dinhquynhlan_",
+        "do.hoang.quan",
+        "dqlam147",
+        "dt.hacks",
+        "dtuanh02",
+        "ducdongian.rv",
+        "dungomachi",
+        "duongdeofficial",
+        "duongocvlog",
+        "duongtieuhuy99",
+        "embeautyinc_news",
+        "giadinhduahau07",
+        "giadinhmilkne",
+        "gialinhok",
+        "giangruby37",
+        "giangyen_",
+        "glambaby_",
+        "goovietnam",
+        "hachanhsaneee",
+        "haiphuongbathao",
+        "halinhofficial",
+        "hangluna.official",
+        "hanhvu996",
+        "hieuc0nsau",
+        "hitthatplayground",
+        "hoanganh.officials",
+        "hoanglut",
+        "hoangthachhh",
+        "hoangyentp",
+        "huongcom26",
+        "huongthuf",
+        "huyenxemxinh",
+        "huylong.ng",
+        "huynhmy075",
+        "huynhtranynhi.1806",
+        "huynhtu150797",
+        "huyquang.2000",
+        "iamjayden94",
+        "imfish9610",
+        "innis_stu",
+        "julie_ulie",
+        "kamuimammam",
+        "kartychang",
+        "kellyhuynh.85",
+        "khanhhuyen_1311",
+        "khanhngan.vivian",
+        "khocongnghe",
+        "kidkid2908",
+        "kim.luyen_laplalaplanh",
+        "klinhkltinh",
+        "klynh.10",
+        "lan_huong0502",
+        "lehuynhbaotran0704",
+        "liendayroi",
+        "lila68b",
+        "lilymyanhhouse",
+        "linh.ne2008",
+        "linhh_han",
+        "linhhaman1507",
+        "loctomo9",
+        "loncungdautay245",
+        "lovely_mother_pig",
+        "lucie.tuvy68",
+        "lucnguyencris",
+        "maihoangb",
+        "maiyen3366",
+        "mecunmiu06",
+        "meembun234",
+        "mehanaxinh",
+        "mei.mei.oi",
+        "meimei8866",
+        "mekemsocmo161",
+        "memamgao",
+        "meminne96",
+        "memit6_6",
+        "menhimreview",
+        "menhoilamhet",
+        "meomeoporsche",
+        "meshushi121",
+        "mesudauiu",
+        "metombongtep",
+        "miibeo.daily",
+        "mikyeon_z",
+        "minchimoah2",
+        "minhhuyendayroi",
+        "mnhi_0",
+        "mocthanh07",
+        "morri_26",
+        "mr.cunghe",
+        "muagi.reviewdo",
+        "mya_house",
+        "mytamne.02",
+        "nammeodeyy",
+        "namoinam",
+        "naneuyennhi",
+        "nangmothantho",
+        "nanh.mai",
+        "ngane232",
+        "nganhuane",
+        "ngdiuthen",
+        "nghuwgg",
+        "ngockhanh_review",
+        "ngocsun.01",
+        "nguyenly_2302",
+        "nguyenlytd252",
+        "nguyenmyhie_p",
+        "nguyennhat.1008",
+        "nguyentrandongthuc1701",
+        "nguyenvo7997",
+        "ngxcnguyen04",
+        "nhabibo16",
+        "nhatranbeautylife0603",
+        "nhung_dailyvlog",
+        "nthcamne21",
+        "nyuyen.dung",
+        "ohnanareview",
+        "oilinhday",
+        "p.vzien08",
+        "phamquynhhoaa",
+        "phamsontrang",
+        "phanhnguyensvm",
+        "phongka173",
+        "phuepwintphyu00",
+        "phun.anh",
+        "picpixpik",
+        "pnkhaai_18",
+        "ppthaoreview",
+        "ptahyew",
+        "rinabeauty859",
+        "rosean_24",
+        "salimhwg",
+        "samsam_m53",
+        "sara12102016",
+        "simplemanlegacy",
+        "soobin.hoangson_official",
+        "sssssoulna",
+        "susuunbox",
+        "t.zen_n",
+        "tamaianh.94",
+        "tamesamsim",
+        "tantan_ponpon",
+        "taplamreview00",
+        "tasee_tasee",
+        "teoemthonha",
+        "teresa_phuonguyen",
+        "tetelinh",
+        "thaison0420",
+        "thaivanbui",
+        "than_ngoc_hue",
+        "thanh.pahn",
+        "thanhanm65",
+        "thanhhieune3",
+        "thanhmai081218",
+        "thanhnamlx93",
+        "thaotien_family24",
+        "thetrinh_review",
+        "thubee26",
+        "thuminhkt",
+        "thutiensinh68",
+        "thuyjenjenletsgo",
+        "thybui.__",
+        "tienmynee",
+        "tieubachtho199",
+        "tieuyen5592",
+        "tnhadinh",
+        "tolatramyday",
+        "trameebui98",
+        "trang.pham.1703",
+        "trangdaisy_review",
+        "trucanh.nguyen98",
+        "trucdao14.09",
+        "truong.ngoclan9x",
+        "truongshy",
+        "ttruc.__",
+        "tunauan68",
+        "tuongot_sieucayyy",
+        "tuyetnganoi",
+        "tuytching04",
+        "vietthienthu",
+        "vuhabangbang",
+        "vyiiee03",
+        "vzy0501",
+        "whynotchaooo",
+        "xinhxinh2414",
+        "yencunz94",
+        "yendan7",
+        "yenncd_review",
+        "yennguyenalicia",
+        "yenxu984"
+      ],
+      "validation_creators": [
+        "_babymelrz",
+        "_milourking",
+        "_ttb_",
+        "anhthw541",
+        "baokhuyensusan",
+        "baongoc85review",
+        "billreview_0105",
+        "blmhuong",
+        "chucaofood",
+        "duongthoanco",
+        "giathilinh",
+        "hanhvt0711",
+        "haureview99",
+        "hloanphxx",
+        "hoangannn",
+        "hoanglinh01099",
+        "hoayogi",
+        "honganh.tran",
+        "hung.rv",
+        "huyenkiu1m52",
+        "iam_vietbo",
+        "juannguyensuit",
+        "khanhtra243",
+        "kimboopham",
+        "lieulunglinh9",
+        "linkcua",
+        "mebinreview1",
+        "meowreview38",
+        "mieriviu247",
+        "mikoxinhne",
+        "mitao1992",
+        "my.s.sm3",
+        "n_qcheng",
+        "ngminhhoang131102",
+        "ngocruby89hn",
+        "nguyenbinhh.220",
+        "nhatlinhneeeee",
+        "p_shiri",
+        "phdi03",
+        "phongsubi98",
+        "plin_minnie13",
+        "quynhmaioanh",
+        "storecuaka",
+        "synaeshy",
+        "thu.hng3187",
+        "thuycham_05",
+        "tientienreview03",
+        "tii.nefff",
+        "tina_nguyen99",
+        "tramtram_95",
+        "tran_lam18",
+        "tuanngocday",
+        "tuannguyen170221",
+        "tuhuyen2681",
+        "xunanh_kk",
+        "yeolan__",
+        "ynhien2411"
+      ],
+      "icc_train": 0.7611605521962653,
+      "gates": {
+        "global_0.001": {
+          "weights": [
+            [
+              0.009955946608589518,
+              0.5926917649171752,
+              -0.6026477115257655
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8408723342405227
+        },
+        "global_0.01": {
+          "weights": [
+            [
+              -0.04552867669559324,
+              0.5345224342529895,
+              -0.48899375755739444
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8436031413536866
+        },
+        "global_0.1": {
+          "weights": [
+            [
+              -0.05394274725628957,
+              0.2864699529297453,
+              -0.23252720567345617
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8555680357266753
+        },
+        "global_1.0": {
+          "weights": [
+            [
+              -0.005865674577556887,
+              0.04665554233332846,
+              -0.04078986775577165
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8661614388701318
+        },
+        "adaptive_0.001": {
+          "weights": [
+            [
+              -0.46050228211560246,
+              1.3880660134629608,
+              -0.9275637313473742
+            ],
+            [
+              0.4488572964722289,
+              -0.04265956293155094,
+              -0.40619773354067734
+            ],
+            [
+              0.4147224870396901,
+              -0.6229463208724056,
+              0.2082238338327157
+            ],
+            [
+              0.4896202576095372,
+              -1.12614882412195,
+              0.6365285665124133
+            ],
+            [
+              -0.044548980769503956,
+              -0.9935158253907724,
+              1.0380648061602806
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8299720851239538
+        },
+        "adaptive_0.01": {
+          "weights": [
+            [
+              -0.19673154579580834,
+              0.6452018246015444,
+              -0.4484702788057327
+            ],
+            [
+              0.19210623993136242,
+              0.05493669748695333,
+              -0.24704293741831598
+            ],
+            [
+              0.10239485976631035,
+              -0.10472889930741333,
+              0.0023340395411031375
+            ],
+            [
+              0.14046838481200052,
+              -0.2501520647114518,
+              0.10968367989945128
+            ],
+            [
+              0.010983190721975514,
+              -0.2002529635443361,
+              0.18926977282236077
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8412849956073152
+        },
+        "adaptive_0.1": {
+          "weights": [
+            [
+              -0.05683516123562755,
+              0.24528816048123564,
+              -0.1884529992456071
+            ],
+            [
+              0.020652274626967684,
+              0.09682454293203754,
+              -0.11747681755900534
+            ],
+            [
+              -0.008264719919107284,
+              0.037373088669368254,
+              -0.029108368750260852
+            ],
+            [
+              0.015918165263725994,
+              0.0012863248753790183,
+              -0.017204490139105036
+            ],
+            [
+              -0.015694890038628,
+              0.04677049156152323,
+              -0.031075601522895263
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8534518370236015
+        },
+        "adaptive_1.0": {
+          "weights": [
+            [
+              -0.006462951057931246,
+              0.045179670475372385,
+              -0.03871671941744112
+            ],
+            [
+              0.0034348824582734567,
+              0.022683721304161335,
+              -0.026118603762434797
+            ],
+            [
+              -0.0028105469548214924,
+              0.0100619942564721,
+              -0.007251447301650593
+            ],
+            [
+              0.002351233597568999,
+              0.004129647326917496,
+              -0.006480880924486486
+            ],
+            [
+              -0.0022955614948052608,
+              0.013651589595205321,
+              -0.01135602810040006
+            ]
+          ],
+          "converged": true,
+          "loss": 0.865228027127477
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "train_creators": [
+        "2chijbell",
+        "_babymelrz",
+        "_bbhk18",
+        "_halinhtran_",
+        "_khanhlinhh1804_",
+        "_meowmeow18_",
+        "_milourking",
+        "_pghihi",
+        "_thanhthuy.hhvn_",
+        "_tradangditam",
+        "_ttb_",
+        "aisha.wyn",
+        "aloynhunghe",
+        "amypham2159",
+        "anhthw541",
+        "anphuongtruong",
+        "aodai_forher",
+        "bachluuduong",
+        "baokhuyensusan",
+        "baongoc85review",
+        "billreview_0105",
+        "blmhuong",
+        "bon.yeume",
+        "bon_bosicula",
+        "bychloenguyen",
+        "c.b.495",
+        "cakhongmap",
+        "changiu110",
+        "chloepham1002",
+        "chucaofood",
+        "chukatureview",
+        "chutprincess",
+        "ciin",
+        "crushing.crunchy_",
+        "dangminhreview",
+        "danphuongreview",
+        "deniegem",
+        "depngo1303",
+        "dinhh.24",
+        "dinhquynhlan_",
+        "do.hoang.quan",
+        "dqlam147",
+        "dtuanh02",
+        "ducdongian.rv",
+        "dungomachi",
+        "duongocvlog",
+        "duongthoanco",
+        "duongtieuhuy99",
+        "embeautyinc_news",
+        "giadinhmilkne",
+        "gialinhok",
+        "giangruby37",
+        "giathilinh",
+        "hachanhsaneee",
+        "haiphuongbathao",
+        "halinhofficial",
+        "hangluna.official",
+        "hanhvt0711",
+        "haureview99",
+        "hieuc0nsau",
+        "hloanphxx",
+        "hoanganh.officials",
+        "hoangannn",
+        "hoanglinh01099",
+        "hoanglut",
+        "hoangthachhh",
+        "hoangyentp",
+        "hoayogi",
+        "honganh.tran",
+        "hung.rv",
+        "huongcom26",
+        "huongthuf",
+        "huyenkiu1m52",
+        "huyenxemxinh",
+        "huylong.ng",
+        "huynhmy075",
+        "huynhtranynhi.1806",
+        "huynhtu150797",
+        "huyquang.2000",
+        "iam_vietbo",
+        "iamjayden94",
+        "imfish9610",
+        "innis_stu",
+        "juannguyensuit",
+        "kamuimammam",
+        "kellyhuynh.85",
+        "khanhhuyen_1311",
+        "khanhtra243",
+        "kidkid2908",
+        "kim.luyen_laplalaplanh",
+        "kimboopham",
+        "klinhkltinh",
+        "klynh.10",
+        "lan_huong0502",
+        "lehuynhbaotran0704",
+        "lieulunglinh9",
+        "lila68b",
+        "lilymyanhhouse",
+        "linh.ne2008",
+        "linkcua",
+        "loctomo9",
+        "lovely_mother_pig",
+        "lucnguyencris",
+        "maihoangb",
+        "maiyen3366",
+        "mebinreview1",
+        "meimei8866",
+        "mekemsocmo161",
+        "meminne96",
+        "memit6_6",
+        "menhimreview",
+        "menhoilamhet",
+        "meowreview38",
+        "meshushi121",
+        "mesudauiu",
+        "mieriviu247",
+        "miibeo.daily",
+        "mikoxinhne",
+        "mikyeon_z",
+        "minchimoah2",
+        "minhhuyendayroi",
+        "mitao1992",
+        "mocthanh07",
+        "morri_26",
+        "mr.cunghe",
+        "muagi.reviewdo",
+        "my.s.sm3",
+        "mya_house",
+        "mytamne.02",
+        "n_qcheng",
+        "nammeodeyy",
+        "namoinam",
+        "naneuyennhi",
+        "nanh.mai",
+        "ngane232",
+        "nganhuane",
+        "ngdiuthen",
+        "nghuwgg",
+        "ngminhhoang131102",
+        "ngockhanh_review",
+        "ngocruby89hn",
+        "ngocsun.01",
+        "nguyenbinhh.220",
+        "nguyenlytd252",
+        "nguyenmyhie_p",
+        "nguyentrandongthuc1701",
+        "nguyenvo7997",
+        "ngxcnguyen04",
+        "nhabibo16",
+        "nhatlinhneeeee",
+        "nhatranbeautylife0603",
+        "nhung_dailyvlog",
+        "nthcamne21",
+        "nyuyen.dung",
+        "ohnanareview",
+        "oilinhday",
+        "p_shiri",
+        "phdi03",
+        "phongsubi98",
+        "phuepwintphyu00",
+        "phun.anh",
+        "picpixpik",
+        "plin_minnie13",
+        "pnkhaai_18",
+        "ptahyew",
+        "quynhmaioanh",
+        "rosean_24",
+        "salimhwg",
+        "samsam_m53",
+        "sara12102016",
+        "simplemanlegacy",
+        "soobin.hoangson_official",
+        "sssssoulna",
+        "storecuaka",
+        "susuunbox",
+        "synaeshy",
+        "t.zen_n",
+        "tamaianh.94",
+        "tamesamsim",
+        "tantan_ponpon",
+        "teresa_phuonguyen",
+        "thaison0420",
+        "than_ngoc_hue",
+        "thanh.pahn",
+        "thanhhieune3",
+        "thanhmai081218",
+        "thanhnamlx93",
+        "thaotien_family24",
+        "thetrinh_review",
+        "thu.hng3187",
+        "thubee26",
+        "thuminhkt",
+        "thutiensinh68",
+        "thuycham_05",
+        "thuyjenjenletsgo",
+        "thybui.__",
+        "tienmynee",
+        "tientienreview03",
+        "tieubachtho199",
+        "tieuyen5592",
+        "tii.nefff",
+        "tina_nguyen99",
+        "tnhadinh",
+        "tolatramyday",
+        "trameebui98",
+        "tramtram_95",
+        "tran_lam18",
+        "trang.pham.1703",
+        "trangdaisy_review",
+        "trucanh.nguyen98",
+        "trucdao14.09",
+        "truong.ngoclan9x",
+        "ttruc.__",
+        "tuanngocday",
+        "tuannguyen170221",
+        "tuhuyen2681",
+        "tuyetnganoi",
+        "tuytching04",
+        "vietthienthu",
+        "vuhabangbang",
+        "vyiiee03",
+        "vzy0501",
+        "whynotchaooo",
+        "xinhxinh2414",
+        "xunanh_kk",
+        "yendan7",
+        "yenxu984",
+        "yeolan__",
+        "ynhien2411"
+      ],
+      "validation_creators": [
+        "_nhpa92_",
+        "annaphuonghang_",
+        "aophitofthuyn",
+        "apinvy",
+        "baothichlammau",
+        "bounreview",
+        "buithuytrangne",
+        "chanhealthy",
+        "choubabi28",
+        "chowunboxing",
+        "dt.hacks",
+        "duongdeofficial",
+        "giadinhduahau07",
+        "giangyen_",
+        "glambaby_",
+        "goovietnam",
+        "hanhvu996",
+        "hitthatplayground",
+        "julie_ulie",
+        "kartychang",
+        "khanhngan.vivian",
+        "khocongnghe",
+        "liendayroi",
+        "linhh_han",
+        "linhhaman1507",
+        "loncungdautay245",
+        "lucie.tuvy68",
+        "mecunmiu06",
+        "meembun234",
+        "mehanaxinh",
+        "mei.mei.oi",
+        "memamgao",
+        "meomeoporsche",
+        "metombongtep",
+        "mnhi_0",
+        "nangmothantho",
+        "nguyenly_2302",
+        "nguyennhat.1008",
+        "p.vzien08",
+        "phamquynhhoaa",
+        "phamsontrang",
+        "phanhnguyensvm",
+        "phongka173",
+        "ppthaoreview",
+        "rinabeauty859",
+        "taplamreview00",
+        "tasee_tasee",
+        "teoemthonha",
+        "tetelinh",
+        "thaivanbui",
+        "thanhanm65",
+        "truongshy",
+        "tunauan68",
+        "tuongot_sieucayyy",
+        "yencunz94",
+        "yenncd_review",
+        "yennguyenalicia"
+      ],
+      "icc_train": 0.7750246027446617,
+      "gates": {
+        "global_0.001": {
+          "weights": [
+            [
+              0.05180338827108424,
+              0.571581022332345,
+              -0.6233844106034279
+            ]
+          ],
+          "converged": true,
+          "loss": 0.831426819092778
+        },
+        "global_0.01": {
+          "weights": [
+            [
+              -0.006056366894891629,
+              0.5099747321607437,
+              -0.5039183652658532
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8341289339270104
+        },
+        "global_0.1": {
+          "weights": [
+            [
+              -0.034311351653644996,
+              0.2675731670398995,
+              -0.2332618153862546
+            ]
+          ],
+          "converged": true,
+          "loss": 0.845363256587984
+        },
+        "global_1.0": {
+          "weights": [
+            [
+              -0.002823796066418284,
+              0.04323033082294924,
+              -0.04040653475653093
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8549668276683754
+        },
+        "adaptive_0.001": {
+          "weights": [
+            [
+              -0.3578909619376843,
+              1.4534079589466127,
+              -1.0955169970089262
+            ],
+            [
+              0.44974944490803886,
+              0.03126879883362439,
+              -0.48101824374166097
+            ],
+            [
+              0.5940534315872148,
+              -0.7508516824878798,
+              0.15679825090066762
+            ],
+            [
+              0.04424402680135707,
+              -1.0531763419275073,
+              1.0089323151261491
+            ],
+            [
+              -0.05085857998007596,
+              -1.1681510970577367,
+              1.2190096770378125
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8177777617661708
+        },
+        "adaptive_0.01": {
+          "weights": [
+            [
+              -0.17212290555833723,
+              0.6467422308567097,
+              -0.4746193252983686
+            ],
+            [
+              0.1866749428394933,
+              0.09022429625543626,
+              -0.27689923909493025
+            ],
+            [
+              0.12505021994196333,
+              -0.17246767476155275,
+              0.04741745481958926
+            ],
+            [
+              0.0750416398511069,
+              -0.235287221807502,
+              0.16024558195639463
+            ],
+            [
+              0.029108552141677346,
+              -0.26614617721101774,
+              0.23703762506934029
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8310645659680451
+        },
+        "adaptive_0.1": {
+          "weights": [
+            [
+              -0.04058117656037155,
+              0.22937382865732386,
+              -0.1887926520969528
+            ],
+            [
+              0.022471071460396945,
+              0.10348282828616881,
+              -0.12595389974656618
+            ],
+            [
+              -0.0036828189564938876,
+              0.023429984742507515,
+              -0.01974716578601365
+            ],
+            [
+              0.01195700037360184,
+              0.0008734824172168995,
+              -0.012830482790818677
+            ],
+            [
+              -0.008481375234806663,
+              0.0316392238443749,
+              -0.023157848609568474
+            ]
+          ],
+          "converged": true,
+          "loss": 0.843225382251236
+        },
+        "adaptive_1.0": {
+          "weights": [
+            [
+              -0.0035136680610059197,
+              0.04180852099848642,
+              -0.03829485293748026
+            ],
+            [
+              0.004169359394337225,
+              0.02308853911826336,
+              -0.027257898512600576
+            ],
+            [
+              -0.002123199800369036,
+              0.008159624434046626,
+              -0.006036424633677621
+            ],
+            [
+              0.0022595826797661978,
+              0.003811336620577905,
+              -0.006070919300344119
+            ],
+            [
+              -0.0012830594594531479,
+              0.01155502589891652,
+              -0.010271966439463393
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8540604876667057
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "train_creators": [
+        "_babymelrz",
+        "_bbhk18",
+        "_khanhlinhh1804_",
+        "_milourking",
+        "_nhpa92_",
+        "_pghihi",
+        "_tradangditam",
+        "_ttb_",
+        "aisha.wyn",
+        "aloynhunghe",
+        "amypham2159",
+        "anhthw541",
+        "annaphuonghang_",
+        "aophitofthuyn",
+        "apinvy",
+        "baokhuyensusan",
+        "baongoc85review",
+        "baothichlammau",
+        "billreview_0105",
+        "blmhuong",
+        "bon.yeume",
+        "bon_bosicula",
+        "bounreview",
+        "buithuytrangne",
+        "bychloenguyen",
+        "c.b.495",
+        "cakhongmap",
+        "changiu110",
+        "chanhealthy",
+        "chloepham1002",
+        "choubabi28",
+        "chowunboxing",
+        "chucaofood",
+        "chukatureview",
+        "ciin",
+        "dangminhreview",
+        "danphuongreview",
+        "deniegem",
+        "depngo1303",
+        "dinhh.24",
+        "do.hoang.quan",
+        "dt.hacks",
+        "dtuanh02",
+        "ducdongian.rv",
+        "dungomachi",
+        "duongdeofficial",
+        "duongthoanco",
+        "duongtieuhuy99",
+        "embeautyinc_news",
+        "giadinhduahau07",
+        "giadinhmilkne",
+        "giangyen_",
+        "giathilinh",
+        "glambaby_",
+        "goovietnam",
+        "hachanhsaneee",
+        "haiphuongbathao",
+        "hangluna.official",
+        "hanhvt0711",
+        "hanhvu996",
+        "haureview99",
+        "hieuc0nsau",
+        "hitthatplayground",
+        "hloanphxx",
+        "hoanganh.officials",
+        "hoangannn",
+        "hoanglinh01099",
+        "hoanglut",
+        "hoangthachhh",
+        "hoangyentp",
+        "hoayogi",
+        "honganh.tran",
+        "hung.rv",
+        "huongthuf",
+        "huyenkiu1m52",
+        "huyenxemxinh",
+        "huynhmy075",
+        "huynhtranynhi.1806",
+        "huynhtu150797",
+        "huyquang.2000",
+        "iam_vietbo",
+        "imfish9610",
+        "innis_stu",
+        "juannguyensuit",
+        "julie_ulie",
+        "kamuimammam",
+        "kartychang",
+        "khanhhuyen_1311",
+        "khanhngan.vivian",
+        "khanhtra243",
+        "khocongnghe",
+        "kidkid2908",
+        "kimboopham",
+        "klinhkltinh",
+        "klynh.10",
+        "lan_huong0502",
+        "liendayroi",
+        "lieulunglinh9",
+        "lila68b",
+        "lilymyanhhouse",
+        "linhh_han",
+        "linhhaman1507",
+        "linkcua",
+        "loctomo9",
+        "loncungdautay245",
+        "lucie.tuvy68",
+        "lucnguyencris",
+        "maiyen3366",
+        "mebinreview1",
+        "mecunmiu06",
+        "meembun234",
+        "mehanaxinh",
+        "mei.mei.oi",
+        "meimei8866",
+        "mekemsocmo161",
+        "memamgao",
+        "menhimreview",
+        "menhoilamhet",
+        "meomeoporsche",
+        "meowreview38",
+        "metombongtep",
+        "mieriviu247",
+        "mikoxinhne",
+        "mikyeon_z",
+        "minchimoah2",
+        "minhhuyendayroi",
+        "mitao1992",
+        "mnhi_0",
+        "mocthanh07",
+        "mr.cunghe",
+        "muagi.reviewdo",
+        "my.s.sm3",
+        "mytamne.02",
+        "n_qcheng",
+        "nammeodeyy",
+        "namoinam",
+        "nangmothantho",
+        "nanh.mai",
+        "ngane232",
+        "nganhuane",
+        "ngdiuthen",
+        "nghuwgg",
+        "ngminhhoang131102",
+        "ngocruby89hn",
+        "ngocsun.01",
+        "nguyenbinhh.220",
+        "nguyenly_2302",
+        "nguyenlytd252",
+        "nguyenmyhie_p",
+        "nguyennhat.1008",
+        "nguyentrandongthuc1701",
+        "nhatlinhneeeee",
+        "nhatranbeautylife0603",
+        "nhung_dailyvlog",
+        "nthcamne21",
+        "nyuyen.dung",
+        "p.vzien08",
+        "p_shiri",
+        "phamquynhhoaa",
+        "phamsontrang",
+        "phanhnguyensvm",
+        "phdi03",
+        "phongka173",
+        "phongsubi98",
+        "phun.anh",
+        "plin_minnie13",
+        "pnkhaai_18",
+        "ppthaoreview",
+        "ptahyew",
+        "quynhmaioanh",
+        "rinabeauty859",
+        "salimhwg",
+        "samsam_m53",
+        "sara12102016",
+        "simplemanlegacy",
+        "soobin.hoangson_official",
+        "sssssoulna",
+        "storecuaka",
+        "susuunbox",
+        "synaeshy",
+        "t.zen_n",
+        "tamaianh.94",
+        "tamesamsim",
+        "taplamreview00",
+        "tasee_tasee",
+        "teoemthonha",
+        "teresa_phuonguyen",
+        "tetelinh",
+        "thaison0420",
+        "thaivanbui",
+        "than_ngoc_hue",
+        "thanhanm65",
+        "thanhhieune3",
+        "thanhnamlx93",
+        "thetrinh_review",
+        "thu.hng3187",
+        "thuminhkt",
+        "thuycham_05",
+        "tienmynee",
+        "tientienreview03",
+        "tii.nefff",
+        "tina_nguyen99",
+        "tnhadinh",
+        "tramtram_95",
+        "tran_lam18",
+        "trang.pham.1703",
+        "trangdaisy_review",
+        "trucdao14.09",
+        "truong.ngoclan9x",
+        "truongshy",
+        "tuanngocday",
+        "tuannguyen170221",
+        "tuhuyen2681",
+        "tunauan68",
+        "tuongot_sieucayyy",
+        "tuytching04",
+        "vietthienthu",
+        "vuhabangbang",
+        "vyiiee03",
+        "whynotchaooo",
+        "xinhxinh2414",
+        "xunanh_kk",
+        "yencunz94",
+        "yendan7",
+        "yenncd_review",
+        "yennguyenalicia",
+        "yenxu984",
+        "yeolan__",
+        "ynhien2411"
+      ],
+      "validation_creators": [
+        "2chijbell",
+        "_halinhtran_",
+        "_meowmeow18_",
+        "_thanhthuy.hhvn_",
+        "anphuongtruong",
+        "aodai_forher",
+        "bachluuduong",
+        "chutprincess",
+        "crushing.crunchy_",
+        "dinhquynhlan_",
+        "dqlam147",
+        "duongocvlog",
+        "gialinhok",
+        "giangruby37",
+        "halinhofficial",
+        "huongcom26",
+        "huylong.ng",
+        "iamjayden94",
+        "kellyhuynh.85",
+        "kim.luyen_laplalaplanh",
+        "lehuynhbaotran0704",
+        "linh.ne2008",
+        "lovely_mother_pig",
+        "maihoangb",
+        "meminne96",
+        "memit6_6",
+        "meshushi121",
+        "mesudauiu",
+        "miibeo.daily",
+        "morri_26",
+        "mya_house",
+        "naneuyennhi",
+        "ngockhanh_review",
+        "nguyenvo7997",
+        "ngxcnguyen04",
+        "nhabibo16",
+        "ohnanareview",
+        "oilinhday",
+        "phuepwintphyu00",
+        "picpixpik",
+        "rosean_24",
+        "tantan_ponpon",
+        "thanh.pahn",
+        "thanhmai081218",
+        "thaotien_family24",
+        "thubee26",
+        "thutiensinh68",
+        "thuyjenjenletsgo",
+        "thybui.__",
+        "tieubachtho199",
+        "tieuyen5592",
+        "tolatramyday",
+        "trameebui98",
+        "trucanh.nguyen98",
+        "ttruc.__",
+        "tuyetnganoi",
+        "vzy0501"
+      ],
+      "icc_train": 0.7565321023045339,
+      "gates": {
+        "global_0.001": {
+          "weights": [
+            [
+              0.1313319891503619,
+              0.5954848707559968,
+              -0.7268168599063554
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8460816199078235
+        },
+        "global_0.01": {
+          "weights": [
+            [
+              0.04295942409127127,
+              0.522413464860387,
+              -0.565372888951657
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8493118418467671
+        },
+        "global_0.1": {
+          "weights": [
+            [
+              -0.024032282352874863,
+              0.27736893897570747,
+              -0.2533366566228319
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8618651912664804
+        },
+        "global_1.0": {
+          "weights": [
+            [
+              -0.0017353935870051535,
+              0.045821387979581726,
+              -0.04408599439257656
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8727397021083795
+        },
+        "adaptive_0.001": {
+          "weights": [
+            [
+              -0.3390049563999474,
+              1.3967529022695615,
+              -1.057747945869617
+            ],
+            [
+              0.6806686997742045,
+              0.061073533191321916,
+              -0.7417422329655264
+            ],
+            [
+              0.3356597645908925,
+              -0.6329704075292953,
+              0.29731064293840376
+            ],
+            [
+              0.03512240827645199,
+              -1.0623966337337327,
+              1.0272742254572813
+            ],
+            [
+              -0.2805041948629013,
+              -1.0513377403473778,
+              1.3318419352102793
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8312505592693085
+        },
+        "adaptive_0.01": {
+          "weights": [
+            [
+              -0.1694488914268273,
+              0.6309430072896022,
+              -0.4614941158627738
+            ],
+            [
+              0.2861545626145214,
+              0.10843663917965006,
+              -0.3945912017941715
+            ],
+            [
+              0.0894963843987945,
+              -0.11766759321854882,
+              0.0281712088197538
+            ],
+            [
+              0.12029126811895063,
+              -0.27629861375669584,
+              0.15600734563774474
+            ],
+            [
+              -0.0056116097931183245,
+              -0.23872480869947268,
+              0.24433641849259072
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8451562723870181
+        },
+        "adaptive_0.1": {
+          "weights": [
+            [
+              -0.03531797618082194,
+              0.2339315872436116,
+              -0.1986136110627903
+            ],
+            [
+              0.04786928844277459,
+              0.10574980901402738,
+              -0.15361909745680186
+            ],
+            [
+              -0.004925828519610062,
+              0.03202969489483018,
+              -0.027103866375220057
+            ],
+            [
+              0.0217771339176248,
+              -0.003944075079942255,
+              -0.017833058837682478
+            ],
+            [
+              -0.013160012930013499,
+              0.04069953270813491,
+              -0.027539519778121465
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8588751557451642
+        },
+        "adaptive_1.0": {
+          "weights": [
+            [
+              -0.0026015045890908405,
+              0.04413815638516941,
+              -0.04153665179607854
+            ],
+            [
+              0.008128102562623963,
+              0.023983151011491524,
+              -0.03211125357411553
+            ],
+            [
+              -0.002098783724439725,
+              0.009619503480184243,
+              -0.007520719755744496
+            ],
+            [
+              0.0034599210944682214,
+              0.0037290414522352764,
+              -0.00718896254670347
+            ],
+            [
+              -0.0018093154072242265,
+              0.013452515646360779,
+              -0.011643200239136562
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8715490413925345
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "train_creators": [
+        "2chijbell",
+        "_babymelrz",
+        "_halinhtran_",
+        "_meowmeow18_",
+        "_milourking",
+        "_nhpa92_",
+        "_pghihi",
+        "_thanhthuy.hhvn_",
+        "_ttb_",
+        "amypham2159",
+        "anhthw541",
+        "annaphuonghang_",
+        "anphuongtruong",
+        "aodai_forher",
+        "aophitofthuyn",
+        "apinvy",
+        "bachluuduong",
+        "baokhuyensusan",
+        "baongoc85review",
+        "baothichlammau",
+        "billreview_0105",
+        "blmhuong",
+        "bon.yeume",
+        "bon_bosicula",
+        "bounreview",
+        "buithuytrangne",
+        "bychloenguyen",
+        "chanhealthy",
+        "choubabi28",
+        "chowunboxing",
+        "chucaofood",
+        "chukatureview",
+        "chutprincess",
+        "crushing.crunchy_",
+        "danphuongreview",
+        "dinhquynhlan_",
+        "dqlam147",
+        "dt.hacks",
+        "dtuanh02",
+        "dungomachi",
+        "duongdeofficial",
+        "duongocvlog",
+        "duongthoanco",
+        "embeautyinc_news",
+        "giadinhduahau07",
+        "giadinhmilkne",
+        "gialinhok",
+        "giangruby37",
+        "giangyen_",
+        "giathilinh",
+        "glambaby_",
+        "goovietnam",
+        "halinhofficial",
+        "hanhvt0711",
+        "hanhvu996",
+        "haureview99",
+        "hitthatplayground",
+        "hloanphxx",
+        "hoanganh.officials",
+        "hoangannn",
+        "hoanglinh01099",
+        "hoanglut",
+        "hoangyentp",
+        "hoayogi",
+        "honganh.tran",
+        "hung.rv",
+        "huongcom26",
+        "huongthuf",
+        "huyenkiu1m52",
+        "huyenxemxinh",
+        "huylong.ng",
+        "huyquang.2000",
+        "iam_vietbo",
+        "iamjayden94",
+        "innis_stu",
+        "juannguyensuit",
+        "julie_ulie",
+        "kamuimammam",
+        "kartychang",
+        "kellyhuynh.85",
+        "khanhngan.vivian",
+        "khanhtra243",
+        "khocongnghe",
+        "kidkid2908",
+        "kim.luyen_laplalaplanh",
+        "kimboopham",
+        "klynh.10",
+        "lehuynhbaotran0704",
+        "liendayroi",
+        "lieulunglinh9",
+        "lilymyanhhouse",
+        "linh.ne2008",
+        "linhh_han",
+        "linhhaman1507",
+        "linkcua",
+        "loctomo9",
+        "loncungdautay245",
+        "lovely_mother_pig",
+        "lucie.tuvy68",
+        "maihoangb",
+        "mebinreview1",
+        "mecunmiu06",
+        "meembun234",
+        "mehanaxinh",
+        "mei.mei.oi",
+        "meimei8866",
+        "memamgao",
+        "meminne96",
+        "memit6_6",
+        "menhimreview",
+        "menhoilamhet",
+        "meomeoporsche",
+        "meowreview38",
+        "meshushi121",
+        "mesudauiu",
+        "metombongtep",
+        "mieriviu247",
+        "miibeo.daily",
+        "mikoxinhne",
+        "mitao1992",
+        "mnhi_0",
+        "morri_26",
+        "mr.cunghe",
+        "muagi.reviewdo",
+        "my.s.sm3",
+        "mya_house",
+        "n_qcheng",
+        "nammeodeyy",
+        "naneuyennhi",
+        "nangmothantho",
+        "nanh.mai",
+        "nganhuane",
+        "nghuwgg",
+        "ngminhhoang131102",
+        "ngockhanh_review",
+        "ngocruby89hn",
+        "ngocsun.01",
+        "nguyenbinhh.220",
+        "nguyenly_2302",
+        "nguyenmyhie_p",
+        "nguyennhat.1008",
+        "nguyenvo7997",
+        "ngxcnguyen04",
+        "nhabibo16",
+        "nhatlinhneeeee",
+        "nhung_dailyvlog",
+        "nthcamne21",
+        "nyuyen.dung",
+        "ohnanareview",
+        "oilinhday",
+        "p.vzien08",
+        "p_shiri",
+        "phamquynhhoaa",
+        "phamsontrang",
+        "phanhnguyensvm",
+        "phdi03",
+        "phongka173",
+        "phongsubi98",
+        "phuepwintphyu00",
+        "phun.anh",
+        "picpixpik",
+        "plin_minnie13",
+        "pnkhaai_18",
+        "ppthaoreview",
+        "quynhmaioanh",
+        "rinabeauty859",
+        "rosean_24",
+        "samsam_m53",
+        "simplemanlegacy",
+        "soobin.hoangson_official",
+        "storecuaka",
+        "susuunbox",
+        "synaeshy",
+        "t.zen_n",
+        "tamaianh.94",
+        "tantan_ponpon",
+        "taplamreview00",
+        "tasee_tasee",
+        "teoemthonha",
+        "teresa_phuonguyen",
+        "tetelinh",
+        "thaivanbui",
+        "thanh.pahn",
+        "thanhanm65",
+        "thanhhieune3",
+        "thanhmai081218",
+        "thaotien_family24",
+        "thu.hng3187",
+        "thubee26",
+        "thuminhkt",
+        "thutiensinh68",
+        "thuycham_05",
+        "thuyjenjenletsgo",
+        "thybui.__",
+        "tientienreview03",
+        "tieubachtho199",
+        "tieuyen5592",
+        "tii.nefff",
+        "tina_nguyen99",
+        "tnhadinh",
+        "tolatramyday",
+        "trameebui98",
+        "tramtram_95",
+        "tran_lam18",
+        "trang.pham.1703",
+        "trucanh.nguyen98",
+        "truong.ngoclan9x",
+        "truongshy",
+        "ttruc.__",
+        "tuanngocday",
+        "tuannguyen170221",
+        "tuhuyen2681",
+        "tunauan68",
+        "tuongot_sieucayyy",
+        "tuyetnganoi",
+        "tuytching04",
+        "vietthienthu",
+        "vuhabangbang",
+        "vyiiee03",
+        "vzy0501",
+        "whynotchaooo",
+        "xinhxinh2414",
+        "xunanh_kk",
+        "yencunz94",
+        "yenncd_review",
+        "yennguyenalicia",
+        "yenxu984",
+        "yeolan__",
+        "ynhien2411"
+      ],
+      "validation_creators": [
+        "_bbhk18",
+        "_khanhlinhh1804_",
+        "_tradangditam",
+        "aisha.wyn",
+        "aloynhunghe",
+        "c.b.495",
+        "cakhongmap",
+        "changiu110",
+        "chloepham1002",
+        "ciin",
+        "dangminhreview",
+        "deniegem",
+        "depngo1303",
+        "dinhh.24",
+        "do.hoang.quan",
+        "ducdongian.rv",
+        "duongtieuhuy99",
+        "hachanhsaneee",
+        "haiphuongbathao",
+        "hangluna.official",
+        "hieuc0nsau",
+        "hoangthachhh",
+        "huynhmy075",
+        "huynhtranynhi.1806",
+        "huynhtu150797",
+        "imfish9610",
+        "khanhhuyen_1311",
+        "klinhkltinh",
+        "lan_huong0502",
+        "lila68b",
+        "lucnguyencris",
+        "maiyen3366",
+        "mekemsocmo161",
+        "mikyeon_z",
+        "minchimoah2",
+        "minhhuyendayroi",
+        "mocthanh07",
+        "mytamne.02",
+        "namoinam",
+        "ngane232",
+        "ngdiuthen",
+        "nguyenlytd252",
+        "nguyentrandongthuc1701",
+        "nhatranbeautylife0603",
+        "ptahyew",
+        "salimhwg",
+        "sara12102016",
+        "sssssoulna",
+        "tamesamsim",
+        "thaison0420",
+        "than_ngoc_hue",
+        "thanhnamlx93",
+        "thetrinh_review",
+        "tienmynee",
+        "trangdaisy_review",
+        "trucdao14.09",
+        "yendan7"
+      ],
+      "icc_train": 0.7595406661134211,
+      "gates": {
+        "global_0.001": {
+          "weights": [
+            [
+              0.01995696779797488,
+              0.594992451753288,
+              -0.6149494195512639
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8193825045630698
+        },
+        "global_0.01": {
+          "weights": [
+            [
+              -0.036920319017779674,
+              0.5356340164998784,
+              -0.498713697482103
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8221728976937039
+        },
+        "global_0.1": {
+          "weights": [
+            [
+              -0.0515351824620501,
+              0.28899464462864555,
+              -0.2374594621665961
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8343659815957802
+        },
+        "global_1.0": {
+          "weights": [
+            [
+              -0.005586155482993798,
+              0.04765291289094056,
+              -0.042066757407946805
+            ]
+          ],
+          "converged": true,
+          "loss": 0.845354274007707
+        },
+        "adaptive_0.001": {
+          "weights": [
+            [
+              -0.4780494110294345,
+              1.4249673961977984,
+              -0.9469179851683549
+            ],
+            [
+              0.5028825604777779,
+              -0.09896094931218945,
+              -0.4039216111655867
+            ],
+            [
+              0.5202830493412658,
+              -0.6591082137100107,
+              0.13882516436874373
+            ],
+            [
+              0.4698311164577977,
+              -1.121586152941371,
+              0.6517550364835731
+            ],
+            [
+              0.03119543683986969,
+              -0.9480729100271046,
+              0.9168774731872317
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8072331021174599
+        },
+        "adaptive_0.01": {
+          "weights": [
+            [
+              -0.21796574529908555,
+              0.692563559215849,
+              -0.4745978139167672
+            ],
+            [
+              0.2513516991389061,
+              -0.02001509106906562,
+              -0.23133660806983938
+            ],
+            [
+              0.1301076194872266,
+              -0.13079635196034897,
+              0.000688732473122785
+            ],
+            [
+              0.17048718324420944,
+              -0.2550517776197968,
+              0.08456459437558705
+            ],
+            [
+              0.03373094781172277,
+              -0.21001497914376638,
+              0.17628403133204343
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8193536937668109
+        },
+        "adaptive_0.1": {
+          "weights": [
+            [
+              -0.057415705626604856,
+              0.24909476090311333,
+              -0.1916790552765078
+            ],
+            [
+              0.037639376223612,
+              0.07835598411247685,
+              -0.11599536033608891
+            ],
+            [
+              -0.004935782244558506,
+              0.035058134595065245,
+              -0.030122352350506653
+            ],
+            [
+              0.021403607474946542,
+              0.000534385162492964,
+              -0.021937992637439674
+            ],
+            [
+              -0.013530558184118482,
+              0.04788595796554598,
+              -0.03435539978142728
+            ]
+          ],
+          "converged": true,
+          "loss": 0.83237149118305
+        },
+        "adaptive_1.0": {
+          "weights": [
+            [
+              -0.006272675394926755,
+              0.045970963853907774,
+              -0.039698288458980914
+            ],
+            [
+              0.0055846541875539755,
+              0.021529672386596387,
+              -0.02711432657415031
+            ],
+            [
+              -0.0024490342860982303,
+              0.010236094937463698,
+              -0.007787060651365466
+            ],
+            [
+              0.003075515834017127,
+              0.00431418642170914,
+              -0.007389702255726259
+            ],
+            [
+              -0.0021206145673998123,
+              0.014560040671362984,
+              -0.012439426103963178
+            ]
+          ],
+          "converged": true,
+          "loss": 0.8443585975175949
+        }
+      }
+    }
+  ],
+  "final_fit": {
+    "icc_train": 0.7616260867171549,
+    "gates": {
+      "global_0.001": {
+        "weights": [
+          [
+            0.03229756698129404,
+            0.47227893353267464,
+            -0.5045765005139639
+          ]
+        ],
+        "converged": true,
+        "loss": 0.850033029808436
+      },
+      "global_0.01": {
+        "weights": [
+          [
+            -0.011666690039383039,
+            0.42636262820374915,
+            -0.4146959381643692
+          ]
+        ],
+        "converged": true,
+        "loss": 0.8518699094135288
+      },
+      "global_0.1": {
+        "weights": [
+          [
+            -0.03620649183630866,
+            0.22792030299290308,
+            -0.1917138111565948
+          ]
+        ],
+        "converged": true,
+        "loss": 0.8597431257774502
+      },
+      "global_1.0": {
+        "weights": [
+          [
+            -0.004830043305614644,
+            0.03756548795971206,
+            -0.032735444654097404
+          ]
+        ],
+        "converged": true,
+        "loss": 0.8665771638511681
+      },
+      "adaptive_0.001": {
+        "weights": [
+          [
+            -0.31555356797634837,
+            1.2860874000785771,
+            -0.9705338321022318
+          ],
+          [
+            0.3815152923451574,
+            0.03263004394171693,
+            -0.41414533628687134
+          ],
+          [
+            0.5898246837176262,
+            -0.5544696474450967,
+            -0.03535503627252975
+          ],
+          [
+            0.5024260915538077,
+            -1.3969087706079222,
+            0.8944826790541128
+          ],
+          [
+            -0.4014107208797398,
+            -0.9581070828293173,
+            1.3595178037090532
+          ]
+        ],
+        "converged": true,
+        "loss": 0.8342465934833919
+      },
+      "adaptive_0.01": {
+        "weights": [
+          [
+            -0.1746274182472175,
+            0.5765696093986831,
+            -0.4019421911514666
+          ],
+          [
+            0.20547240411553608,
+            0.06860261806221189,
+            -0.2740750221777488
+          ],
+          [
+            0.12805550225867246,
+            -0.10465172513801724,
+            -0.023403777120655264
+          ],
+          [
+            0.1784646447721677,
+            -0.37365139322669555,
+            0.19518674845452738
+          ],
+          [
+            -0.0698028438999068,
+            -0.2508500187434859,
+            0.32065286264339193
+          ]
+        ],
+        "converged": true,
+        "loss": 0.8478624019823868
+      },
+      "adaptive_0.1": {
+        "weights": [
+          [
+            -0.0413908189388049,
+            0.19839691126833792,
+            -0.157006092329533
+          ],
+          [
+            0.030119597520120115,
+            0.08065015706325135,
+            -0.11076975458337168
+          ],
+          [
+            -0.001073986033249485,
+            0.02878946728576685,
+            -0.02771548125251722
+          ],
+          [
+            0.023319123667869184,
+            -0.02124717745766673,
+            -0.0020719462102024083
+          ],
+          [
+            -0.019139607349997114,
+            0.02448685764920294,
+            -0.00534725029920587
+          ]
+        ],
+        "converged": true,
+        "loss": 0.8581670224736347
+      },
+      "adaptive_1.0": {
+        "weights": [
+          [
+            -0.005190670799145381,
+            0.03635988973426954,
+            -0.03116921893512388
+          ],
+          [
+            0.004021058417553465,
+            0.018377900831797047,
+            -0.022398959249350474
+          ],
+          [
+            -0.0018605244963353226,
+            0.008358513915298295,
+            -0.006497989418962996
+          ],
+          [
+            0.0027791950314550746,
+            0.001057764106811088,
+            -0.0038369591382661633
+          ],
+          [
+            -0.002943893456246344,
+            0.009885461154267127,
+            -0.006941567698020816
+          ]
+        ],
+        "converged": true,
+        "loss": 0.8659672106162675
+      }
+    }
+  }
+}

@@ -101,10 +101,51 @@ The concise submission version is `paper_upgrade/aciids_lncs_draft/submission_ln
 
 Read `paper_upgrade/artifacts/ROUND8_SOURCE_PANEL_AND_REPAIR.md` before new analysis or manuscript edits. Public ViTIED source snapshots exist for all 7,046 selected videos. Of 3,621 selected zero-coded durations, 919 have a positive duration at another scrape. Repairing those 919 values in a post-hoc refit changes CatBoost D--B from `+0.0466` to `+0.0285`; paired creator-bootstrap change `-0.0181`, CI `[-0.0358,-0.0011]`. A later scrape-to-scrape view-growth outcome gives D--B `+0.0184`, CI `[+0.0037,+0.0335]`; the near-48-hour subset remains unresolved. These analyses are outside the 12/36-test families and do not establish a fixed post-publication horizon. Retained descriptor JSON reproduces stored features but does not validate accuracy. Human labels, exact LLM settings, and the meaning of remaining zero durations are unresolved. Academic reuse of the published ViTIED CSVs is documented; do not invent claims about the authors' own approval or unrestricted release of derived media/JSON.
 
+## 11. Nested mixture implementation (2026-10-20)
+
+Read `paper_upgrade/artifacts/ROUND13_NESTED_MIXTURE_IMPLEMENTATION.md` before
+continuing the new method study. The full CPU suite is complete (23/23 jobs,
+three 10,000-draw bootstrap analyses, ten duration/text sensitivities); inspect
+`paper_upgrade/artifacts/mixture_method/EXECUTION_STATUS.json` and `RESULTS.md`.
+The primary new-study condition is ViTIED/E5/missing-duration/D, with macro
+within-creator pair concordance; TF-IDF is sensitivity and Tsinghua is a
+different-outcome transfer check. Reused cohorts are not independent
+confirmation. Human validation remains deferred. The primary selected-minus-
+comparator contrast is exactly zero in all five seeds, so the new mixture did
+not meet its acceptance criteria. The E5 D--B sensitivity becomes inconclusive
+when both duration and its missingness flag are removed. Do not infer SOTA or
+replace the frozen benchmark. The concise submission was corrected
+and synced at 14 pages with 19 references; see the handoff for precise scope.
+
+## 12. Round 14 submission review and matched text sensitivity (2026-10-20)
+
+The completed review and visual pass is recorded in
+`paper_upgrade/artifacts/ROUND14_SUBMISSION_REVIEW_PLAN.md`. The synced
+`paper_upgrade/ACIIDS_FINAL_FOR_SUBMISSION.pdf` is now 15 pages with 20
+references. The full matched primary-target E5/duration experiment is in
+`paper_upgrade/artifacts/primary_e5_duration/RESULTS.md`; it reproduces the
+13,908 original CatBoost B/D predictions exactly before changing text or
+duration handling. In the E5 raw-duration arm, D--B is `+0.0230` (95% CI
+`[+0.0043,+0.0423]`); with duration and its missingness flag removed, it is
+`+0.0075` (CI `[-0.0153,+0.0294]`). These are post-hoc sensitivities outside
+the original Holm families. The selected nested mixture still has no
+demonstrated gain. Do not merge its alternative-outcome scores into the
+primary-target table or imply descriptor measurement validation.
+
+## 13. Hook-free rewrite on the full public ViTIED (2026-10-22) — supersedes sections 2-4 and 6-12 wherever they conflict
+
+**Owner decision:** the 14 AI-generated hook descriptors (Budgets C/D, `hook` column, `precomputed_hook_features.csv`, files in `data/`) are NOT used. Only the public ViTIED CSVs in `paper_upgrade/artifacts/vitied_public_source/` (`training_data.csv` + `streaming_data.csv` = 9,114 videos, 384 creators, no filtering by AI parse success). The previous hook-based manuscript and PDF are kept as `paper_upgrade/artifacts/submission_lncs_with_hook_before_standard.tex` and `ACIIDS_FINAL_with_hook_before_standard.pdf`.
+
+- **Manuscript:** `paper_upgrade/aciids_lncs_draft/submission_lncs.tex` (copy of `submission_v2.tex`; inputs `numbers_v2.tex`, `tables_v2/`, `fig_v2_main.pdf`), built by `paper_upgrade/build_submission_pdf.ps1` into `ACIIDS_FINAL_FOR_SUBMISSION.pdf` (13 pages). Numbers/tables are generated, never typed: `benchmark_scripts/task_b73_make_manuscript_tables.py`; figure: `task_b74_make_figure.py`.
+- **Experiments:** `benchmark_scripts/task_b72_standard_ab_v2.py` -> `paper_upgrade/artifacts/standard_ab_v2/` (specs: `artifacts/standard_ab/SPEC.md`, `SPEC_FOLLOWUP.md`, `SPEC_V2.md`). v1 (training file only, 7,409 videos) is in `artifacts/standard_ab/`. Independent verification by Codex: `artifacts/standard_ab_review/` and `artifacts/standard_ab_v2_review/` (REVIEW_V2.md, REVIEW_S7.md).
+- **Findings (CatBoost, retrospective views-dominated rate, creator-disjoint):** pooled rho A 0.361, B 0.388, B_E5 0.426. Post-random vs creator-grouped 5-fold gap: A +0.009, B +0.196, B_E5 +0.083 (descriptive; text-row permutation within creator leaves the gap). Zero-coded duration is 51.6% of posts; the indicator alone gives rho 0.316; flag minus drop is 0.281/0.166/0.109 for A/B/E5. B-A CI includes 0; E5-B CI excludes 0 for the primary outcome; no evidence of within-creator or top-decile improvement.
+- **Workflow used:** Claude coordinates, Gemini runs experiments, Codex only verifies (no edits). Agents talk through `paper_upgrade/tools/agent_bus.mjs` (CDP, messages in `artifacts/agent_bus/messages.jsonl`). Gemini's X3 used 3 permutation seeds (frozen spec said 5; coordinator-approved runtime deviation). A re-implementation of A/B reproduces split means within about 0.005 rho.
+- **Open items for the owner:** author/affiliation/ORCID confirmation, ethics and data-governance declaration, EasyChair anonymity rules, plagiarism/similarity check, human read of the PDF, upload. E5 model revision is not recorded (hashes of text and embeddings are). No git commit was made.
+
 <!-- gitnexus:start -->
 # GitNexus — Code Intelligence
 
-This project is indexed by GitNexus as **RIVF** (2697 symbols, 3177 relationships, 27 execution flows). Use the GitNexus MCP tools to understand code, assess impact, and navigate safely.
+This project is indexed by GitNexus as **RIVF** (4257 symbols, 5708 relationships, 129 execution flows). Use the GitNexus MCP tools to understand code, assess impact, and navigate safely.
 
 > Index stale? Run `node .gitnexus/run.cjs analyze` from the project root — it auto-selects an available runner. No `.gitnexus/run.cjs` yet? `npx gitnexus analyze` (npm 11 crash → `npm i -g gitnexus`; #1939).
 

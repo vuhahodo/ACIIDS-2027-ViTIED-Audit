@@ -1,0 +1,26 @@
+{
+  "status": "exploratory_posthoc_sensitivity",
+  "target": "exact B12 train-capped weighted-composite log-rate",
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    1010
+  ],
+  "text": {
+    "tfidf": "frozen 500-term/10-SVD-per-channel",
+    "e5": "precomputed multilingual-e5-small 384d"
+  },
+  "duration": [
+    "raw",
+    "missing",
+    "drop_keep_flag",
+    "drop_all",
+    "recovered"
+  ],
+  "model": "CatBoost 500 trees, depth 6, learning rate 0.05",
+  "bootstrap_draws": 3000,
+  "frozen_12_36_families_reused": false,
+  "source_sha256": "306eae61ed4096db89c08a8b3582f8345f4653576a6ca3f0b812428efe92a163"
+}

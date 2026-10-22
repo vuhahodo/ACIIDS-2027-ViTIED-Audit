@@ -1,0 +1,43 @@
+\documentclass[runningheads,a4paper]{llncs}
+\usepackage{booktabs}
+\begin{document}
+\title{Nested Creator-Cold-Start Mixture: Research Audit}
+\author{Research protocol and results}
+\institute{Workspace research artifact; not a submission}
+\maketitle
+\section{Protocol}
+The primary condition is ViTIED with E5 text features, missing-duration handling and descriptors. The outcome is age-normalized cumulative reach, not fixed-horizon virality. Selection uses five creator-grouped inner folds and further creator-grouped out-of-fold predictions for gate training. The primary measure is macro within-creator non-tied pair concordance. Previously inspected outer creators cannot provide independent confirmation. Human descriptor validation remains deferred.
+The adaptive gate is compared with the inner-validation-best comparator, with baseline fallback. Acceptance requires a positive primary 95\% interval and one-sided 95\% lower bounds above -0.01 for pooled Spearman and -0.02 for P@10\%. TF-IDF is a representation sensitivity; Tsinghua is a different-outcome transfer check.
+\section{vitied/e5\_missing\_D}
+Criteria passed: False. Independent confirmation: false. SOTA claim supported: false.
+\begin{center}\small\begin{tabular}{lrrr}\toprule Metric & Delta & Lower 95\% & Upper 95\%\\\midrule
+macro\_pair & +0.00000 & +0.00000 & +0.00000\\
+pooled\_rho & +0.00000 & +0.00000 & +0.00000\\
+precision10 & +0.00000 & +0.00000 & +0.00000\\
+ndcg10 & +0.00000 & +0.00000 & +0.00000\\
+Pooled vs regression & -0.00807 & -0.01805 & +0.00152\\
+Precision vs regression & -0.00310 & -0.01766 & +0.01366\\
+\bottomrule\end{tabular}\end{center}
+\section{vitied/tfidf\_missing\_D}
+Criteria passed: False. Independent confirmation: false. SOTA claim supported: false.
+\begin{center}\small\begin{tabular}{lrrr}\toprule Metric & Delta & Lower 95\% & Upper 95\%\\\midrule
+macro\_pair & -0.00040 & -0.00186 & +0.00097\\
+pooled\_rho & -0.00015 & -0.00244 & +0.00219\\
+precision10 & -0.00138 & -0.01301 & +0.00609\\
+ndcg10 & -0.00272 & -0.00912 & +0.00217\\
+Pooled vs regression & +0.00632 & -0.00901 & +0.02138\\
+Precision vs regression & +0.00335 & -0.01670 & +0.03112\\
+\bottomrule\end{tabular}\end{center}
+\section{tsinghua/tfidf\_missing\_B}
+Criteria passed: False. Independent confirmation: false. SOTA claim supported: false.
+\begin{center}\small\begin{tabular}{lrrr}\toprule Metric & Delta & Lower 95\% & Upper 95\%\\\midrule
+macro\_pair & +0.00000 & +0.00000 & +0.00000\\
+pooled\_rho & +0.00000 & +0.00000 & +0.00000\\
+precision10 & +0.00000 & +0.00000 & +0.00000\\
+ndcg10 & +0.00000 & +0.00000 & +0.00000\\
+Pooled vs regression & -0.00001 & -0.00002 & +0.00000\\
+Precision vs regression & +0.00000 & -0.00055 & +0.00000\\
+\bottomrule\end{tabular}\end{center}
+\section{Interpretation}
+Intervals use 10,000 paired creator-cluster resamples shared across repeated split appearances, conditional on fitted models. Other candidate and duration/text contrasts are exploratory. Neither ICC nor favorable prediction validates a causal mechanism or descriptor accuracy.
+\end{document}

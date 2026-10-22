@@ -1,0 +1,4 @@
+e5_model/
+*_e5.npy
+**/cache/
+logs/

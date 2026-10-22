@@ -1,0 +1,38 @@
+{
+  "version": "nested-mixture-v1",
+  "status": "exploratory_previously_inspected_outer_tests",
+  "dataset": "vitied",
+  "target": "log1p(views/max(age_hours,1))",
+  "primary_metric": "macro within-creator non-tied pair concordance",
+  "text": "e5",
+  "duration": "raw",
+  "budget": "D",
+  "iterations": 500,
+  "inner_folds": 5,
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    1010
+  ],
+  "regularization": [
+    0.001,
+    0.01,
+    0.1,
+    1.0
+  ],
+  "guardrails": {
+    "pooled_rho": -0.01,
+    "precision10": -0.02
+  },
+  "gate": "linear softmax on missing duration and three head disagreements; equal-creator logistic pairs",
+  "head_calibration": "ECDF of head training outputs; never test-batch; gate receives creator-OOF scores",
+  "fingerprint": "76201267af1c7b71d726e101b5df484e71a76b12cb7b9663057aec9dbd29fa16",
+  "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "numpy": "2.2.6",
+  "selection_anchor": "regression; comparator and candidate must retain its pooled/tail performance; candidate also protects chosen comparator",
+  "bootstrap": 0,
+  "single_video_inference": true,
+  "independent_confirmation": false
+}

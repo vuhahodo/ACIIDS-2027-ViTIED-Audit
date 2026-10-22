@@ -1,0 +1,28 @@
+{
+  "latest": {
+    "ordered_text_hash_matches": true,
+    "recomputed_text_sha256": "d9db4b32d88152126bb88c5e59608e114d483372ef9c2d240425469c71b88522",
+    "sidecar_text_sha256": "d9db4b32d88152126bb88c5e59608e114d483372ef9c2d240425469c71b88522",
+    "file_hash_matches": true,
+    "recomputed_file_sha256": "07fa5cf2c636f911c85ea061a5af7765c8c025d70647687446ec159bfc7fbe72",
+    "sidecar_file_sha256": "07fa5cf2c636f911c85ea061a5af7765c8c025d70647687446ec159bfc7fbe72",
+    "shape": [
+      9114,
+      384
+    ],
+    "mean_norm": 1.0,
+    "model": "intfloat/multilingual-e5-small",
+    "prefix": "query: ",
+    "pooling": "masked mean, L2 normalized",
+    "tokenizer_or_revision_fields": []
+  },
+  "first": {
+    "ordered_text_hash_matches": true,
+    "file_hash_matches": true,
+    "shape": [
+      9114,
+      384
+    ],
+    "mean_norm": 1.0
+  }
+}

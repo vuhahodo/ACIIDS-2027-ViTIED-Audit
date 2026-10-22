@@ -1,0 +1,26 @@
+{
+  "registered_date": "2026-10-20",
+  "timing": "Before any new outer selection was scored; legacy cohorts/results had already been explored",
+  "primary_condition": "vitied/e5_missing_D",
+  "primary_target": "log1p(views/max(age_hours,1))",
+  "primary_metric": "macro within-creator non-tied pair concordance",
+  "primary_contrast": "inner-selected adaptive method minus validation-best comparator, with fallback",
+  "selection_anchor": "Both comparator and adaptive method must retain regression pooled rho within 0.01 and P@10% within 0.02; adaptive also protects the chosen comparator",
+  "guard_amendment": "Implementation correction before any primary E5 outer score; a secondary TF-IDF/Tsinghua pass revealed that unconstrained within-only comparator selection could sacrifice global ranking. Head fitting unchanged; all selections rerun.",
+  "acceptance": {
+    "macro_pair_two_sided_95_ci_lower": ">0",
+    "pooled_rho_one_sided_95_ci_lower": ">-0.01",
+    "precision10_one_sided_95_ci_lower": ">-0.02",
+    "same_guard_bounds_vs_regression": true
+  },
+  "secondary_conditions": {
+    "vitied/tfidf_missing_D": "representation sensitivity",
+    "tsinghua/tfidf_missing_B": "different-outcome transfer check; not same-task replication"
+  },
+  "other_comparisons": "Duration/text D-B and per-stratum results are descriptive exploratory sensitivities; no inherited 12/36-family p-values",
+  "independent_confirmation_available": false,
+  "human_validation": "deferred",
+  "sota_claim_permitted": false,
+  "inference_contract": "one video, no held-out creator profile or test-batch statistics",
+  "outer_results_used_to_modify_design": false
+}

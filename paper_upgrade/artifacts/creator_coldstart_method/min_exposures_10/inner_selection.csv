@@ -1,0 +1,6 @@
+seed,selected,best_validation_baseline,train_rows,val_rows,test_rows,train_authors,val_authors,test_authors,n_train_pairs
+42,catboost_pairlogit,catboost_pairlogit,15194,3871,4768,10687,2672,3340,11192
+123,catboost_tail,catboost_tail,15210,3863,4760,10687,2672,3340,11158
+456,uniform_pair,catboost_pairlogit,15287,3802,4744,10687,2672,3340,11928
+789,catboost_text,catboost_text,15260,3802,4771,10687,2672,3340,11485
+1010,catboost_tail,catboost_tail,15228,3852,4753,10687,2672,3340,11883

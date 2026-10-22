@@ -1,0 +1,19 @@
+{
+  "status": "exploratory_not_confirmatory",
+  "target": "Beta(1,1) effective-view rate",
+  "predictors": "duration, category IDs, title/tag TF-IDF-SVD only",
+  "inference": "single unseen-author video",
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    1010
+  ],
+  "eligibility": "at least 20 observed exposures; post-distribution selection",
+  "device": "cpu",
+  "epochs": 20,
+  "catboost_iterations": 350,
+  "bootstrap": 500,
+  "source": "official Tsinghua-FIB ShortVideo sampled data"
+}

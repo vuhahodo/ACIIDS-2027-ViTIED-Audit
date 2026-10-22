@@ -1,0 +1,5 @@
+﻿{
+    "status":  "COMPLETE",
+    "completed_utc":  "2026-10-20T11:58:11Z",
+    "recovery":  "All 23 jobs and inference finished; report-only rerun fixed Windows path escaping in LaTeX after initial suite PDF error."
+}

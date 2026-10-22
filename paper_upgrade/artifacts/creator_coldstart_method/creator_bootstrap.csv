@@ -1,0 +1,5 @@
+variant,comparator,delta_macro_pair_accuracy,ci_low,ci_high,bootstrap_draws
+uniform_pair,catboost_text,0.005311406333111124,-0.020027204507292187,0.0319880178794342,500
+uncertainty_only,catboost_text,0.005024573375053276,-0.00972940576073721,0.020387438214639945,500
+guarded,catboost_text,0.003752129064094423,-0.007989148795665113,0.016599206487663505,500
+validation_selected,validation_best_baseline,0.0,0.0,0.0,500

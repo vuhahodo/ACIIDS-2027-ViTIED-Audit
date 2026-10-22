@@ -1,0 +1,37 @@
+{
+  "n_videos": 7409,
+  "n_creators": 372,
+  "dropped_rows_t_exist_le_0": 0,
+  "snapshots_per_video": {
+    "min": 4,
+    "median": 4.0,
+    "mean": 4.0,
+    "max": 4
+  },
+  "zero_duration_overall_count": 3807,
+  "zero_duration_overall_share": 0.5138345255770009,
+  "photo_url_count": 312,
+  "zero_duration_photo_share": 1.0,
+  "video_url_count": 7097,
+  "zero_duration_video_share": 0.49246160349443424,
+  "age_hours_median": 543.365,
+  "age_hours_min": 40.419444444444444,
+  "age_hours_max": 15335.1975,
+  "post_time_vs_age_spearman": -0.9917968070026665,
+  "share_missing_caption": 0.08624645701174248,
+  "share_missing_hashtags": 0.0,
+  "difference_from_old_7046": {
+    "old_n_videos": 7046,
+    "new_n_videos": 7409,
+    "overlap_videos": 5819,
+    "new_only_videos": 1590,
+    "old_only_videos": 1227,
+    "explanation": "Old selection required successful multimodal Doubao hook parse; ours includes all public ViTIED videos without filtering."
+  },
+  "primary_target_icc": 0.7590370853274492,
+  "top_decile_k": 741,
+  "top_decile_gini": 0.783498759305211,
+  "share_creators_no_top_decile": 0.5295698924731183,
+  "creators_holding_half_top_decile": 27,
+  "elapsed_seconds": 0.08
+}

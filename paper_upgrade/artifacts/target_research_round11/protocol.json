@@ -1,0 +1,19 @@
+{
+  "status": "post_hoc_exploratory",
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    1010
+  ],
+  "n_videos": 7046,
+  "n_creators": 358,
+  "models": "CatBoost 500/depth6/lr.05",
+  "budgets": [
+    "BUDGET_B",
+    "BUDGET_D"
+  ],
+  "bootstrap_draws": 1000,
+  "note": "Source ACIIDS target and manuscript remain frozen; no SOTA or fixed-horizon claim."
+}

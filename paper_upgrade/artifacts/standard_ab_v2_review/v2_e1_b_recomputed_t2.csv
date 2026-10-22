@@ -1,0 +1,11 @@
+experiment,scheme,fold,budget,rho
+E1,video_random,0,B,0.5655636279100827
+E1,video_random,1,B,0.5838047485675963
+E1,video_random,2,B,0.5706237483681704
+E1,video_random,3,B,0.556348184745019
+E1,video_random,4,B,0.5849548531665214
+E1,creator_grouped,0,B,0.436457229462312
+E1,creator_grouped,1,B,0.43084619619124503
+E1,creator_grouped,2,B,0.32614156862103827
+E1,creator_grouped,3,B,0.3271776023266428
+E1,creator_grouped,4,B,0.3626689299657389

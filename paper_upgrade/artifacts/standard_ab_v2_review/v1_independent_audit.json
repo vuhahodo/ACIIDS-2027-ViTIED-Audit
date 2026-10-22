@@ -1,0 +1,39 @@
+{
+  "n_videos": 9114,
+  "n_creators": 384,
+  "video_id_overlap_files": 0,
+  "creators_overlap_files": 348,
+  "zero_duration_count": 4704,
+  "zero_duration_share": 0.5161290322580645,
+  "photo_count": 383,
+  "zero_duration_photo_count": 383,
+  "video_url_count": 8731,
+  "zero_duration_video_share": 0.49490321841713436,
+  "snapshots_per_video": {
+    "2": 1,
+    "3": 1704,
+    "4": 7409
+  },
+  "icc_y1_global_q99_global_share_median": 0.7556019707340907,
+  "top_decile_gini": 0.7807188870614035,
+  "old_manifest_unique": 7046,
+  "selection": [
+    {
+      "group": "old_7046",
+      "n": 7046,
+      "y1_mean": 4.3995076513817155,
+      "caption_missing_share": 0.05861481691739994,
+      "zero_duration_share": 0.5139086006244677,
+      "creators": 358
+    },
+    {
+      "group": "other_2068",
+      "n": 2068,
+      "y1_mean": 4.161299632154453,
+      "caption_missing_share": 0.17746615087040618,
+      "zero_duration_share": 0.5236943907156673,
+      "creators": 313
+    }
+  ],
+  "training_duration_derivation_match": 1.0
+}

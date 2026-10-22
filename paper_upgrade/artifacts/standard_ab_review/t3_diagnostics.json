@@ -1,0 +1,78 @@
+{
+  "old_cohort_overlap": {
+    "old_unique": 7046,
+    "public_unique": 7409,
+    "overlap": 5819,
+    "old_only": 1227,
+    "new_only": 1590
+  },
+  "repair_audit": {
+    "latest_zero": 3807,
+    "repairable_from_other_snapshot": 888,
+    "remaining_zero": 2919,
+    "repairable_share_of_zero": 0.23325453112687156,
+    "repaired_duration_multiple_distinct_share": 0.0011261261261261261,
+    "repaired_positive_duration_range_min": 5.0,
+    "repaired_positive_duration_range_max": 300.0,
+    "target_summary_by_duration_group": {
+      "positive_latest": {
+        "n": 3602,
+        "target_mean": 5.16872951907338,
+        "target_median": 5.376846660577432
+      },
+      "zero_but_repairable": {
+        "n": 888,
+        "target_mean": 4.042991518648709,
+        "target_median": 4.459635105024715
+      },
+      "zero_unrepairable": {
+        "n": 2919,
+        "target_mean": 3.5910053165039866,
+        "target_median": 3.591172887618076
+      }
+    }
+  },
+  "repair_with_original_missing_flag_rhos": [
+    0.40962290988003325,
+    0.3293392594840267,
+    0.31288768672927464,
+    0.3381752230176073,
+    0.41545964559810244
+  ],
+  "repair_with_original_missing_flag_mean_rho": 0.36109694494180883,
+  "video_random_fold0_caption_overlap_test": {
+    "caption_unseen_in_train": {
+      "n": 1287,
+      "share_test": 0.868421052631579,
+      "rho_pred_vs_y": 0.5733358119968135,
+      "rho_text_only_target": null
+    },
+    "empty_caption": {
+      "n": 125,
+      "share_test": 0.08434547908232119,
+      "rho_pred_vs_y": 0.49549692088679176,
+      "rho_text_only_target": null
+    },
+    "exact_seen_other_creator_only": {
+      "n": 28,
+      "share_test": 0.018893387314439947,
+      "rho_pred_vs_y": 0.531472359058566,
+      "rho_text_only_target": null
+    },
+    "exact_seen_same_creator": {
+      "n": 42,
+      "share_test": 0.02834008097165992,
+      "rho_pred_vs_y": 0.46244226561866947,
+      "rho_text_only_target": null
+    },
+    "train_caption_stats": {
+      "nonempty_train_rows": 5413,
+      "unique_nonempty_caption_strings": 5192,
+      "rows_with_caption_repeated_in_train_share": 0.05338998706816922,
+      "nonempty_test_rows": 1357,
+      "test_rows_exact_caption_seen_in_train_share": 0.04723346828609987,
+      "test_rows_seen_same_creator_share": 0.02834008097165992
+    }
+  },
+  "video_random_fold0_overall_rho": 0.5607643031936816
+}

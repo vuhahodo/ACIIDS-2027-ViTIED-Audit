@@ -1,0 +1,20 @@
+{
+  "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.7.2",
+    "catboost": "1.2.10",
+    "torch": "2.11.0",
+    "transformers": "5.8.1",
+    "huggingface-hub": "1.30.0"
+  },
+  "inputs": {
+    "data/training_data.csv": "b5a3681c86f121b6c00c89c524fb1b5a143a326406573bb411eea6132dd102ff",
+    "data/streaming_data.csv": "cd721756200f50eeaeec0f28739c66f15cf9f2288328b8377694d59b318650e2",
+    "paper_upgrade/artifacts/SPLIT_MANIFEST.csv": "77e603ac214219f2618c71d7a43f3f0cd890b5688b061bc0c223dbc83bbba6e4",
+    "paper_upgrade/artifacts/precomputed_hook_features.csv": "b0d39d63bc1e4818277fcd513a15f7bf03e64e467ba7358adff9379dae7e1e3d",
+    "paper_upgrade/artifacts/ROUND8_SOURCE_PANEL_VIDEO_LEVEL.csv": "bd617d02540d7bad10c42d34cc5bb11938e8ac01c1f561a98d2c9be4efed2831"
+  }
+}

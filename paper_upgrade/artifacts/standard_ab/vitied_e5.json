@@ -1,0 +1,7 @@
+{
+  "model": "intfloat/multilingual-e5-small",
+  "n_texts": 7409,
+  "embedding_dim": 384,
+  "pooling": "masked mean, L2 normalized",
+  "prefix": "query: "
+}

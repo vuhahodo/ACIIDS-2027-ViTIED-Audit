@@ -1,0 +1,285 @@
+\documentclass[runningheads,a4paper]{llncs}
+\usepackage{amsmath,amssymb,graphicx,booktabs,url,microtype}
+\usepackage{cite}
+% Force physical A4 page dimensions (210 x 297 mm).
+% llncs.cls does not set \paperwidth/\paperheight; without this,
+% Tectonic/pdfTeX defaults to US Letter (612 x 792 pt).
+\usepackage[a4paper,pass]{geometry}
+\graphicspath{{figures/}{./}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+
+\title{Auditing Creator-Disjoint Information Budgets for Retrospective Short-Video Reach Ranking}
+\titlerunning{Creator-Disjoint Short-Video Reach Audit}
+\author{Nga~Le-Thi-Thu\orcidID{0000-0003-3709-1076}
+\and Ha~Do-Phuc-Vu\orcidID{0009-0004-8291-3563}
+\and Thanh~Truong-Cong-Hoang\orcidID{0009-0005-4436-3799}}
+\authorrunning{N. Le-Thi-Thu et al.}
+\institute{Vietnam--Korea University of Information and Communications Technology,\\
+The University of Danang, Viet Nam\\
+\email{\{lttnga, hadpv.23ai, thanhtch.22git\}@vku.udn.vn}}
+\maketitle
+
+\begin{abstract}
+We audit creator cold-start evaluation for retrospective short-video reach ranking using 7,046 Vietnamese TikTok videos from 358 creators and four fixed feature sets. The author-defined outcome combines age-normalized views and interactions but is dominated by views; it does not measure watch-time engagement. Under five creator-disjoint splits, adding 14 machine-generated opening-segment descriptors to metadata and text improves pooled CatBoost Spearman correlation by $+0.0466$ (95\% creator-cluster CI $[+0.0233,+0.0697]$; within-target Holm-adjusted $p=0.0036$). A creator-centered refit leaves the within-creator increment unresolved ($+0.0095$, CI $[-0.0120,+0.0315]$); the top-decile retrieval interval also includes zero. In a separate five-fold diagnostic, video-random CatBoost correlation is $0.5963$ versus $0.4278$ with creator-grouped folds. Of 3,621 zero-coded durations, 919 can be recovered from another public snapshot; repairing them changes the pooled descriptor contrast to $+0.0285$. Descriptor accuracy has not been validated by human annotators. These findings support creator-disjoint, measurement-aware benchmarking without establishing a causal effect of editing a video opening.
+\end{abstract}
+\begin{keywords}
+Creator-disjoint evaluation \and TikTok \and information budgets \and reach ranking \and measurement quality
+\end{keywords}
+
+\section{Introduction}
+Short-video engagement studies often report one score for a collection of posts, but that score depends on who appears in training and what is measured as the outcome. A video-random split may place posts by the same creator on both sides of the evaluation. It therefore does not directly estimate how a model ranks posts by creators it has never seen. A second distinction concerns time: cumulative views and interactions collected at different post ages are retrospective observations, not outcomes at a common forecast horizon.
+
+We use the Vietnamese ViTIED corpus to study these distinctions and the incremental value of machine-extracted descriptors of the first five seconds. The selected analysis table has one later scrape record for each of 7,046 videos. Its primary outcome is an author-defined, views-dominated average-rate proxy. Four fixed feature sets vary the availability of publication metadata, caption and hashtag text, and 14 opening-segment descriptors. The analysis addresses two research questions:
+\begin{itemize}
+\item \textbf{RQ1:} How much does measured ranking change when evaluation separates creators rather than individual videos?
+\item \textbf{RQ2:} Under creator-disjoint evaluation, do opening-segment descriptors improve ranking beyond metadata and text, and how sensitive is that increment to within-creator comparison and measurement choices?
+\end{itemize}
+
+The contribution is methodological rather than a new state-of-the-art predictor: an auditable information-budget benchmark under creator cold-start. We quantify the difference between video-random and creator-grouped evaluation with the same number of folds; estimate descriptor increments across four quarantined budgets and three estimators using paired creator-level inference; and audit repeated source records, zero-coded duration, and later view growth. An exploratory three-head ranking mixture probes whether a different training objective changes the pooled, within-creator, and top-tail trade-offs; it is outside the primary benchmark family.
+
+Figure~\ref{fig:workflow} shows the data and feature boundaries. The video-random comparison is a diagnostic of evaluation choice; creator-disjoint splits define the primary deployment question. Scrape-time engagement and creator/platform counts are excluded from every feature set.
+\begin{figure}[!b]
+\centering\includegraphics[width=.88\linewidth]{fig1_workflow_budget.pdf}
+\caption{Benchmark workflow and feature budgets. Scrape-time engagement and creator/platform counts are quarantined from the feature budgets. The outcome remains a retrospective measurement.}
+\label{fig:workflow}
+\end{figure}
+
+\section{Related Work}
+Popularity prediction requires an explicit observation time and outcome. Early work predicts later counts from initial signals \cite{szabo2010}, while horizon-specific methods evaluate popularity at defined future times \cite{haimovich2022}. The ViTIED study introduced the Vietnamese TikTok corpus and an engagement-prediction framework \cite{ho2025}. A separate Vietnamese cosmetics benchmark evaluated interactions per view under creator-level temporal windows \cite{ung2025twotiered}. More generally, cross-validation with dependent, hierarchically grouped observations should reflect the intended generalization unit \cite{roberts2017cross}; leakage audits warn that an apparently high score may answer the wrong deployment question \cite{kaufman2012,kapoor2023}. These works motivate a creator-disjoint evaluation rather than establishing that any previous TikTok result is directly comparable under our outcome and feature budget.
+
+Short-video research also varies in what it calls engagement. Watch-time-based studies distinguish audience attention from view counts: Wu et al. measure viewing duration on YouTube \cite{wu2018beyond}, SnapUGC studies watch percentage and continuation rate \cite{li2024snapugc}, and the Tsinghua short-video corpus provides exposure-level watching behavior \cite{shang2025large}. Those measurements are unavailable in ViTIED and cannot be reconstructed from cumulative counts. Editing-oriented work examines features such as narration and text overlays \cite{gupta2025smartedit}; TikTok audiovisual annotation work explicitly considers human coding and agreement \cite{grzenkowicz2025}. In our study, opening-segment descriptors are machine outputs, not semantically validated annotations.
+
+Prior short-video results motivate content features, but they do not settle whether a gain survives a creator-disjoint split or a change in outcome definition. Split unit and target construction are therefore distinct dimensions of this audit.
+
+\section{Data and Study Design}
+\subsection{Corpus and provenance}
+The VN-ViTIED-Hook analysis table contains 7,046 distinct posts from 358 creators: 5,819 from the initial cohort and 1,227 from a separately assembled streaming cohort. Selected scrape timestamps span 25 June--1 July 2025. The frozen benchmark uses one row per post. We additionally recovered the public ViTIED source CSVs, which contain three or four snapshots for each included post, and audit them separately.\footnote{Public source: \url{https://github.com/dthn-anna/ViTIED/tree/main/Dataset}.} The ViTIED authors describe their CSVs as collected from publicly accessible posts for academic research; our use of these released CSVs is secondary analysis \cite{ho2025}. The reported candidate flow is 9,114 to 7,046 posts after 1,345 inaccessible links and 723 model refusals; row-level exclusion logs are unavailable, so selection cannot be independently audited. The retained machine JSON parses for all 7,046 posts; 7,045 contain all five expected one-second segments, and deterministic extraction reproduces all 14 stored feature values for every post. These are file-integrity checks, not validation against the videos. Full reproduction of the model calls is limited because the exact prompt and request settings are not verified in the retained record. The original video files were unavailable for this audit.
+
+The selected duration field is \texttt{00:00} for 3,621 posts (51.4\%); the derived numeric field is zero for the same posts. All other 3,425 selected values are positive and at least five seconds. Among the zero-coded records, 919 have a positive duration at another public scrape; 492 positive-coded records have a zero at another scrape. Only one video has conflicting positive values. Thus at least some zeros are unstable metadata, although the reason for the remaining 2,702 zeros is unresolved. We analyze them as \emph{zero-coded records}, not as genuinely zero-length or sub-five-second videos.
+
+Table~\ref{tab:cohort} gives the support relevant to later subgroup checks. The two duration-status subsets each contain many creators, but their creator sets overlap. Their test-set counts also differ across creator-disjoint seeds, making seed-level subgroup means insufficient for uncertainty. Descriptive cohort ages differ substantially; therefore, a comparison of the two collection cohorts cannot isolate source effects from unequal exposure age.
+\begin{table}[!htbp]
+\caption{Analysis support and metadata audit. Age medians are hours since publication at the row's scrape. Duration-status groups overlap in creator membership.}
+\label{tab:cohort}\centering\small
+\begin{tabular}{lrrl}
+\toprule
+Subset & Posts & Creators & Additional observation\\
+\midrule
+Entire cohort & 7,046 & 358 & Median age 596.4 h\\
+Initial cohort & 5,819 & 356 & Median age 543.4 h\\
+Streaming cohort & 1,227 & 324 & Median age 990.4 h\\
+Zero-coded duration & 3,621 & 270 & Raw field \texttt{00:00}\\
+Positive duration & 3,425 & 261 & Minimum 5 s\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Outcome definition}
+Our primary outcome is the author-defined rate proxy
+\begin{equation}
+y_i=\log\!\left(1+\frac{\min(W_i,q_{.99}^{\mathrm{train}})}{\max(T_i,1\,\mathrm{h})}\right),\quad
+W_i=V_i+3L_i+5C_i+7S_i+4F_i,
+\label{eq:target}
+\end{equation}
+where $V,L,C,S,F$ denote observed views, likes, comments, shares, and saves, and $T_i$ is time from publication to that row's scrape. The cap is the 99th percentile fitted on each outer training fold; missing shares are imputed with its training median. The coefficients were chosen by the authors, not learned from viewer preferences or supplied by the platform. Views numerically dominate $W$; across the held-out folds, the outcome's mean rank correlation with uncapped views per hour is $0.9989$, versus $0.0910$ with interactions per view. These post-hoc label comparisons reinforce interpretation of $y$ as a \emph{views-dominated retrospective average-rate proxy}, not a measure of audience retention or satisfaction. Dividing by age cannot recover a diffusion trajectory or equalize exposure opportunities. Median age is 596.4 hours (range 30.8--22,403.6 hours).
+
+To probe target meaning, we refit exploratory models on $\log(1+V)$ for observed reach and $\log[1+\min(R_i,q_{.99}^{\mathrm{train}})]$ where $R_i=(L+C+S+F)/\max(V,1)$ for interactions conditional on observed views. The latter is an operational ratio, not a standardized engagement or satisfaction measure. We also examine a view-excluded sum and a fold-fitted PCA outcome; these target checks were examined after the primary analysis.
+
+For a separate longitudinal sensitivity, let $V_{i,1}$ and $V_{i,m}$ be the first and last public-source view counts and $\Delta t_i$ their elapsed hours. We use $\log[1+\min\{(V_{i,m}-V_{i,1})/\Delta t_i,q_{.99}^{\mathrm{train}}\}]$, retaining posts with at least 24 hours between scrapes and nonnegative count differences. This is later \emph{scrape-to-scrape} growth, not growth at a common post-publication age. Compact platform count displays and 94 decreasing first-to-last counts make the source panel noisy; the 94 are excluded before creator-disjoint refitting. A second check uses the snapshot nearest 48 hours after the first when it falls in a 42--54-hour window. Both targets and their inclusion rules were defined after inspecting the source and lie outside the primary test family.
+
+\subsection{Input feature sets}
+Table~\ref{tab:budgets} defines the four fixed input sets. A--D are short labels for feature availability, not ordered levels of engagement. The principal D--B contrast isolates the addition of opening-segment descriptors while holding metadata and text representation fixed.
+\begin{table}[!htbp]
+\caption{Fixed feature sets. Metadata has six variables; text adds ten caption and ten hashtag components; opening content adds 14 machine-extracted descriptors.}
+\label{tab:budgets}\centering\small
+\begin{tabular}{llr}
+\toprule
+Label & Information available to the model & Features\\
+\midrule
+A & Publication metadata & 6\\
+B & Metadata + caption and hashtag text & 26\\
+C & Metadata + opening-segment descriptors & 20\\
+D & Metadata + text + opening descriptors & 40\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Caption and hashtag vectorizers and SVD are fitted only on the training fold. The descriptors were extracted from the first five seconds using Doubao-Seed 2.0 Mini (deployment identifier \texttt{seed-2-0-mini-260428}) and a structured zero-shot procedure. Six indicate detected audio/voice/on-screen-text presence, three summarize visual dynamics, and five summarize speech/text pacing. They are \emph{machine outputs}, not verified human labels. Follower counts, creator totals, music usage counts, post engagement statistics, and age are excluded from every feature set.
+
+The six presence features encode detected speech, voice, music, sound effects, ambient audio, and on-screen text. Three visual-dynamics features encode scene-change count, camera-motion count, and scene-change rate. Five pacing features encode speech segments, text segments, spoken-word count, on-screen-text character count, and mean words per speech segment. Some features are mathematically or semantically related; 14 columns should not be interpreted as 14 independent visual observations. In particular, detected voice presence and detected speech activity are separate model outputs, not interchangeable validated labels. The available CSV stores their derived values and a model-generated description, but no comparison against human coding.
+
+\subsection{Creator variance and top-decile concentration}
+\label{sec:variance_tail}
+To describe why pooled and within-creator estimands can diverge, we audit variance and top-tail concentration across the corpus. A one-way random-effects ANOVA on the primary rate proxy $y_i$ yields an intraclass correlation coefficient of $\text{ICC} = \sigma_{\text{between}}^2 / (\sigma_{\text{between}}^2 + \sigma_{\text{within}}^2) = 0.7726$: $77.3\%$ of modeled outcome variance lies between creators and $22.7\%$ within creators. The conditional interaction ratio has $\text{ICC} = 0.4611$. These descriptive partitions do not identify the effect of opening-segment features.
+
+For this descriptive full-cohort audit, the cap and missing-share median are fitted on the cohort, and top-decile labels use its 90th percentile; model evaluation instead fits all such quantities on training creators only. The number of top-decile posts per creator is concentrated ($\text{Gini} = 0.7727$): $52.5\%$ of creators ($188/358$) have none, whereas $7.8\%$ ($28$ creators) account for $50.0\%$ of these posts. The Gini and ICC above are different statistics and their nearly equal numerical values are coincidental. A within-creator objective alone does not explicitly optimize a global top-decile threshold.
+
+\section{Experimental Protocol}
+\subsection{Creator-disjoint partitions and estimators}
+Five GroupShuffleSplit seeds (42, 123, 456, 789, 1010) partition the 358 creators into 286 training and 72 test creators per split with zero within-split creator overlap. Test creators recur across seeds; five seed scores are therefore not five independent samples. All imputation, target caps, text representation, and model fitting are confined to each outer training partition. Ridge uses median imputation, standardization, and creator-grouped inner cross-validation for its penalty. Random Forest uses 200 trees, depth 12, and minimum leaf size 5; CatBoost uses 500 iterations, learning rate 0.05, depth 6, and RMSE loss \cite{breiman2001,prokhorenkova2018}. The tree configurations are fixed, so estimator comparisons are descriptive rather than an equally tuned architecture contest.
+
+Table~\ref{tab:protocol} makes the evaluation boundary explicit. Across all five tests, 241 distinct creators appear at least once. The split manifest fixes identical rows for every budget and estimator.
+\begin{table}[!htbp]
+\caption{Frozen primary benchmark protocol. Test creators may recur across seeds but never appear in the training partition of the same seed.}
+\label{tab:protocol}\centering\small
+\begin{tabular}{ll}
+\toprule
+Design choice & Frozen rule\\
+\midrule
+Evaluation unit & Creator; 286 train and 72 test per split\\
+Repeated partitions & Five seeds; 241 distinct held-out creators in total\\
+Train-only operations & TF--IDF, SVD, imputation, target cap, model fit\\
+Ridge selection & Five-fold creator-grouped inner cross-validation\\
+Inference unit & Paired creator clusters across split appearances\\
+Primary outcome/metric & Retrospective rate proxy / held-out Spearman $\rho$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For B and D, captions and hashtags are each vectorized with a 500-term TF--IDF vocabulary (minimum document frequency three) and reduced to ten SVD dimensions; fitting occurs inside the outer training fold. Ridge selects its regularization strength from 20 logarithmically spaced values between $10^{-3}$ and $10^3$ using five-fold creator-grouped inner cross-validation on training creators. The text transforms are refit inside each inner fold, preventing validation text from determining the vocabulary or SVD basis. Test creator IDs are used to construct the split and to score creator-level diagnostics; they are never predictor columns. Likewise, follower counts are excluded even though they could raise accuracy after scraping, because their availability and causal relationship to post engagement differ from publication-time video attributes.
+
+\subsection{Ranking metrics and paired inference}
+The primary score is held-out Spearman $\rho$. We report means of paired budget differences across the five splits. Ten thousand creator-cluster bootstrap draws sample unique test creators jointly across split appearances to form percentile intervals. Paired prediction-swap tests assign one swap decision per unique creator; raw two-sided $p$-values are Holm-adjusted over 12 model-by-feature-set contrasts for the primary target. Because the protocol was refined after exploratory work, this is a declared primary analysis family rather than a preregistered confirmatory test. A 36-test adjustment spanning the primary, PCA, and view-excluded outcomes is a broader sensitivity check. Precision and NDCG at the highest target decile assess a different operational objective from pooled ranking.
+
+The four contrasts per estimator are B--A (text added to metadata), C--A (descriptors added to metadata), D--B (descriptors added to text and metadata), and D--C (text added to descriptors and metadata). The 12-test adjustment covers all of these, not only the most favorable D--B row. Resampling the same unique creator across all of its appearances preserves paired comparisons while avoiding the fiction that five repeated test appearances are independent people. The bootstrap intervals quantify sampling variation over creators represented in these splits; they do not account for platform selection, unmeasured campaigns, or uncertainty about the machine-generated labels. We therefore interpret adjusted $p$-values alongside effect sizes and target sensitivity.
+
+\subsection{Exploratory three-head ranking mixture}
+\label{sec:tcr_method}
+After inspecting the benchmark results, we explored a Budget~D mixture of (i) the global CatBoost regressor $g$, (ii) a creator-grouped PairLogit ranker $r$, and (iii) a classifier $t$ for the outer-training top decile ($y_i \ge q_{.90}^{\text{train}}$). This analysis uses the post-hoc recovered-duration data and remains separate from the frozen primary benchmark.
+
+For each head, an empirical CDF fitted on that head's outer-training predictions maps its held-out outputs to $[0,1]$:
+\begin{align}
+\pi_h(z) &= \hat{F}_{h,\text{train}}(z) = \frac{1}{N_{\text{train}}} \sum_{k=1}^{N_{\text{train}}} \mathbb{I}\!\left(h(x_k^{\text{train}}) \le z\right), \label{eq:ecdf}\\
+s_i &= w_g \pi_g(g(x_i)) + w_p \pi_r(r(x_i)) + w_t \pi_t(t(x_i)). \label{eq:tcr}
+\end{align}
+The weight vector $(w_g,w_p,w_t)=(0.50,0.25,0.25)$ was selected after exploratory work; seven other configurations and the pure Budget~D baseline were also inspected. We therefore report descriptive paired intervals, without treating this search as a preregistered test or claiming generalization of the selected weights. Calibration uses no held-out score distribution; its reference values are in-sample training predictions. We resample the same 241 held-out creators across their split appearances in 1,000 paired bootstrap draws.
+
+\section{Results}
+\subsection{RQ1: effect of the evaluation unit}
+With five folds in both protocols, CatBoost D attains $\rho=0.5963$ under video-random KFold and $0.4278$ under creator-grouped GroupKFold, a descriptive gap of $0.1684$ (39.4\% relative to the grouped mean). Similarly, Random Forest D drops from $0.5895$ to $0.4093$ (a gap of $0.1802$, 44.0\% relative), confirming that this evaluation optimism is not an artifact of CatBoost alone. The protocols test different posts and creators, so the gap is a cross-protocol comparison, not an estimate of causal leakage. It nevertheless shows that a video-random score is a poor stand-in for performance on unseen creators.
+
+As a stability check, we also ran a creator-grouped GroupKFold with five folds (each creator in exactly one test fold) using the same CatBoost D configuration. Per-fold Spearman values range from $0.362$ to $0.481$ (mean $0.428$, SD $0.051$), consistent with the five GroupShuffleSplit mean and illustrating the substantial fold-to-fold variation attributable to which creators appear in each test set.
+
+Figure~\ref{fig:core} displays this protocol diagnostic alongside the duration-status check discussed in Sect.~\ref{sec:measurement}. The two panels concern different comparisons and must not be combined into one effect. They show how the same content-signal claim depends on both the generalization unit and the quality of a common metadata field.
+\begin{figure}[!b]
+\centering\includegraphics[width=.94\linewidth]{fig_submission_protocol_duration.pdf}
+\caption{Two evaluation audits. (A) CatBoost D ranking under video-random and creator-grouped five-fold protocols; the gap is descriptive. (B) CatBoost D--B estimates and creator-bootstrap 95\% intervals after separate duration-status refits; these subgroups are exploratory.}
+\label{fig:core}
+\end{figure}
+
+\subsection{RQ2: incremental opening-segment information}
+Table~\ref{tab:main} reports the budget means and paired D--B contrasts. CatBoost gains $+0.0466$ when descriptors are added to text and metadata (95\% CI $[+0.0233,+0.0697]$; primary-family Holm $p=0.0036$; 36-test Holm $p=0.0108$). Random Forest gains $+0.0378$ (CI $[+0.0124,+0.0628]$), but its adjusted $p$ rises from $0.0473$ in the primary family to $0.1505$ in the broader family. Ridge's linear specification has an unresolved $-0.0008$ contrast (CI $[-0.0249,+0.0228]$). An exploratory cubic-spline duration Ridge specification has B/D mean scores $0.3953/0.4083$ and a descriptive paired gain of $+0.0130$; it has no creator-bootstrap interval or adjusted test.
+
+\begin{table}[!htbp]
+\caption{Creator-disjoint primary-target ranking. Budget values are mean held-out Spearman $\rho$ over five repeated splits. D--B inference uses paired creator clusters.}
+\label{tab:main}\centering\small
+\begin{tabular}{lcccccc}
+\toprule
+Model & A & B & C & D & D--B [95\% CI] & Holm-12 $p$\\
+\midrule
+Ridge & .300 & .365 & .309 & .365 & $-.001\;[-.025,.023]$ & 1.0000\\
+Random Forest & .342 & .372 & .392 & .409 & $+.038\;[+.012,+.063]$ & .0473\\
+CatBoost & .358 & .364 & .408 & .411 & $+.047\;[+.023,+.070]$ & .0036\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Top-tail gains are not resolved. CatBoost NDCG@Top-10\% is $0.7323$ for B and $0.7091$ for D; its paired D--B estimate is $-0.0232$ (95\% creator-bootstrap CI $[-0.0365,+0.0066]$). Paired intervals for Ridge and Random Forest NDCG and for all three P@Top-10\% contrasts also include zero. Thus higher pooled Spearman does not establish better top-decile retrieval.
+
+Table~\ref{tab:contrasts} exposes the full primary family, so the D--B result is not viewed in isolation. The C--A point estimates are positive for both tree estimators, yet neither is below 0.05 after the 12-test correction. CatBoost's B--A point estimate is small despite text raising top-tail retrieval descriptively. These differences illustrate that budget ordering, evaluation metric, and model specification each affect the interpretation of a feature family's usefulness.
+\begin{table}[!htbp]
+\caption{All 12 primary-target paired ranking contrasts. Intervals are creator-cluster bootstrap percentiles; $p$ values use paired creator-level swaps and Holm adjustment within this table.}
+\label{tab:contrasts}\centering\small
+\begin{tabular}{llrrr}
+\toprule
+Model & Contrast & $\Delta\rho$ & 95\% CI & Holm $p$\\
+\midrule
+Ridge & B--A & $+.0655$ & $[+.0042,+.1253]$ & .3304\\
+& C--A & $+.0092$ & $[-.0366,+.0559]$ & 1.0000\\
+& D--B & $-.0008$ & $[-.0249,+.0228]$ & 1.0000\\
+& D--C & $+.0555$ & $[+.0092,+.1020]$ & .1896\\
+\midrule
+Random Forest & B--A & $+.0298$ & $[-.0176,+.0743]$ & 1.0000\\
+& C--A & $+.0501$ & $[+.0141,+.0848]$ & .0927\\
+& D--B & $+.0378$ & $[+.0124,+.0628]$ & .0473\\
+& D--C & $+.0175$ & $[-.0229,+.0581]$ & 1.0000\\
+\midrule
+CatBoost & B--A & $+.0059$ & $[-.0442,+.0565]$ & 1.0000\\
+& C--A & $+.0495$ & $[+.0160,+.0817]$ & .0830\\
+& D--B & $+.0466$ & $[+.0233,+.0697]$ & .0036\\
+& D--C & $+.0030$ & $[-.0360,+.0425]$ & 1.0000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A more stringent question is whether D ranks videos better \emph{within} held-out creators. Refitting CatBoost on outcomes centered within each training creator gives D--B $+0.0095$ (95\% creator-cluster CI $[-0.0120,+0.0315]$; 241 unique test creators across splits). Separately centering existing held-out predictions and outcomes gives $-0.0015$ (CI $[-0.0217,+0.0175]$); both remain unresolved. Permuting descriptor rows \emph{within} each creator, separately in train and test, retains a pooled D--B contrast of $+0.0285$ versus $+0.0466$ when aligned.
+
+A separate negative control permutes each complete 14-feature descriptor row within the training partition and independently within the held-out partition. Ten permutations per outer seed give a mean CatBoost D--B change of $+0.0055$, compared with $+0.0466$ when aligned. This control suggests the original pooled contrast is not explained solely by adding 14 arbitrary columns. Removing held-out posts whose normalized caption or hashtag string collides with training posts removes a mean of 146.2 test posts per seed (10.5\% of test observations) while retaining all 72 test creators in every seed. Thus, RQ2 supports a modest pooled CatBoost association but leaves within-creator and top-decile gains unresolved under standard pointwise regression.
+
+\subsection{Exploratory ranking-mixture check}
+\label{sec:tcr_results}
+Each mixture head is fitted on a creator-disjoint training partition and calibrated with an ECDF of its training predictions; held-out posts are scored without batch-level normalization. The recovered-duration Budget~D and B regressor predictions agree with the archived sensitivity predictions to within $10^{-6}$. The selected three-head mixture has a pooled Spearman change of $+0.0180$ versus the recovered-duration Budget~D baseline (95\% paired creator-bootstrap CI $[-0.0004,+0.0362]$); its within-creator change is $+0.0227$ ($[+0.0061,+0.0386]$). Changes in NDCG@Top-10\% ($+0.0050$, $[-0.0096,+0.0261]$) and P@Top-10\% ($+0.0175$, $[-0.0009,+0.0388]$) remain unresolved. This is an exploratory, post-selection comparison based on 1,000 creator resamples, not a confirmatory algorithmic improvement. Its recovered-duration reference and selected weights cannot be combined with the original-duration primary contrast as if they came from the same protocol.
+
+\subsection{Measurement sensitivity}\label{sec:measurement}
+\paragraph{Recorded duration repair.}
+The zero-coded duration subgroup contains 3,621 posts; the positive-duration subgroup contains 3,425 posts. Separately refitting CatBoost yields D--B $+0.1021$ ($[+0.0494,+0.1501]$) for zero-coded posts and $+0.0203$ ($[-0.0127,+0.0512]$) for positive-duration posts (paired difference $+0.0819$). Replacing the 919 recoverable zero values with positive durations from another public scrape gives a full-cohort CatBoost D--B contrast of $+0.0285$ (95\% CI $[+0.0031,+0.0525]$). A paired bootstrap on the same 241 held-out creators estimates a change of $-0.0181$ from the original contrast (CI $[-0.0358,-0.0011]$), showing that duration coding directly modulates the measured descriptor increment.
+
+\paragraph{Later view growth.}
+The public source holds 26,957 snapshots for the 7,046 selected posts. Filtering for at least 24 hours of follow-up and nonnegative growth retains 6,949 posts from all 358 creators. CatBoost D--B on this later view-growth target is $+0.0184$ (95\% CI $[+0.0037,+0.0335]$). A near-48-hour follow-up window (1,578 posts from 234 creators) yields $+0.0236$ ($[-0.0173,+0.0607]$). These targets remove the cumulative-count-over-total-age construction, but still reflect observational exposure at unequal initial ages. The refits reuse text and descriptors from the selected last-row record, rather than freezing all inputs at the first scrape; neither check is a deployment-time forecast.
+
+\paragraph{Alternative target definitions and calendar time.}
+Table~\ref{tab:sensitivity} summarizes additional checks. Linear age-residualized refitting retains a positive pooled CatBoost D--B contrast ($+0.0479$). Log views gains $+0.0426$ while interactions per view is unresolved ($+0.0076$); a paired bootstrap of their difference in gains spans zero ($+0.0350$, CI $[-0.0094,+0.0802]$). Chronological splits reveal a sixfold maturity gap (median training age 961.8--1,491.2 h vs.\ 150.9--225.8 h in test), so temporal and outcome-age shifts cannot be separated with these snapshots.
+
+\begin{table}[!htbp]
+\caption{Selected exploratory CatBoost D--B checks. Intervals resample creators; these checks lie outside the 12-test primary family. The last row directly compares two target-specific gains.}
+\label{tab:sensitivity}\centering\small
+\begin{tabular}{l@{\quad}c@{\quad}c}
+\toprule
+Outcome or control & $\Delta\rho$ & 95\% CI\\
+\midrule
+Creator-centered target refit & $+.0095$ & $[-.0120,+.0315]$\\
+Linear age-residualized target & $+.0479$ & $[+.0224,+.0723]$\\
+Duration repaired & $+.0285$ & $[+.0031,+.0525]$\\
+Later view growth & $+.0184$ & $[+.0037,+.0335]$\\
+Near-48h growth & $+.0236$ & $[-.0173,+.0607]$\\
+Log views & $+.0426$ & $[+.0182,+.0660]$\\
+Interactions per view & $+.0076$ & $[-.0276,+.0448]$\\
+Log-views gain minus interactions/view gain & $+.0350$ & $[-.0094,+.0802]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion and Limitations}
+\subsection{What feature attribution can and cannot show}
+An exploratory CatBoost Budget D feature-group ablation showed changes in held-out Spearman after retraining without recorded duration, descriptors, temporal metadata, and text SVD of $-0.1745$, $-0.0466$, $-0.0186$, and $-0.0030$, respectively. Because over half the duration values are zero with unknown provenance, the largest drop cannot be read as the effect of true video length. Removing text barely changes the score even though its summed model-internal SHAP attribution is 47.09\%, versus 24.11\% for duration and 21.17\% for descriptors \cite{lundberg2017}. This divergence is compatible with redundancy among correlated inputs. Neither measure is a causal contribution or platform ranking weight.
+
+\subsection{Interpretation and threats to validity}
+The split comparison measures how a ranking score changes with the generalization unit; its two protocols test different sets of posts and creators. The primary creator-disjoint result supports a pooled association between descriptors and the retrospective rate proxy, not a demonstrated within-creator or top-decile benefit. The exploratory mixture raises within-creator correlation under one post-hoc weight choice, while its pooled and retrieval intervals include zero; independent, nested creator-grouped weight selection would be needed before treating it as a validated method.
+
+Construct validity is limited by a views-dominated, author-weighted outcome observed at unequal post ages; no watch time, retention, or common post-publication horizon is available. Measurement validity is limited by machine-generated descriptors without human validation and 2,702 durations that remain zero-coded after the source-panel repair. The much larger D--B contrast in zero-coded than positive-duration records, together with its reduction after repairing 919 durations, is compatible with descriptors partly proxying missing or unstable duration information. It does not establish that mechanism: creator composition, content domains, and other collection artifacts may also differ between groups. The selected corpus and inaccessible/refused candidates limit external validity; row-level exclusion logs and source media were unavailable for this audit. The longitudinal sensitivity reuses last-row inputs, so it cannot validate feature availability at its first-scrape prediction cutoff. Finally, repeated splits reuse creators, the mixture weights were inspected after observing results, and observational associations cannot identify the effect of editing an opening segment.
+
+\subsection{Data provenance and availability}
+This study reuses the publicly released ViTIED CSVs and pre-existing derived descriptor records; findings are reported in aggregate. The source authors describe collecting publicly accessible posts for academic research \cite{ho2025}. That description does not establish permission to redistribute video files or derived per-post descriptors, so no such release is claimed here. The source CSVs remain available from the ViTIED repository cited above. The frozen split manifest assigning each video to its five outer-training or held-out partition and the benchmark evaluation scripts are available from the authors upon reasonable request; no unconditional public archive is claimed at submission. Exact regeneration of the 14 machine descriptors is not currently supported by a verified prompt and request record; this limits independent reproduction of the full feature pipeline.
+
+\section{Conclusion}
+Across five creator-disjoint splits, opening-segment descriptors add a modest pooled CatBoost ranking association to metadata and text on the original retrospective target ($\Delta\rho=+0.0466$). Within-creator and top-decile increments remain unresolved, and repairing 919 zero-coded durations reduces the pooled contrast to $+0.0285$. The video-random versus creator-grouped diagnostic shows why split choice materially changes the reported score. A train-calibrated three-head mixture yields an exploratory within-creator gain, but its pooled and top-tail intervals include zero. These findings support auditable evaluation under creator cold-start while leaving fixed-horizon forecasting, causal effects of video editing, contextual language embeddings as text representations, and human validation of machine-generated descriptors for future work.
+
+\begin{thebibliography}{15}
+\bibitem{szabo2010} G.~Szabo and B.~A. Huberman, ``Predicting the popularity of online content,'' \emph{Communications of the ACM}, 53(8), 80--88 (2010).
+\bibitem{haimovich2022} D.~Haimovich et al., ``Popularity prediction for social media over arbitrary time horizons,'' \emph{Proc. VLDB Endow.}, 15(4), 841--849 (2022). doi: 10.14778/3503585.3503593.
+\bibitem{ho2025} M.~N. Ho et al., ``ViTIED: A Vietnamese TikTok influencer engagement dataset and big data-driven predictive framework,'' in \emph{RIVF} (2025).
+\bibitem{ung2025twotiered} H.-L. Ung and T.-H. Do, ``A two-tiered Vietnamese benchmark dataset for TikTok engagement prediction in the cosmetics sector,'' in \emph{RIVF}, 534--539 (2025). doi: 10.1109/RIVF68649.2025.11365035.
+\bibitem{li2024snapugc} D.~Li et al., ``Delving deep into engagement prediction of short videos,'' in \emph{ECCV} (2024).
+\bibitem{wu2018beyond} S.~Wu, M.-A. Rizoiu, and L.~Xie, ``Beyond views: Measuring and predicting engagement in online videos,'' in \emph{ICWSM} (2018).
+\bibitem{shang2025large} Y.~Shang, C.~Gao, N.~Li, and Y.~Li, ``A large-scale dataset with behavior, attributes, and content of mobile short-video platform,'' in \emph{Companion Proc. ACM Web Conference}, 793--796 (2025).
+\bibitem{gupta2025smartedit} S.~Gupta et al., ``SmartEdit: Editing-driven engagement prediction and enhancement of short-videos,'' in \emph{ICME} (2025). doi: 10.1109/ICME59968.2025.11209033.
+\bibitem{grzenkowicz2025} M.~Grzenkowicz and J.~Wildfeuer, ``Addressing TikTok's multimodal complexity: A multi-level annotation scheme for the audio-visual design of short video content,'' \emph{Digital Scholarship in the Humanities}, 40(4), 1143--1166 (2025). doi: 10.1093/llc/fqaf047.
+\bibitem{roberts2017cross} D.~R. Roberts et al., ``Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure,'' \emph{Ecography}, 40(8), 913--929 (2017). doi: 10.1111/ecog.02881.
+\bibitem{kaufman2012} S.~Kaufman et al., ``Leakage in data mining: Formulation, detection, and avoidance,'' \emph{ACM TKDD}, 6(4), 1--21 (2012).
+\bibitem{kapoor2023} S.~Kapoor and A.~Narayanan, ``Leakage and the reproducibility crisis in machine-learning-based science,'' \emph{Patterns}, 4(9) (2023).
+\bibitem{breiman2001} L.~Breiman, ``Random forests,'' \emph{Machine Learning}, 45(1), 5--32 (2001).
+\bibitem{prokhorenkova2018} L.~Prokhorenkova et al., ``CatBoost: Unbiased boosting with categorical features,'' in \emph{NeurIPS} (2018).
+\bibitem{lundberg2017} S.~M. Lundberg and S.-I. Lee, ``A unified approach to interpreting model predictions,'' in \emph{NeurIPS} (2017).
+\end{thebibliography}
+\end{document}

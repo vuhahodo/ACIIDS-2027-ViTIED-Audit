@@ -1,0 +1,7 @@
+{
+  "criteria_passed": false,
+  "independent_confirmation": false,
+  "sota_claim_supported": false,
+  "reason": "Previously explored cohorts; intervals conditional on fitted models and frozen selection procedure.",
+  "selection_adjustment": "Nested inner selection; one selected-minus-validation-best-baseline primary contrast. Other candidates descriptive."
+}

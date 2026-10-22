@@ -27,3 +27,13 @@ paper_upgrade/artifacts/creator_tail_pilot/
 paper_upgrade/artifacts/tsinghua_sample_audit/
 
 paper_upgrade/aciids_lncs_draft/submission_lncs.pdf
+
+# Regenerable or bulky files kept out of version control (paper v2)
+paper_upgrade/artifacts/**/*.npy
+paper_upgrade/artifacts/mixture_method/e5_model/
+paper_upgrade/artifacts/standard_ab_v2_review/s7_repro_src/
+paper_upgrade/artifacts/standard_ab_v2_review/v2_*_rebuilt.csv
+paper_upgrade/artifacts/review_visual/
+paper_upgrade/aciids_lncs_draft/submission_v2.pdf
+paper_upgrade/aciids_lncs_draft/final_text_dump.txt
+catboost_info/tmp/

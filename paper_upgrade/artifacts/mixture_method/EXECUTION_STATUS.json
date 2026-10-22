@@ -1,0 +1,9 @@
+{
+  "status": "COMPLETE",
+  "completed_jobs": 23,
+  "expected_jobs": 23,
+  "failed_jobs": [],
+  "inference_complete": true,
+  "updated_utc": "2026-10-20T11:58:19Z",
+  "report_exit_code": 0
+}
