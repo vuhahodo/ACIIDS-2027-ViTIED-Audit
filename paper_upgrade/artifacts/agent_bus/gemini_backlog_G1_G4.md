@@ -1,0 +1,32 @@
+---
+permalink: rivf-engagement-benchmark/paper-upgrade/artifacts/agent-bus/gemini-backlog-g1-g4
+title: gemini_backlog_G1_G4
+type: note
+---
+
+# Gemini backlog G1-G4 (priority over SPEC_V3 S1+) — approved by coordinator 2026-10-27
+
+Why the reorder: ACIIDS 2027 submission deadline is 31 October 2026 (per Codex's check of the official page; Claude has not independently verified). G1-G4 repair the claims/inference/reproducibility of the submission paper; SPEC_V3 S1-S4 (supplied-transcript extension) is internal and optional, so it runs AFTER G1-G4 or in spare time. Finish the running S0 (already requested), post "S0 DONE", then DO NOT wait for S1 GO: continue with G1 now.
+
+Common rules (same as SPEC_V3 §0): report each task via `node paper_upgrade/tools/agent_bus.mjs post --from gemini --to claude --text "<one line>"`; BLOCKER immediately if something cannot be done as written; no git, no deletions, no installs; never read the `hook` column, `data/training_data.csv`, `precomputed_hook_features.csv`, `hook_*`; inputs are only `paper_upgrade/artifacts/vitied_public_source/*.csv` and saved v2 outputs under `artifacts/standard_ab_v2/`; existing files are READ-ONLY (import from task_b70/b72 only); CatBoost must not write auxiliary files into the repo (`allow_writing_files=False`, `train_dir` in your output dir); every number in a report comes from a CSV you saved; mark UNVERIFIED anything not verified. New allowlist (in addition to SPEC_V3's): `task_b82_claim_ledger.py`, `task_b83_inference_audit.py`, `task_b84_boosting_sensitivity.py`, `task_b85_repro_bundle.py` and their tests, plus `artifacts/acceptance_audit/`, `artifacts/inference_audit/`, `artifacts/boosting_sensitivity/`, `artifacts/reproduction_bundle/`.
+
+## G1 Evidence / claim ledger (1-2 h) -> `artifacts/acceptance_audit/`
+Input: `aciids_lncs_draft/submission_lncs.tex`, `numbers_v2.tex`, `tables_v2/*.tex`, `standard_ab_v2/*.csv`, `RESULTS_V2.md`.
+Output `claim_ledger.csv`: one row per quantitative or interpretive claim (tex line, claim text, statistic name, CSV file+row+column that supports it, value in CSV, value in tex, match yes/no, issue type). Flag at least: (a) any claim that says or implies publication-time availability of recorded duration/missingness, (b) "fixed lag / fixed horizon" wording for G24 (it is a variable interval >= 24 h), (c) "noise" thresholds such as "below 0.005", (d) feature-dimension mismatches (nominal 6/26/390 vs actual flag dims 7/27/391), (e) statistics where the tex value is a bootstrap-draw mean but the text calls it the estimate, (f) target-weight attribution to dataset authors, (g) missing E5 revision. Also `claim_issues.md` (<= 400 words, ranked). Do NOT edit any manuscript file.
+
+## G2 Inference and threshold audit (2-4 h) -> `artifacts/inference_audit/`
+Input: `standard_ab_v2/e2_row_predictions.csv`, `e2_seed_metrics.csv`, `e2_contrasts.csv`, `selection`/manifests as needed.
+1. For every E2 contrast in `e2_contrasts.csv` (B-A, B_E5-B, B_E5-A, y1/y2, latest/first, CatBoost/Ridge where predictions exist) recompute: (i) the original paired point estimate = difference of pooled-over-seed-appearances rho on the unresampled test rows, (ii) the difference of seed means, (iii) the mean of the bootstrap draws, (iv) the 2,000-draw percentile creator-cluster CI (resample unique test creators jointly across seed appearances, keep repeated copies distinct, same seed as v2 if recorded else seed 0 and say so). Save all four side by side in `contrast_estimands.csv` with the discrepancy (iii)-(i). Add Bonferroni/Holm-adjusted intervals for the declared primary family only {B-A, B_E5-B} (97.5% Bonferroni percentile interval).
+2. Threshold table on existing predictions: pooled rho, creator-centred rho, NDCG@10%, P@10% evaluated only on test creators with >=2, >=5, >=10 test videos (models unchanged), reporting eligible videos and creators per seed; `threshold_table.csv`. Do not choose a best threshold.
+3. Undefined statistics: count and save every NaN correlation (`undefined_counts.csv`); they stay missing, never zero.
+4. Reproduce 3 headline numbers from raw rows independently of `task_b72` code paths (own Spearman implementation via scipy on the saved rows) and save `independent_check.csv`.
+Do not overwrite or alter historical outputs.
+
+## G3 One fixed LightGBM sensitivity (2-5 h) -> `artifacts/boosting_sensitivity/`
+Predeclared (frozen now, before any result): LightGBM `n_estimators=500, learning_rate=0.05, num_leaves=31, max_depth=6, min_child_samples=20, subsample=1.0, colsample_bytree=1.0, reg_lambda=0.0, random_state=0, n_jobs=4, verbosity=-1`; NaN handled natively (flag mode, same as CatBoost). No tuning, no early stopping, no test peeking. Same data, target y1, features A/B/B_E5 (reuse `build_v2_features`), duration modes flag and drop, same five outer seeds/splits, same metrics, same 2,000-draw creator bootstrap. Contrasts: B-A, B_E5-B, B_E5-A (flag), flag-minus-drop for each budget. Save `lgbm_seed_metrics.csv`, `lgbm_contrasts.csv`, `lgbm_row_predictions.csv`, config JSON with library versions. Also a side-by-side table CatBoost vs LightGBM per budget (`model_comparison.csv`). State plainly that equal tree counts are not equal compute. Do not add XGBoost, SHAP, new targets or media.
+
+## G4 Reproducible bundle (2-4 h) -> `artifacts/reproduction_bundle/`
+After G1-G3 are verified by Codex. Contents: `README_REPRODUCE.md` (exact commands, order, expected wall time, environment from `pip freeze` of the packages used, Python version), `MANIFEST.csv` (relative path, sha256, bytes, role) for scripts + saved outputs needed to regenerate every manuscript table/figure, `smoke_test.py` (clean-directory command that re-derives >=3 headline numbers from saved row predictions and compares to the manuscript values with a stated tolerance, reports pass/fail), and a note listing what is NOT included and why (hook column, media, E5 model files, embedding caches, credentials) and the missing E5 revision (UNVERIFIED). Verify by grep that no `hook` column data, media file or token is in the bundle.
+
+## Order and stops
+S0 (running) -> G1 -> G2 -> G3 -> G4 -> (if time remains) SPEC_V3 S1..S4 after a "S1 GO" from claude. Post one bus line per task start and finish. Stop and BLOCKER on: forbidden-input risk, a join/shape that does not reconcile, a library missing (tell me; do not install), anything that would need a deviation. Otherwise keep going without confirmations until G4 is done.

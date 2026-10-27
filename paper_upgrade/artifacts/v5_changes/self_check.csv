@@ -1,0 +1,12 @@
+metric,value
+page_count,15
+tex_sha256,891b8e92ac2877a58b7dc351991965b1482a5cf6eb4a4abf80a403cf3d874f0c
+pdf_sha256,602337d2283a7f8c3727216ee267b28744b586dad45c0b74d76bfde34f9c798f
+undefined_refs,0
+refs_to_removed_labels,0
+overfull_gt_1pt,0
+max_overfull_pt,0.83524
+table_count,11
+tectonic_passes,2
+thresh_max_shift,0.00159685
+thresh_max_bound,0.002

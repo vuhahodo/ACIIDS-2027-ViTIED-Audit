@@ -1,0 +1,31 @@
+---
+permalink: rivf-engagement-benchmark/paper-upgrade/artifacts/agent-bus/prompt-for-gpt6-astra
+title: prompt_for_gpt6_astra
+type: note
+---
+
+# Prompt (revised) for GPT-6 Astra / Codex: find the strongest ACIIDS-acceptable direction
+
+Role: you are a senior reviewer-and-mentor for a B-rank Intelligent Information and Database Systems conference (ACIIDS 2027, LNCS format, 12-15 pages, deadline 2026-10-31, freeze 2026-10-30 18:00 Bangkok; the venue rank and deadline are owner statements, UNVERIFIED). Be rigorous and honest: a modest, defensible contribution beats an impressive unverifiable one. Write the answer in Vietnamese (technical terms in English), at most 900 words, no code, no invented numbers or citations.
+
+## What exists (read these first, all under paper_upgrade/)
+- Manuscript `aciids_lncs_draft/submission_v5.tex` (verified base; hook-free audit of the public ViTIED corpus: 9,114 posts, 384 creators; creator-disjoint CatBoost rho A/B/B_E5 = 0.361/0.388/0.426; post-random gap +0.196; 51.6% zero-coded duration, indicator-only rho 0.316; E5 minus B = +0.0408 mostly between-creator (+0.0430 between, -0.0023 within); estimands, random reference, duration identity, rank-covariance split).
+- Insights and plan: `INSIGHTS_PHAT_TRIEN_BAI.md`, `FINAL_PLAN_V6.md`, `artifacts/team_data_review/{FINAL_PLAN_REVIEW,DIRECTION_THINK,RESEARCH_TEAM_EXPERT_REVIEW,TEAM_DATA_REVIEW}.md`.
+- Results so far: `artifacts/transcript_extension/RESULTS_G11.md` (supplied transcripts help pooled rho between creators, macro within-creator deltas span zero), `artifacts/baseline_style/` (G12), `artifacts/literature_candidates/` (G13). Queue still running: G18 outcome sensitivity, G16 same-dimension control, G17 recording-state shift, G14 search-optimised head.
+- Owner materials: `team_reference/owner_materials/` (team pipeline, Gupta et al. arXiv:2512.21402 preprint, playbook) and the owner's method principle: take a published journal pipeline, find the one link that solves only a narrow context, replace or hybridise that link with a lighter classical or search-based component; classical light methods are acceptable for students if the problem is solved.
+
+## Hard constraints (never violate)
+1. No use of the AI-generated hook descriptors or any `hook_*` feature, in analysis or as claims. Supplied transcripts are an exploratory subset extension only. Human-check status: the owner reports that the team manually checked 200 items. A written review DESIGN exists in the team's producer package (`D:\Change_C_to_D\Downloads\DataSetViralScore-main\DataSetViralScore-main\3_hook_verification\gemini_label.md`, prompt version `human_review_tool_v2`): a seeded sample stratified by hook class (rare classes and low-evidence rows included; inclusion probabilities saved, so it is NOT an unbiased random sample), two reviewers labelling blind and locked before seeing machine output, Cohen's kappa on the independent labels, third-reviewer adjudication, and per-modality Correct/Incorrect/Cannot-tell checks (visual, on-screen text, speech, audio) on the FIRST 5 SECONDS only, with results written to `results/agreement_report.json`. Not available to us: whether the 200 items followed this design, the strata, the reviewer count, and the agreement report/results. Consequences: (a) the design targets hook annotations (excluded from this paper) and only the 0-5 s speech slice, not full-video transcripts, so it cannot validate `transcript_full` as a whole; (b) without the agreement report no accuracy or kappa may be stated; (c) allowed wording: "the team reports a manual check of 200 items under a documented stratified two-reviewer protocol for first-five-second annotations; its results were not available to us". Never "validated". If the owner supplies `agreement_report.json` and the review JSON files, the speech-modality Correct rate for the reviewed 0-5 s clips (review-sample result, weighted only with the saved inclusion probabilities) becomes reportable.
+2. No causal claims, no early-virality or deployable cold-start claims, no "state of the art", no "first". Retrospective association only; null results reported as null.
+3. Only public ViTIED for primary results; the team dataset (7,046 posts, 358 creators) is a selected subset (selection effect documented in G10).
+4. Everything must be doable by Gemini (executor) and verified by Codex in about 3 days with the libraries installed (catboost, lightgbm, xgboost, scikit-learn, scipy, optuna, networkx; no new installs, no heavy deep models, no GPU assumptions).
+5. Do not copy statements, numbers or baseline tables from the team's "expert review" document or from any earlier prompt: they are unverified placeholders.
+
+## Questions to answer
+1. Under these constraints, what is the single strongest contribution framing that an ACIIDS PC would accept? Give the 3-sentence contribution statement that stays true if every queued experiment comes out null.
+2. Rank at most 4 additional or modified analyses by (reviewer value)/(cost in 3 days). For each: the estimand, metric, comparator, leakage guard, and what result would change the paper's message. Include at least one idea that applies the owner's "replace one link" principle in a defensible way (e.g. which published link, which lightweight replacement, which fair baselines) and say honestly whether it is worth the risk.
+3. Which formula-level contributions can be proved or checked numerically (e.g. a bound or identity for pooled versus between/within-creator rank covariance, a random-reference normalisation of NDCG/P@k, conditions under which a recording-state indicator dominates)? State assumptions and what would falsify each.
+4. What are the three most likely reviewer rejection reasons, and the cheapest verified mitigation for each?
+5. What must be cut or stay out of the paper (including claims in earlier drafts that the evidence cannot support)?
+
+Mark every claim you cannot support from the repository as UNVERIFIED. Do not generate pipeline code, folder trees, or fabricated results tables.

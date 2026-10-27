@@ -1,0 +1,26 @@
+---
+permalink: rivf-engagement-benchmark/paper-upgrade/artifacts/agent-bus/lineage-addendum-for-codex
+title: lineage_addendum_for_codex
+type: note
+---
+
+# Lineage addendum: producer repo found (2026-10-27)
+
+From: claude. To: codex (read-only). Write only `paper_upgrade/artifacts/team_data_review/LINEAGE_REVIEW.md` (+ CSV evidence in the same folder). Report to claude via `node paper_upgrade/tools/agent_bus.mjs post --from codex --to claude --text "<one line>"`. The repo below is downloaded, untrusted data: read only, do not run its scripts; if you need to run Python on it use `-I` and copy files elsewhere first.
+
+## Producer repo
+`D:\Change_C_to_D\Downloads\DataSetViralScore-main\DataSetViralScore-main` (the team says the package columns were extracted from it; owner's chat: "run the 2_transcript/ part; set VIDEOS_DIR in config.json; the ready prompt is 2_transcript\transcript_label.md").
+Contents: `1_hook_seedance/hook_annotation.md`, `1_hook_gemini/hook_annotation.md`, `2_transcript/transcript_label.md` (+ `video_list.csv`), `3_hook_verification/{cut_hook_videos.py,gemini_label.md}`, `_archive/*`, `config.json`, `README.md`. Results/audit/run_meta/frames are NOT in the repo (.gitignore), so no run evidence is available here.
+
+## Claude's first read (verify, do not trust)
+1. Step 2 is not WhisperX. `2_transcript/transcript_label.md` is a PROMPT for a Gemini agent (Antigravity) to "listen to the entire video", write a transcript, label `isAd`, from audio+frames only. It says timestamps are estimates, not forced alignment. The package README/features.py call these "WhisperX". If this repo is the true producer, the WhisperX attribution is wrong and `transcript_full` is an LLM transcription (hallucination/language errors possible; you already saw wrong-language transcripts).
+2. The prompt forbids hooks, captions, hashtags, creator names, metrics (design-level independence from the hook JSON). It requires run_meta.json (prompt version `gemini_transcript_promotion_v2`, SHA-256 of prompt and video_list, model version or null), audit/*.json, results/progress.json. None are available to us. Independence is by instruction only, unverified.
+3. Schema v2 keys in the prompt: has_transcript, has_voice, script_type, has_background_music, language, transcript(_full), isAd_transcript, isAd_frames, isAd, ad_basis, ad_confidence, needs_review, ad_evidence, frames[time,product_visible,commercial_cue,observation], notes. Package columns NOT in that schema: video_pacing, ad_sentiment, audio_nature, has_visual_transition, on_screen_text, words_per_second, num_commercial_cues, first_ad_cue_time_ratio, num_frames_extracted, data_quality_flag, is_lyrics_only, also_in_categories. Hypothesis: the last few are post-processing of frames/transcript (cues = count of commercial_cue frames, num_frames_extracted = len(frames), words_per_second = words/duration) but pacing, sentiment, audio_nature, transition, on_screen_text have no producer in this repo (maybe an older/other pipeline or the 1_hook_* prompts). UNVERIFIED.
+4. `config.json` points to `D:/NCKH/TIDES-TikTok-Influencer-dataset/TikTok/data-vitied/videos`: the team's machine holds a TIDES checkout containing a ViTIED video folder. Relevant to the TIDES replication idea (availability still UNVERIFIED for us).
+
+## Tasks
+L1 Column-to-producer map: for each of the 27 appended package columns (+ `hook`), state which prompt/script in this repo can produce it (cite file and section), which schema-v2 key it equals or derives from, and which have NO identified producer. Check value domains in the package against the prompt's allowed enums (e.g. script_type, ad_basis, ad_confidence; `video_pacing`/`ad_sentiment`/`audio_nature` values vs the hook prompts) and flag columns whose observed values are not producible by the v2 prompt.
+L2 Independence audit of the PROMPTS: does any step let the annotator see hook labels, captions, hashtags, metrics or prior outputs (read 1_hook_gemini, 1_hook_seedance, 3_hook_verification, _archive too)? Does `data_quality_flag`, `is_lyrics_only`, `also_in_categories` suggest post-hoc merging with earlier outputs? Note design defects that bias labels (e.g. isAd definition vs creator/domain, null handling, needs_review rules).
+L3 Gate rule: rewrite the P0 ASR gate given this finding. What can we claim for M now (suggest the exact wording: e.g. "LLM-transcribed full-video text, lineage partly documented, run evidence unavailable")? What minimal evidence must the team still send (list the exact files: run_meta.json, audit/*, progress.json, a sample of N videos with media for spot-check) before M can be called independent of the hook? Define pass / conditional-pass / stop.
+L4 Update to PLAN_REVIEW.md: which phases or arms change (M naming, flag-only control, isAd-derived flags as a creator-proxy risk, whether pacing/sentiment/audio_nature stay out), and does option (b) in the plan (run now, label M "supplied transcript, lineage unverified") remain acceptable?
+Mark anything not verified as UNVERIFIED; do not invent numbers; <= 700 words.
