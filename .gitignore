@@ -40,4 +40,5 @@ catboost_info/
 data/sample_videos/
 paper_upgrade/*.zip
 *.part
+~$*
 

@@ -438,8 +438,11 @@ for paragraph in doc.paragraphs:
 
 doc.save(target)
 import shutil
-shutil.copy2(target, root / 'paper_upgrade/Bai_Bao_Tieng_Viet_ACIIDS_2027.docx')
-shutil.copy2(target, root / 'paper_upgrade/ACIIDS_BAI_BAO_TIENG_VIET_V11_DA_SUA.docx')
+for copy_target in [root / 'paper_upgrade/Bai_Bao_Tieng_Viet_ACIIDS_2027.docx', root / 'paper_upgrade/ACIIDS_BAI_BAO_TIENG_VIET_V11_DA_SUA.docx']:
+    try:
+        shutil.copy2(target, copy_target)
+    except PermissionError:
+        print(f'Warning: {copy_target.name} is currently open in Word; saved target {target.name} successfully.')
 
 
 check = Document(target)
