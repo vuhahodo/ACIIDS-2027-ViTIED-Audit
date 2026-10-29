@@ -258,54 +258,189 @@ except Exception as e:
 
 doc = Document(target)
 doc.core_properties.title = 'Thiếu dữ liệu thời lượng và đơn vị đánh giá trong xếp hạng mức tiếp cận hồi cứu trên ViTIED'
-doc.core_properties.subject = 'Toàn văn tiếng Việt theo bản ACIIDS V10 để giảng viên góp ý'
+doc.core_properties.subject = 'Toàn văn tiếng Việt theo template Springer LNCS để giảng viên góp ý'
 doc.core_properties.author = 'Nga Le-Thi-Thu; Ha Do-Phuc-Vu; Thanh Truong-Cong-Hoang; Minh Vo-Le-Quang'
+
+REFERENCES_VI = [
+    "Szabo, G., Huberman, B.A.: Predicting the popularity of online content. Communications of the ACM 53(8), 80–88 (2010). https://doi.org/10.1145/1806918.1806935",
+    "Haimovich, D., Alon, D., Efrati, N., Gazit, N.: Popularity prediction for social media over arbitrary time horizons. Proceedings of the VLDB Endowment 15(4), 841–849 (2022). https://doi.org/10.14778/3503585.3503593",
+    "Ho, M.N., Nguyen, H.T., Nguyen, V.T., Tran, D.V., Nguyen, K.V.: ViTIED: A Vietnamese TikTok influencer engagement dataset and big data-driven predictive framework. In: 2025 IEEE RIVF International Conference on Computing and Communication Technologies (RIVF), pp. 938–943. IEEE (2025). https://doi.org/10.1109/RIVF68649.2025.11365168",
+    "Ung, H.L., Do, T.H.: A two-tiered Vietnamese benchmark dataset for TikTok engagement prediction in the cosmetics sector. In: 2025 IEEE RIVF International Conference on Computing and Communication Technologies (RIVF), pp. 534–539. IEEE (2025). https://doi.org/10.1109/RIVF68649.2025.11365035",
+    "Li, D., Wang, X., et al.: Delving deep into engagement prediction of short videos. In: Computer Vision – ECCV 2024, Lecture Notes in Computer Science, vol. 15112, pp. 289–306. Springer, Cham (2024). https://doi.org/10.1007/978-3-031-72949-2_17",
+    "Wu, S., Rizoiu, M.A., Xie, L.: Beyond views: Measuring and predicting engagement in online videos. In: Proceedings of the 12th International AAAI Conference on Web and Social Media (ICWSM), vol. 12, no. 1, pp. 434–443 (2018). https://doi.org/10.1609/icwsm.v12i1.15031",
+    "Shang, Y., Gao, C., Li, N., Li, Y.: A large-scale dataset with behavior, attributes, and content of mobile short-video platform. In: Companion Proceedings of the ACM Web Conference 2025 (WWW '25), pp. 793–796. ACM (2025). https://doi.org/10.1145/3701716.3715296",
+    "Roberts, D.R., Bahn, V., Ciuti, S., Boyce, M.S., Elith, J., Guillera-Arroita, G., et al.: Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. Ecography 40(8), 913–929 (2017). https://doi.org/10.1111/ecog.02881",
+    "Kaufman, S., Rosset, S., Perlich, C., Stitelman, O.: Leakage in data mining: Formulation, detection, and avoidance. ACM Transactions on Knowledge Discovery from Data (TKDD) 6(4), Article 15, pp. 1–21 (2012). https://doi.org/10.1145/2382577.2382579",
+    "Kapoor, S., Narayanan, A.: Leakage and the reproducibility crisis in machine-learning-based science. Patterns 4(9), Article 100804 (2023). https://doi.org/10.1016/j.patter.2023.100804",
+    "Prokhorenkova, L., Gusev, G., Vorobev, A., Dorogush, A.V., Gulin, A.: CatBoost: Unbiased boosting with categorical features. In: Advances in Neural Information Processing Systems (NeurIPS 2018), vol. 31, pp. 6638–6648 (2018).",
+    "Wang, L., Yang, N., Huang, X., Yang, L., Majumder, R., Wei, F.: Multilingual E5 text embeddings: A technical report. arXiv preprint arXiv:2402.05672 (2024). https://doi.org/10.48550/arXiv.2402.05672",
+    "Järvelin, K., Kekäläinen, J.: Cumulated gain-based evaluation of IR techniques. ACM Transactions on Information Systems (TOIS) 20(4), 422–446 (2002). https://doi.org/10.1145/582415.582418",
+    "Rockenschaub, P., Xian, Z., Zamanian, A., Piperno, M., Ciora, O.A., Pachl, E., Ahmidi, N.: Robust prediction under missingness shifts. arXiv preprint arXiv:2406.16484 (2024). https://doi.org/10.48550/arXiv.2406.16484",
+    "Zhu, Y., Xie, J., Chen, Z.: Predicting the popularity of micro-videos with multimodal variational encoder-decoder framework. arXiv preprint arXiv:2003.12724 (2020).",
+    "Cheng, Z., Li, J., Lang, J., Zhong, T., Zhou, F.: In-context prompt-augmented micro-video popularity prediction. In: Proceedings of the 39th AAAI Conference on Artificial Intelligence (AAAI-25), vol. 39, no. 11, pp. 11527–11535 (2025). https://doi.org/10.1609/aaai.v39i11.33254",
+    "Viola, M., Brunelli, L., Susto, G.A.: Instagram images and videos popularity prediction: A deep learning-based approach. In: Proceedings of the AIxIA 2021 Workshop on Artificial Intelligence and Big Data (AIABI 2021), CEUR Workshop Proceedings, vol. 3102, paper 2 (2021).",
+    "van den Oord, A., Dieleman, S., Schrauwen, B.: Deep content-based music recommendation. In: Advances in Neural Information Processing Systems (NeurIPS 2013), vol. 26, pp. 2643–2651 (2013).",
+    "Bansal, S., Gowda, K., Rehman, M.Z.U., Raghaw, C.S., Kumar, N.: A hybrid filtering for micro-video hashtag recommendation using graph-based deep neural network. Engineering Applications of Artificial Intelligence 138, Article 109417 (2024). https://doi.org/10.1016/j.engappai.2024.109417",
+    "Josse, J., Chen, J.M., Prost, N., Scornet, E., Varoquaux, G.: On the consistency of supervised learning with missing values. Journal of Machine Learning Research (JMLR) 25(63), pp. 1–50 (2024). arXiv:1902.06931.",
+    "Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., et al.: Scikit-learn: Machine learning in Python. Journal of Machine Learning Research (JMLR) 12, pp. 2825–2830 (2011).",
+    "Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., Liu, T.Y.: LightGBM: A highly efficient gradient boosting decision tree. In: Advances in Neural Information Processing Systems (NeurIPS 2017), vol. 30, pp. 3146–3154 (2017)."
+]
+
+# Apply formal Springer LNCS Booktabs styling to all tables
 for table in doc.tables:
-    table.style = 'Table Grid'
     table.autofit = True
+    table.alignment = 1  # Center alignment
+    tblPr = table._tbl.tblPr
+    existing_borders = tblPr.find(qn('w:tblBorders'))
+    if existing_borders is not None:
+        tblPr.remove(existing_borders)
+    tblBorders = OxmlElement('w:tblBorders')
+    
+    # 1pt top rule
+    top = OxmlElement('w:top')
+    top.set(qn('w:val'), 'single')
+    top.set(qn('w:sz'), '8')
+    top.set(qn('w:space'), '0')
+    top.set(qn('w:color'), '000000')
+    tblBorders.append(top)
+    
+    # 1pt bottom rule
+    bottom = OxmlElement('w:bottom')
+    bottom.set(qn('w:val'), 'single')
+    bottom.set(qn('w:sz'), '8')
+    bottom.set(qn('w:space'), '0')
+    bottom.set(qn('w:color'), '000000')
+    tblBorders.append(bottom)
+    
+    # No vertical or inside horizontal grid lines
+    for b in ['left', 'right', 'insideV', 'insideH']:
+        border = OxmlElement(f'w:{b}')
+        border.set(qn('w:val'), 'none')
+        tblBorders.append(border)
+    tblPr.append(tblBorders)
+
     for row_index, row in enumerate(table.rows):
         nosplit = OxmlElement('w:cantSplit')
         row._tr.get_or_add_trPr().append(nosplit)
+        is_header = (row_index == 0)
+        if is_header:
+            repeat = OxmlElement('w:tblHeader')
+            row._tr.get_or_add_trPr().append(repeat)
+
         for cell in row.cells:
+            tcPr = cell._tc.get_or_add_tcPr()
+            tcMar = OxmlElement('w:tcMar')
+            for side, val in [('top', '70'), ('bottom', '70'), ('left', '100'), ('right', '100')]:
+                m = OxmlElement(f'w:{side}')
+                m.set(qn('w:w'), val)
+                m.set(qn('w:type'), 'dxa')
+                tcMar.append(m)
+            tcPr.append(tcMar)
+
+            if is_header:
+                shd = OxmlElement('w:shd')
+                shd.set(qn('w:val'), 'clear')
+                shd.set(qn('w:color'), 'auto')
+                shd.set(qn('w:fill'), 'F4F6F8')
+                tcPr.append(shd)
+
+                tcBorders = OxmlElement('w:tcBorders')
+                b_bottom = OxmlElement('w:bottom')
+                b_bottom.set(qn('w:val'), 'single')
+                b_bottom.set(qn('w:sz'), '6')
+                b_bottom.set(qn('w:space'), '0')
+                b_bottom.set(qn('w:color'), '000000')
+                tcBorders.append(b_bottom)
+                tcPr.append(tcBorders)
+
             for paragraph in cell.paragraphs:
-                paragraph.paragraph_format.keep_with_next = row_index < len(table.rows) - 1
-                paragraph.paragraph_format.space_after = Pt(3)
-                paragraph.paragraph_format.space_before = Pt(3)
+                paragraph.paragraph_format.keep_with_next = (row_index < len(table.rows) - 1)
+                paragraph.paragraph_format.space_after = Pt(2)
+                paragraph.paragraph_format.space_before = Pt(2)
                 for run in paragraph.runs:
                     run.font.name = 'Times New Roman'
-                    run.font.size = Pt(9)
-    if table.rows:
-        header = table.rows[0]
-        repeat = OxmlElement('w:tblHeader')
-        header._tr.get_or_add_trPr().append(repeat)
-        for cell in header.cells:
-            for paragraph in cell.paragraphs:
-                for run in paragraph.runs:
-                    run.bold = True
-in_references = False
+                    run.font.size = Pt(8.5)
+                    if is_header:
+                        run.bold = True
+
+ref_start_idx = -1
+for i, paragraph in enumerate(doc.paragraphs):
+    if paragraph.text.strip() == 'Tài liệu tham khảo':
+        ref_start_idx = i
+        break
+
 reference_number = 0
-for paragraph in doc.paragraphs:
-    if paragraph.text == 'Tài liệu tham khảo':
-        in_references = True
-    elif in_references and paragraph.text.strip():
+if ref_start_idx != -1:
+    ref_p_indices = [idx for idx in range(ref_start_idx + 1, len(doc.paragraphs)) if doc.paragraphs[idx].text.strip()]
+    for p_idx, (num, full_ref_text) in zip(ref_p_indices, enumerate(REFERENCES_VI, 1)):
+        p = doc.paragraphs[p_idx]
+        p.text = f"[{num}] {full_ref_text}"
+        p.paragraph_format.left_indent = Pt(18)
+        p.paragraph_format.first_line_indent = Pt(-18)
+        p.paragraph_format.alignment = 3  # JUSTIFY
+        p.paragraph_format.space_after = Pt(3.5)
+        p.paragraph_format.line_spacing = 1.12
+        for run in p.runs:
+            run.font.name = 'Times New Roman'
+            run.font.size = Pt(9.5)
         reference_number += 1
-        if paragraph.runs:
-            paragraph.runs[0].text = '[' + str(reference_number) + '] ' + paragraph.runs[0].text
-    if re.match(r'^Bảng \d+\.', paragraph.text):
+
+# Format all narrative paragraphs according to Springer LNCS template
+for paragraph in doc.paragraphs:
+    p_text = paragraph.text.strip()
+    if not paragraph.paragraph_format.alignment:
+        paragraph.paragraph_format.alignment = 3  # JUSTIFY
+    paragraph.paragraph_format.line_spacing = 1.15
+    paragraph.paragraph_format.space_after = Pt(4)
+    
+    # Heading 1
+    if re.match(r'^\d+\s+[A-ZÀ-Ỹ]', p_text):
+        paragraph.paragraph_format.space_before = Pt(12)
+        paragraph.paragraph_format.space_after = Pt(4)
+        paragraph.paragraph_format.keep_with_next = True
+        paragraph.paragraph_format.alignment = 0
+        for run in paragraph.runs:
+            run.font.name = 'Times New Roman'
+            run.font.size = Pt(12.5)
+            run.bold = True
+    # Heading 2
+    elif re.match(r'^\d+\.\d+\s+[A-ZÀ-Ỹa-zà-ỹ]', p_text):
+        paragraph.paragraph_format.space_before = Pt(9)
+        paragraph.paragraph_format.space_after = Pt(3)
+        paragraph.paragraph_format.keep_with_next = True
+        paragraph.paragraph_format.alignment = 0
+        for run in paragraph.runs:
+            run.font.name = 'Times New Roman'
+            run.font.size = Pt(11)
+            run.bold = True
+    elif re.match(r'^Bảng \d+\.', p_text):
+        paragraph.paragraph_format.space_before = Pt(8)
+        paragraph.paragraph_format.space_after = Pt(3)
         paragraph.paragraph_format.keep_with_next = True
         paragraph.paragraph_format.keep_together = True
+        paragraph.paragraph_format.alignment = 1  # Center
         for run in paragraph.runs:
-            run.font.size = Pt(10)
-    if re.match(r'^Hình \d+\.', paragraph.text):
+            run.font.name = 'Times New Roman'
+            run.font.size = Pt(9.5)
+            run.bold = True
+    elif re.match(r'^Hình \d+\.', p_text):
+        paragraph.paragraph_format.space_before = Pt(4)
+        paragraph.paragraph_format.space_after = Pt(12)
         paragraph.paragraph_format.keep_together = True
+        paragraph.paragraph_format.alignment = 1  # Center
         for run in paragraph.runs:
-            run.font.size = Pt(10)
-    if paragraph._p.xpath('.//w:drawing'):
-        paragraph.paragraph_format.keep_with_next = True
+            run.font.name = 'Times New Roman'
+            run.font.size = Pt(9.5)
+            run.italic = True
     for run in paragraph.runs:
         if run.font.name is None:
             run.font.name = 'Times New Roman'
+
 doc.save(target)
+import shutil
+shutil.copy2(target, root / 'paper_upgrade/Bai_Bao_Tieng_Viet_ACIIDS_2027.docx')
+shutil.copy2(target, root / 'paper_upgrade/ACIIDS_BAI_BAO_TIENG_VIET_V11_DA_SUA.docx')
+
 
 check = Document(target)
 with zipfile.ZipFile(target) as archive:
