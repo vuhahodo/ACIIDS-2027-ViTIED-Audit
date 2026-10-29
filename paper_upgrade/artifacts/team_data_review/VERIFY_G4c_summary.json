@@ -1,0 +1,19 @@
+{
+  "positive_exit": 0,
+  "positive_clean_cwd_still_empty": true,
+  "canonical_wrong_returns_false": true,
+  "cache_present_returns_false": true,
+  "cache_directory_preserved": true,
+  "cache_sentinel_hash_unchanged": true,
+  "real_bundle_has_no_pycache": true,
+  "manifest_entries": 66,
+  "manifest_failures": 0,
+  "guarded_files_unchanged": true,
+  "incorrect_09996_absent": true,
+  "bundle_file_hashes": {
+    "EXCLUSIONS_AND_LIMITATIONS.md": "84bad30612146e6e2c6ce3273de62238e350f45e825e6e4ba3274cac1d22d751",
+    "MANIFEST.csv": "b9a64262ce4e7c2d81a70348cf717ea1c9bed6859a731df873486dc02f7730e4",
+    "README_REPRODUCE.md": "2258016f1f9076f08b201bd43b523a5f4ae7f7412df9bca0b84e8a1badaee38c",
+    "smoke_test.py": "4b340fe81726e4ae47ee4e41f78a6f3cef40e54e7e33f1b1c37e21bc4eaa51d2"
+  }
+}

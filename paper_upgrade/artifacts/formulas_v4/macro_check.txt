@@ -1,0 +1,1 @@
+Checked all v4 CSV-selected macros, generated main table, and manifest; no writes

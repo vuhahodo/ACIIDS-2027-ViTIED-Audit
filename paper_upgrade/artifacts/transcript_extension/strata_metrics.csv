@@ -1,0 +1,13 @@
+mode,stratum,arm,n_videos,n_creators,pooled_rho,centered_rho,delta_vs_comparator,note
+held_out_eval,CLEAN,B_E5,4001,226,0.3553793480225152,0.11527789839312252,,Evaluated primary model predictions on held-out CLEAN rows
+held_out_eval,CLEAN,B_E5+M,4001,226,0.37989553040584545,0.106769816510159,0.024516182383330254,Evaluated primary model predictions on held-out CLEAN rows
+held_out_eval,NEEDS_REVIEW,B_E5,2498,209,0.498410942778455,0.08034486281393188,,Evaluated primary model predictions on held-out NEEDS_REVIEW rows
+held_out_eval,NEEDS_REVIEW,B_E5+M,2498,209,0.514306044688052,0.07142618409510768,0.015895101909596976,Evaluated primary model predictions on held-out NEEDS_REVIEW rows
+held_out_eval,LYRICS_NOISE_MASKED,B_E5,455,121,0.5230181415705204,0.05136676888547466,,Evaluated primary model predictions on held-out LYRICS_NOISE_MASKED rows
+held_out_eval,LYRICS_NOISE_MASKED,B_E5+M,455,121,0.5100951290345499,0.05036991631518817,-0.012923012535970502,Evaluated primary model predictions on held-out LYRICS_NOISE_MASKED rows
+stratum_refit,CLEAN,B_E5,4001,226,0.338414663112517,0.09108338148963907,,Refit on CLEAN training videos only
+stratum_refit,CLEAN,B_E5+M,4001,226,0.38256148150250835,0.08976710747509506,0.04414681838999135,Refit on CLEAN training videos only
+stratum_refit,NEEDS_REVIEW,B_E5,2498,209,0.4808386604460244,0.03540527998522634,,Refit on NEEDS_REVIEW training videos only
+stratum_refit,NEEDS_REVIEW,B_E5+M,2498,209,0.4873347187004206,0.057366258895589495,0.0064960582543961976,Refit on NEEDS_REVIEW training videos only
+stratum_refit,LYRICS_NOISE_MASKED,B_E5,455,121,0.5246421713849301,0.14903002970481258,,Refit on LYRICS_NOISE_MASKED training videos only
+stratum_refit,LYRICS_NOISE_MASKED,B_E5+M,455,121,0.48356746462118166,0.0706557204641502,-0.041074706763748414,Refit on LYRICS_NOISE_MASKED training videos only

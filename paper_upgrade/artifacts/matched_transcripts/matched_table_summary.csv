@@ -1,0 +1,18 @@
+metric,value,note
+total_rows,7046,Total matched package videos
+distinct_url_ids,7046,Distinct URL IDs in package
+matched_to_public_9114,7046,Videos matched to public universe
+unmatched_public_videos,2068,Public videos omitted from package
+matched_creators,358,Distinct creators in matched set
+unmatched_creators,313,Distinct creators in unmatched public set
+creator_overlap,287,Creators present in both matched and unmatched sets
+nonempty_transcripts,5588,Retained non-empty transcript text
+empty_or_missing_transcripts,1458,Videos with empty or missing transcript text
+supplied_has_transcript_true,5669,Supplied has_transcript == True
+supplied_has_transcript_false,1377,Supplied has_transcript == False
+flag_disagreement_count,81,Total flag vs text non-emptiness disagreements
+flag_true_text_empty,81,Supplied True but transcript text is empty
+flag_false_text_nonempty,0,Supplied False but transcript text is non-empty
+quality_clean,4143,data_quality_flag == CLEAN
+quality_needs_review,2493,data_quality_flag == NEEDS_REVIEW
+quality_lyrics_noise_masked,410,data_quality_flag == LYRICS_NOISE_MASKED

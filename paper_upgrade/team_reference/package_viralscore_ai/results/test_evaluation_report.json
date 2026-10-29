@@ -1,0 +1,12 @@
+{
+    "dataset": "TikTok ViTIED-Hook 7,001 Cleaned",
+    "evaluation_protocol": "Creator-Disjoint (54 Unseen Test Creators)",
+    "metrics": {
+        "Macro_Spearman_rho": 0.0266,
+        "Macro_Spearman_std": 0.2817,
+        "Kendall_tau": 0.1412,
+        "Macro_NDCG@5": 0.5404,
+        "Precision@Top10%": 0.1346,
+        "MAE": 0.7746
+    }
+}

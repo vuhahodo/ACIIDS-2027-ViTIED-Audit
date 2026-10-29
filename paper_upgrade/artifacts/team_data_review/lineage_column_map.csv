@@ -1,0 +1,29 @@
+column,producer_reference,mapping,status
+hook,1_hook_seedance/hook_annotation.md sections 3-4; 1_hook_gemini/hook_annotation.md sections 4-5; _archive/prompt_template.py,five one-second modality objects,compatible schema family; actual run and legacy normalization UNVERIFIED
+post_day_int,none,public post-time weekday derivation possible,NO identified producer in this repo
+category,2_transcript/video_list.csv; 2_transcript/transcript_label.md sections 1 and 6,worklist category echoed in output,documented field; merge UNVERIFIED
+duration_s,2_transcript/transcript_label.md sections 3 and 6,ffprobe media duration,documented field; run UNVERIFIED
+has_transcript,2_transcript/transcript_label.md sections 4 and 6,same key,documented field; package consistency violations
+has_voice,2_transcript/transcript_label.md sections 4 and 6,same key nullable bool,documented field; package bool narrowing UNVERIFIED
+script_type,2_transcript/transcript_label.md sections 4 and 6,same enum; observed speech lyrics both none all allowed,compatible domain; run UNVERIFIED
+has_background_music,2_transcript/transcript_label.md sections 4 and 6,same key nullable bool,documented field; package bool narrowing UNVERIFIED
+language,2_transcript/transcript_label.md sections 4 and 6,language code or null,package literal none differs from no-transcript null rule
+transcript_full,2_transcript/transcript_label.md sections 4 and 6,non-null segment texts joined in temporal order,documented field; exact join and cleaning UNVERIFIED
+isAd_transcript,2_transcript/transcript_label.md sections 5.1 and 6,same nullable bool,compatible domain; run UNVERIFIED
+isAd_frames,2_transcript/transcript_label.md sections 5.2 and 6,same nullable bool,compatible domain; run UNVERIFIED
+isAd,2_transcript/transcript_label.md sections 5.3 and 6,combination of transcript and frame judgments,compatible domain; actual rule adherence UNVERIFIED
+ad_basis,2_transcript/transcript_label.md sections 5.3 and 6,transcript frames both none; all observed allowed,compatible domain; run UNVERIFIED
+ad_confidence,2_transcript/transcript_label.md sections 5.3 and 6,high medium low; all observed allowed,compatible domain but combination-rule violations
+needs_review,2_transcript/transcript_label.md sections 5.3 and 6,same bool; modality disagreement and uncertainty,documented field; also may be altered downstream UNVERIFIED
+on_screen_text,1_hook_seedance/hook_annotation.md sections 3-4; 1_hook_gemini/hook_annotation.md sections 4-5,hook interval on_screen_text list could be flattened,NO identified producer for package flat string; NOT step-2 output
+video_pacing,none,observed slow_static medium fast_cut not a declared pacing enum anywhere,NO identified producer
+audio_nature,none,observed speech_clear speech_over_loud_music music_remix_only asmr_silent music_only absent as enum,NO identified producer
+ad_sentiment,none,observed promotional none neutral_review negative_warning absent as enum,NO identified producer
+also_in_categories,2_transcript/video_list.csv; 1_hook_gemini/video_list.csv and hook_annotation.md section 2,additional category memberships; not step-2 JSON key,identified worklist source; merge UNVERIFIED
+has_visual_transition,hook prompts visual.change possible source,possible non-null change aggregation,NO identified implementation; hook-derived possibility UNVERIFIED
+is_lyrics_only,2_transcript/transcript_label.md section 4 script_type,possible script_type equals lyrics; exact agreement in package,NO identified derivation implementation
+words_per_second,2_transcript/transcript_label.md sections 4 and 6,possible transcript word count divided by duration_s,NO identified derivation implementation or definition
+first_ad_cue_time_ratio,2_transcript/transcript_label.md sections 5.2 and 6 frames.time commercial_cue duration_s,possible first positive cue time divided by duration_s,NO identified derivation implementation; denominator and sentinel UNVERIFIED
+num_frames_extracted,2_transcript/transcript_label.md sections 5.2 and 6 frames,possible length of frames,NO identified derivation implementation
+num_commercial_cues,2_transcript/transcript_label.md sections 5.2 and 6 frames.commercial_cue,possible count of true commercial_cue entries,NO identified derivation implementation
+data_quality_flag,none,observed CLEAN NEEDS_REVIEW LYRICS_NOISE_MASKED not declared enum,NO identified producer; cleaning or merge UNVERIFIED

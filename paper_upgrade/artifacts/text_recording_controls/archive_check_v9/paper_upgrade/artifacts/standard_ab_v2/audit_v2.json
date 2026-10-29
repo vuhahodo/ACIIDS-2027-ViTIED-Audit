@@ -1,0 +1,79 @@
+{
+  "n_videos_total": 9114,
+  "n_creators_total": 384,
+  "videos_by_cohort": {
+    "initial": 7409,
+    "streaming": 1705
+  },
+  "creators_by_cohort": {
+    "initial": 372,
+    "streaming": 360
+  },
+  "creator_overlap_cohorts": 348,
+  "snapshots_per_video": {
+    "overall": {
+      "min": 2,
+      "median": 4.0,
+      "mean": 3.812815448760149,
+      "max": 4
+    },
+    "initial": {
+      "min": 4,
+      "median": 4.0,
+      "mean": 4.0,
+      "max": 4
+    },
+    "streaming": {
+      "min": 2,
+      "median": 3.0,
+      "mean": 2.9994134897360705,
+      "max": 3
+    }
+  },
+  "zero_duration_stats": {
+    "overall_share": 0.5161290322580645,
+    "overall_count": 4704,
+    "initial_cohort_share": 0.5138345255770009,
+    "streaming_cohort_share": 0.5260997067448681,
+    "photo_url_share": 1.0,
+    "video_url_share": 0.49490321841713436,
+    "photo_count": 383,
+    "video_count": 8731
+  },
+  "age_hours_distribution": {
+    "overall": {
+      "min": 30.830277777777777,
+      "median": 590.0098611111111,
+      "max": 22403.62416666667
+    },
+    "initial": {
+      "min": 40.419444444444444,
+      "median": 543.365,
+      "max": 15335.1975
+    },
+    "streaming": {
+      "min": 30.830277777777777,
+      "median": 876.535,
+      "max": 22403.62416666667
+    }
+  },
+  "post_time_vs_age_spearman": -0.9934369271723607,
+  "primary_target_icc": 0.7556019707340909,
+  "top_decile_k": 912,
+  "top_decile_gini": 0.7807188870614035,
+  "share_creators_no_top_decile": 0.4973958333333333,
+  "creators_holding_half_top_decile": 28,
+  "derivation_diagnostics": {
+    "duration_match_rate": 1.0,
+    "hashtags_norm_match_rate": 1.0,
+    "hashtag_count_match_rate": 1.0,
+    "post_hour_match_rate": 1.0,
+    "post_day_match_rate": 1.0,
+    "n_videos": 9114,
+    "n_creators": 384,
+    "dropped_texist_le_0": 0,
+    "elapsed_s": 5.76
+  },
+  "selection_audit_statement": "Old candidate set was 9,114 videos; 7,046 were selected by Doubao AI multimodal hook parse success and active link availability, dropping 2,068 public ViTIED videos.",
+  "elapsed_seconds": 0.17
+}

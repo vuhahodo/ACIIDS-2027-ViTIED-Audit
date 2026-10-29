@@ -1,0 +1,14 @@
+{
+  "seconds": 235.25815987586975,
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    1010
+  ],
+  "n_posts": 9114,
+  "n_share_missing_latest": 258,
+  "target": "y1 with missing Share replaced by 0 in train and test before training-fold q99",
+  "model": "frozen CatBoost 500 iterations, depth 6, learning rate 0.05, seed 0"
+}

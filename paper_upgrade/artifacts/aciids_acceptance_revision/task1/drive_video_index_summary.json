@@ -1,0 +1,16 @@
+{
+  "source": "Drive metadata/video_index.csv",
+  "rows": 9742,
+  "unique_ids": 8947,
+  "success_rows": 4614,
+  "missing_rows": 5128,
+  "success_unique": 4348,
+  "missing_unique": 4599,
+  "photo_rows": 398,
+  "example_photo": [
+    "7296858648834214912",
+    "7313788975645330696",
+    "7345317045908589832",
+    "7347619453015756050"
+  ]
+}

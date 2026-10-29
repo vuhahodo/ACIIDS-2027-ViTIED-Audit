@@ -1,0 +1,25 @@
+============================= test session starts =============================
+platform win32 -- Python 3.10.11, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\Admin\AppData\Local\Programs\Python\Python310\python.exe
+cachedir: .pytest_cache
+SuperClaude: 4.3.0
+rootdir: D:\HocTap\NCKH_2026\RIVF
+plugins: superclaude-4.3.0, anyio-4.13.0, asyncio-1.4.0, cov-7.1.0
+asyncio: mode=strict, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 7 items
+
+paper_upgrade/benchmark_scripts/test_task_b98_search_head.py::test_negative_injected_test_row_into_fitness PASSED [ 14%]
+paper_upgrade/benchmark_scripts/test_task_b98_search_head.py::test_negative_shared_creator_assertion PASSED [ 28%]
+paper_upgrade/benchmark_scripts/test_task_b98_search_head.py::test_inner_groupkfold_creator_disjointness PASSED [ 42%]
+paper_upgrade/benchmark_scripts/test_task_b98_search_head.py::test_inductive_empirical_cdf_normalizer PASSED [ 57%]
+paper_upgrade/benchmark_scripts/test_task_b98_search_head.py::test_toy_ndcg_and_precision PASSED [ 71%]
+paper_upgrade/benchmark_scripts/test_task_b98_search_head.py::test_toy_centered_rho PASSED [ 85%]
+paper_upgrade/benchmark_scripts/test_task_b98_search_head.py::test_artifacts_exist_and_word_count PASSED [100%]
+
+============================== warnings summary ===============================
+C:\Users\Admin\AppData\Roaming\Python\Python310\site-packages\superclaude\pytest_plugin.py:216
+  C:\Users\Admin\AppData\Roaming\Python\Python310\site-packages\superclaude\pytest_plugin.py:216: PytestUnknownMarkWarning: Unknown pytest.mark.performance - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    item.add_marker(pytest.mark.performance)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 7 passed, 1 warning in 2.38s =========================
+

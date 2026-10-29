@@ -1,0 +1,3 @@
+arm,aligned_rho,permuted_rho_mean,permuted_rho_sd,aligned_minus_permuted,range_low,range_high,n_perms,note
+A+M,0.4117814477566624,0.3894304539470437,0.003672440084684272,0.022350993809618747,0.38376848388241,0.394959506836428,10,10 within-creator permutation seeds (0-9) retrained across all 5 splits
+B_E5+M,0.4407191726397872,0.43035602447775434,0.0018060386099033943,0.010363148162032876,0.42773823092705665,0.4334594643320224,10,10 within-creator permutation seeds (0-9) retrained across all 5 splits

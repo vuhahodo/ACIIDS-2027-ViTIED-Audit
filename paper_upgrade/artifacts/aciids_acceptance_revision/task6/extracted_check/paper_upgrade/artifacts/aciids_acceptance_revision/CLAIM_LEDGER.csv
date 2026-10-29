@@ -1,0 +1,11 @@
+claim_id,claim,source,evidence,status,allowed_wording
+L01,public cohort is 9114 posts from 384 creators,ViTIED public CSVs,task1/data_integrity_corrected.csv,verified,9114 posts from 384 creators including 383 photo URL posts
+L02,zero-coded duration is not physical zero in some videos,owner Drive archive and public CSV URL IDs,task3/media_duration_manifest.csv,verified_selected_sample,All seven selected zero-coded MP4s have positive container duration; population prevalence unknown
+L03,zero-coded duration cause is known,public CSVs and selected MP4s,task3/coverage_and_selection.md,unresolved,Do not infer scraper or platform mechanism
+L04,E5 improves split-mean pooled ranking over sparse text,frozen CatBoost predictions,task2/estimand_comparison.csv,verified_conditional,E5 minus B mean split rho +0.038 with creator-bootstrap 95 percent CI +0.006 to +0.067
+L05,B improves split-mean pooled ranking over metadata,frozen CatBoost predictions,task2/estimand_comparison.csv,inconclusive,B minus A +0.027 with 95 percent CI -0.019 to +0.073
+L06,Share means zero,public streaming CSV,task1/REVIEW_TRIAGE.md,unresolved,Share treated as missing in primary and zero as post-hoc sensitivity
+L07,Share recoding materially changes text contrast,post-hoc CatBoost refit,task4/share_zero_contrasts.csv,not_supported,Paired change of E5 minus B +0.0007 with 95 percent CI -0.0078 to +0.0095
+L08,zero indicator gain survives age control ablation,post-hoc matched control fits,task4/recording_no_age_contrasts.csv,verified_conditional,Positive increment with and without log age on retrospective recording controls
+L09,indicator-only beats E5 within creator,post-hoc common-support refit and bootstrap,task4/indicator_common_support_summary.json,inconclusive,E5 minus indicator -0.024 with 95 percent CI -0.056 to +0.008 on selected eligible creator groups
+L10,publication hour was extracted in UTC,benchmark source code and source timestamps,task4/timezone_audit.json,refuted,Publication features use source UTC plus seven; age uses UTC difference

@@ -1,0 +1,5 @@
+feature,old_7046_mean,old_7046_sd,other_2068_mean,other_2068_sd,standardized_difference_cohen_d,note
+primary_target_y1,4.399507651381716,2.35373147084775,4.161299632154453,2.4646313248240017,0.0988489078956197,Old selection has higher engagement velocity
+zero_duration_share,0.5139086006244677,0.4998419845611143,0.5236943907156673,0.499559058039918,-0.0195863709960567,Zero duration rate comparison
+caption_missing_share,0.0586148169173999,0.2349190340001705,0.1774661508704061,0.3821551207921133,-0.3747640478371499,Caption missingness comparison
+unique_creators,358.0,,313.0,,,Creator representation

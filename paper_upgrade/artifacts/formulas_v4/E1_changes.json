@@ -1,0 +1,38 @@
+{
+  "replacements": [
+    [
+      "Duration Missingness and Evaluation Protocol in Creator Cold-Start Reach Ranking on Public ViTIED",
+      "A Retrospective Audit of Duration Coding and Creator-Disjoint Reach Ranking on ViTIED"
+    ],
+    [
+      "Text adds a modest pooled gain whose interval depends on the table and representation, with no evidence of within-creator or top-decile improvement.",
+      "For the primary outcome, text gains are representation-dependent and remain unresolved within creators and at the top decile."
+    ],
+    [
+      "The contribution is an auditable measurement study, not a new predictor: we quantify the evaluation-unit gap with matched fold counts, separate the contribution of the duration value from that of its zero-coding indicator, compare sparse and pretrained text representations under paired creator-cluster inference, and report which conclusions depend on the outcome horizon.",
+      "We audit how evaluation unit and duration recording state alter apparent text signal, distinguishing pooled ranking from within-creator and top-decile performance."
+    ],
+    [
+      "Table~\\ref{tab:duration} shows that the duration treatment matters more than the choice of text representation.",
+      "Duration treatment produces larger score changes than the text-representation contrast in these fitted specifications (Table~\\ref{tab:duration})."
+    ],
+    [
+      "The intervals we report give no evidence of improvement within creators or at the top decile.",
+      "For the primary outcome, intervals give no evidence of within-creator or top-decile improvement; the variable-window growth analysis does show exploratory pooled and top-decile gains for B over A."
+    ],
+    [
+      "and the intervals give no evidence that text improves within-creator or top-decile ranking.",
+      "and the primary-outcome intervals give no evidence that text improves within-creator or top-decile ranking."
+    ],
+    [
+      "Editing-oriented work examines audiovisual properties of the opening seconds \\cite{gupta2025smartedit}, and TikTok annotation work stresses human coding and agreement \\cite{grzenkowicz2025}. We use none of these content annotations; machine-generated labels would need their own validation before serving as inputs.",
+      "Informative missingness can aid prediction while creating sensitivity to recording-process shifts \\cite{rockenschaub2024}. Here we audit a concrete zero-coded duration field rather than propose a missing-data method."
+    ]
+  ],
+  "removed_uncited_references": [
+    "gupta2025smartedit",
+    "grzenkowicz2025"
+  ],
+  "new_reference_source": "https://arxiv.org/abs/2406.16484",
+  "protected_file_count": 207
+}

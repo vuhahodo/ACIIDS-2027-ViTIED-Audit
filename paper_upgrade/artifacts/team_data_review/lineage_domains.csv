@@ -1,0 +1,9 @@
+column,values
+script_type,"{'speech': 4151, 'none': 1457, 'lyrics': 1304, 'both': 134}"
+ad_basis,"{'both': 5696, 'frames': 1331, 'none': 17, 'transcript': 2}"
+ad_confidence,"{'high': 4998, 'medium': 2031, 'low': 17}"
+language,"{'vi': 5640, 'none': 1406}"
+video_pacing,"{'medium': 6128, 'slow_static': 783, 'fast_cut': 135}"
+ad_sentiment,"{'promotional': 4582, 'none': 2249, 'neutral_review': 210, 'negative_warning': 5}"
+audio_nature,"{'speech_clear': 3406, 'speech_over_loud_music': 1922, 'music_remix_only': 1670, 'asmr_silent': 39, 'music_only': 9}"
+data_quality_flag,"{'CLEAN': 4143, 'NEEDS_REVIEW': 2493, 'LYRICS_NOISE_MASKED': 410}"

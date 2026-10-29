@@ -1,0 +1,37 @@
+======================================================================
+=== RIVF BENCHMARK SMOKE TEST (Independent Headline & Macro Audit) ===
+======================================================================
+Loaded and parsed 314 real manuscript macros from TeX files.
+Loaded 9096 held-out CatBoost prediction rows across 5 seeds.
+[PASS] rhocbA: computed=0.361 matches macro=0.361
+[PASS] rhocbB: computed=0.388 matches macro=0.388
+[PASS] rhocbE: computed=0.426 matches macro=0.426
+[PASS] vOrigPoolDeltaCBBA: computed=+0.030 matches macro=+0.030
+[PASS] vOrigPoolDeltaCBEB: computed=+0.041 matches macro=+0.041
+[PASS] vNAppear: computed=9{,}096 matches macro=9{,}096
+[PASS] vBonfCiCBEB: computed=[+0.003, +0.078] matches macro=[+0.003, +0.078]
+[PASS] vRhoLGBMAFlag: computed=0.344 matches macro=0.344
+[PASS] vRhoLGBMBFlag: computed=0.371 matches macro=0.371
+[PASS] vRhoLGBMEFlag: computed=0.418 matches macro=0.418
+[PASS] Hook quarantine check: zero quarantined tokens in bundle.
+======================================================================
+ALL HEADLINE RECOMPUTATIONS MATCHED REAL MANUSCRIPT MACROS EXACTLY!
+======================================================================
+
+Running negative sensitivity test 1 (tampered macro)...
+======================================================================
+=== RIVF BENCHMARK SMOKE TEST (Independent Headline & Macro Audit) ===
+======================================================================
+Loaded and parsed 314 real manuscript macros from TeX files.
+Loaded 9096 held-out CatBoost prediction rows across 5 seeds.
+FAIL: rhocbA mismatch: computed 0.361 != macro 0.999
+[PASS] Negative test 1: tampered macro correctly caused smoke test to fail.
+
+Running negative sensitivity test 2 (tampered prediction)...
+======================================================================
+=== RIVF BENCHMARK SMOKE TEST (Independent Headline & Macro Audit) ===
+======================================================================
+Loaded and parsed 314 real manuscript macros from TeX files.
+Loaded 9096 held-out CatBoost prediction rows across 5 seeds.
+FAIL: rhocbA mismatch: computed 0.306 != macro 0.361
+[PASS] Negative test 2: tampered prediction correctly caused smoke test to fail.

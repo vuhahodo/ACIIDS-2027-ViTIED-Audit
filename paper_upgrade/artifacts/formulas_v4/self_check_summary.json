@@ -1,0 +1,18 @@
+{
+  "pages": 15,
+  "unresolved_references": false,
+  "overfull_pt": [
+    0.83524
+  ],
+  "formula_unit_tests": 16,
+  "independent_macro_checks": 4,
+  "protected_existing_files": 207,
+  "protected_file_changes": 0,
+  "hashes": {
+    "paper_upgrade\\aciids_lncs_draft\\submission_v4.tex": "74a9d977c357dd906366dee768ad151b2eacbadf20a6354c4f9e48cae955e6b5",
+    "paper_upgrade\\aciids_lncs_draft\\submission_v4.pdf": "045a6843cb566ca0b131645e2098b4df310e9b59eb7d6c181a9efd6104bbb75a",
+    "paper_upgrade\\aciids_lncs_draft\\numbers_v4.tex": "72faee2af5dcb7eb53df7ab444c437c9103b7ddb23d8e0c2c21421127f5fa634",
+    "paper_upgrade\\aciids_lncs_draft\\tables_v4\\tab_main.tex": "4ddb969edba82e08b5bb9719cf9612cb7f750ffb3f0180aff37ccd029620ccc2"
+  },
+  "verdict": "Self-checks complete; independent team verification pending"
+}

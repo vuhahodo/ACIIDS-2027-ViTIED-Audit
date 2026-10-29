@@ -1,0 +1,14 @@
+{
+  "source": "D:\\HocTap\\NCKH_2026\\RIVF\\paper_upgrade\\aciids_lncs_draft\\submission_v10.tex",
+  "source_sha256": "8dd069ec112b1ce925b2cd608a62076e56eb33f1f5843c620e6d9cedc8eca815",
+  "target": "D:\\HocTap\\NCKH_2026\\RIVF\\paper_upgrade\\ACIIDS_BAI_BAO_TIENG_VIET.docx",
+  "translated_narrative_blocks": 45,
+  "tables_expected": 10,
+  "tables_in_docx": 10,
+  "figures_expected": 2,
+  "images_embedded": 2,
+  "bibliography_entries": 20,
+  "editable_equations": 124,
+  "paragraphs": 126,
+  "source_unchanged": true
+}

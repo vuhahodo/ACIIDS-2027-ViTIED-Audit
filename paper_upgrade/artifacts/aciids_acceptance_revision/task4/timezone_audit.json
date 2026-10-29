@@ -1,0 +1,9 @@
+{
+  "posts": 9114,
+  "publication_hour_differs_if_utc": 9114,
+  "publication_weekday_differs_if_utc": 4104,
+  "age_nonpositive": 0,
+  "original_timestamp_offset": "UTC+07:00",
+  "benchmark_feature_time_basis": "source local +07:00",
+  "age_time_basis": "UTC difference"
+}

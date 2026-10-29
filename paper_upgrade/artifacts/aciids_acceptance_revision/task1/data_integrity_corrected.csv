@@ -1,0 +1,4 @@
+cohort,snapshot_rows,unique_posts,creators,video_url_posts,photo_url_posts,zero_duration_posts,latest_share_literal_posts,latest_share_missing_posts,unparsed_url_rows
+initial,29636,7409,372,7097,312,3807,0,0,0
+streaming,5114,1705,360,1634,71,897,258,0,0
+total,34750,9114,384,8731,383,4704,258,0,0

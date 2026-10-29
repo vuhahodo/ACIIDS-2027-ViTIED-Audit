@@ -1,0 +1,2 @@
+Macro_Spearman_rho,Macro_Spearman_std,Kendall_tau,Macro_NDCG@5,Precision@Top10%,MAE
+0.0266,0.2817,0.1412,0.5404,0.1346,0.7746

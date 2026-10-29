@@ -1,0 +1,19 @@
+Zero-coded duration is not constant for most creators: \vSevenMixed{} of \nCre{} creators have both recording states, while \vSevenAllZero{} have only zeros and \vSevenNoZero{} have none. Its prevalence spans \vSevenScrapeMin--\vSevenScrapeMax\% across latest scrape days and \vSevenAgeMin--\vSevenAgeMax\% across post-age quartiles. The two cohorts have similar overall zero shares (Table~\ref{tab:cohort}), so cohort membership alone does not summarize this heterogeneity. These patterns are compatible with several mixtures of creator characteristics, post types and recording conditions; scrape logs are needed to distinguish their causes.
+
+Captions are absent for \vSevenCaptionPct\% of the full corpus (initial \vSevenCaptionInitial\%, streaming \vSevenCaptionStreaming\%). We retain these posts and represent absent caption text as an empty string; hashtags may still be present. Table~\ref{tab:recording} checks whether absence itself adds ranking information after measured time and cohort controls. These are post-hoc diagnostics using scrape-time inputs, outside the primary comparison family.
+\begin{table}[H]
+\caption{Recording-process controls: five-split mean held-out $\rho$ and original concatenated-appearance gain over the indicated comparator, with nominal 95\% creator-bootstrap intervals (2,000 draws). Control inputs are specified in Methods.}
+\label{tab:recording}\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcc}
+\toprule
+Inputs & Split mean $\rho$ & Pooled gain [95\% CI]\\
+\midrule
+Controls only & 0.386 & ---\\
+Controls + zero indicator & 0.469 & +0.088 [+0.049, +0.127]\\
+Controls + caption absence & 0.400 & +0.018 [+0.005, +0.031]\\
+Controls + both indicators & 0.471 & +0.003 [-0.005, +0.010] (vs. zero arm)\\
+\bottomrule
+\end{tabular}
+\end{table}
+The zero indicator retains a positive pooled increment after the measured controls. Caption absence has a smaller increment when added alone, while its interval includes zero when duration zero coding is already present. With creator fixed effects and the measured time/cohort controls, the descriptive partial rank correlations with the primary outcome are \vSevenZeroPartial{} for the zero indicator and \vSevenCaptionPartial{} for caption absence. These full-corpus residual associations complement the held-out control comparison; neither identifies a recording mechanism or removes unmeasured differences. Caption and duration completeness should therefore be audited jointly when comparing text representations.

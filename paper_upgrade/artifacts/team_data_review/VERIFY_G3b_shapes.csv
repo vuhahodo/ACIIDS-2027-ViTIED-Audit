@@ -1,0 +1,7 @@
+key,actual_features,config_features,train_rows,test_rows,match
+budget_A_flag,7,6,7296,1818,False
+budget_B_flag,27,26,7296,1818,False
+budget_B_E5_flag,391,390,7296,1818,False
+budget_A_drop,5,5,7296,1818,True
+budget_B_drop,25,25,7296,1818,True
+budget_B_E5_drop,389,389,7296,1818,True

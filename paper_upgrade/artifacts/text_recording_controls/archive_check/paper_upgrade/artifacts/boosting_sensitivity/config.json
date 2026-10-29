@@ -1,0 +1,104 @@
+{
+  "benchmark": "LightGBM Boosting Sensitivity (Task G3 - Repaired)",
+  "date_executed": "2026-10-26T21:04:08Z",
+  "total_elapsed_seconds": 9.18,
+  "predeclared_hyperparameters": {
+    "n_estimators": 500,
+    "learning_rate": 0.05,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 20,
+    "subsample": 1.0,
+    "colsample_bytree": 1.0,
+    "reg_lambda": 0.0,
+    "random_state": 0,
+    "n_jobs": 4,
+    "verbosity": -1
+  },
+  "compute_equivalence_disclaimer": "Equal tree counts (500) are NOT equal compute: CatBoost evaluates symmetric/oblivious trees where all leaves at a given depth share split conditions, whereas LightGBM performs leaf-wise (best-first) tree growth up to max_depth=6 and num_leaves=31. Differences in performance reflect architectural inductive bias and split selection algorithms, not hyperparameter optimization. These are exploratory within-model sensitivities; similar qualitative patterns in two boosting implementations do not establish cross-model equality or a causal missingness mechanism.",
+  "realized_feature_shapes": {
+    "budget_A_flag": [
+      9114,
+      7
+    ],
+    "budget_B_flag": [
+      9114,
+      27
+    ],
+    "budget_B_E5_flag": [
+      9114,
+      391
+    ],
+    "budget_A_drop": [
+      9114,
+      5
+    ],
+    "budget_B_drop": [
+      9114,
+      25
+    ],
+    "budget_B_E5_drop": [
+      9114,
+      389
+    ]
+  },
+  "realized_feature_names": {
+    "budget_A_flag": [
+      "post_hour",
+      "post_hour_sin",
+      "post_hour_cos",
+      "post_day_num",
+      "is_weekend",
+      "vid_duration_sec",
+      "dur_missing"
+    ],
+    "budget_A_drop": [
+      "post_hour",
+      "post_hour_sin",
+      "post_hour_cos",
+      "post_day_num",
+      "is_weekend"
+    ]
+  },
+  "input_hashes": {
+    "training_data.csv": "370234d0358b7103e7574dd7718054e82f53ce5092a6024e1ec5ed288b8b0c10",
+    "streaming_data.csv": "fa9fe04c9144050f34375b2cc3cfb4e9edc3a0b15b7f36af7c9476e33e8d21da",
+    "embeddings_e5.npy": "07fa5cf2c636f911c85ea061a5af7765c8c025d70647687446ec159bfc7fbe72",
+    "embeddings_e5.json": "77a92bcf19ba7b04be9f18aacafa5f551076a703c435aed8fc21646c640a0934"
+  },
+  "e5_cache_validation": "PASS (sidecar file_sha256 matches embeddings_e5.npy sha256)",
+  "undefined_bootstrap_draws": 0,
+  "protocol": {
+    "outer_seeds": [
+      42,
+      123,
+      456,
+      789,
+      1010
+    ],
+    "split_method": "GroupShuffleSplit(n_splits=1, test_size=0.2)",
+    "creator_overlap": 0.0,
+    "target": "y1 (retrospective log engagement velocity)",
+    "budgets": [
+      "A",
+      "B",
+      "B_E5"
+    ],
+    "duration_modes": [
+      "flag",
+      "drop"
+    ],
+    "bootstrap_replications": 2000,
+    "bootstrap_seed": 42
+  },
+  "environment": {
+    "python_version": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.22621-SP0",
+    "lightgbm_version": "4.6.0",
+    "catboost_version": "1.2.10",
+    "sklearn_version": "1.7.2",
+    "scipy_version": "1.15.3",
+    "numpy_version": "2.2.6",
+    "pandas_version": "2.3.3"
+  }
+}

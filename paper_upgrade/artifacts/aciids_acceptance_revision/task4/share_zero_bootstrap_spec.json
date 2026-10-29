@@ -1,0 +1,8 @@
+{
+  "draws": 2000,
+  "seed": 20261028,
+  "unit": "creator",
+  "estimand": "mean of five within-split Spearman differences",
+  "resampling": "same creator multiplicity across split appearances and scenarios",
+  "model fits": "saved original and new Share=0 refit; no refit in bootstrap"
+}

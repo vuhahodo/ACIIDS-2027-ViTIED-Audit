@@ -1,0 +1,7 @@
+{
+  "seconds": 114.26828360557556,
+  "n_fits": 10,
+  "comparison": "recording_audit_final/predictions.csv uses same controls plus log age",
+  "post_hour_basis": "UTC, matched to recording_audit_final diagnostic",
+  "interpretation": "retrospective recording diagnostic, not publication-time deployment"
+}

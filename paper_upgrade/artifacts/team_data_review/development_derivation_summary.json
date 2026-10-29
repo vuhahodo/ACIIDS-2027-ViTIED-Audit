@@ -1,0 +1,38 @@
+{
+  "checks": 57,
+  "failures": 0,
+  "n_appearances": 9096,
+  "n_creators": 264,
+  "n_distinct_posts": 6218,
+  "random_expectation_means": {
+    "expected_random_p10": 0.10026574150038421,
+    "expected_random_ndcg10": 0.5079284972412974
+  },
+  "breakout_order_reversal_H_L_E_old_mid": [
+    [
+      20,
+      0,
+      0,
+      4.761904761904762,
+      2.380952380952381
+    ],
+    [
+      40,
+      0,
+      1,
+      3.658536585365854,
+      2.4390243902439024
+    ]
+  ],
+  "guard_hashes": {
+    "paper_upgrade\\artifacts\\standard_ab_v2\\e2_row_predictions.csv": "c5c04ba67a9b32245b6be7d7d7bf54de4dbd66ad969776692e233a4a32d03dfc",
+    "paper_upgrade\\benchmark_scripts\\task_b70_standard_ab_audit.py": "4e63f75e3f40486080af9686f546ebc277c32a6e5ca8f549416aef74cc9e276e",
+    "paper_upgrade\\artifacts\\inference_audit\\contrast_estimands.csv": "c5f8893436f18f50ca13f816fcbbb283563906a44bdc0672d220af620db8fe1f",
+    "paper_upgrade\\artifacts\\team_data_review\\VERIFY_G2_primary_draws.csv": "f506d53b8f47eb7c9eb0563c53fa0fb08b627e4cc96f8142909f68460e10bfaf",
+    "paper_upgrade\\artifacts\\standard_ab_v2\\x2_contrasts.csv": "9cb3d80b326479e4adc4223168a68a6563eb8d38712d3056a106e1a18413128d",
+    "paper_upgrade\\artifacts\\standard_ab_v2\\e3_duration.csv": "0acba5dfc754295629f038ce69d2a7f2f40c837b4af25defa18a3db0b5264f59",
+    "paper_upgrade\\aciids_lncs_draft\\submission_v3.tex": "1fb026e95de1bd235f3bbd0288798fe59be4a88d8bed86dea6288987b2da96eb",
+    "paper_upgrade\\aciids_lncs_draft\\submission_v3.pdf": "d9291e95abf4af3789c4e43a9158d53969309a4c13153a49c59eba50e1dfb329"
+  },
+  "scope": "Saved predictions and synthetic arithmetic only. No model training or manuscript edits."
+}

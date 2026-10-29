@@ -1,0 +1,247 @@
+{
+  "n_videos": 7046,
+  "n_creators": 358,
+  "cohort_breakdown": {
+    "initial": 5819,
+    "streaming": 1227
+  },
+  "quality_flags": {
+    "CLEAN": 4143,
+    "NEEDS_REVIEW": 2493,
+    "LYRICS_NOISE_MASKED": 410
+  },
+  "transcripts": {
+    "total": 7046,
+    "nonempty": 5588,
+    "empty": 1458,
+    "share_empty": 0.206926,
+    "truncated_at_512": 348,
+    "share_truncated_nonempty": 0.062276
+  },
+  "durations": {
+    "zero_or_missing_count": 3621,
+    "zero_or_missing_share": 0.5139
+  },
+  "splits": {
+    "seed_42": {
+      "train_videos": 5711,
+      "test_videos": 1335,
+      "train_creators": 286,
+      "test_creators": 72,
+      "creator_overlap": 0
+    },
+    "seed_123": {
+      "train_videos": 5605,
+      "test_videos": 1441,
+      "train_creators": 286,
+      "test_creators": 72,
+      "creator_overlap": 0
+    },
+    "seed_456": {
+      "train_videos": 5671,
+      "test_videos": 1375,
+      "train_creators": 286,
+      "test_creators": 72,
+      "creator_overlap": 0
+    },
+    "seed_789": {
+      "train_videos": 5591,
+      "test_videos": 1455,
+      "train_creators": 286,
+      "test_creators": 72,
+      "creator_overlap": 0
+    },
+    "seed_1010": {
+      "train_videos": 5698,
+      "test_videos": 1348,
+      "train_creators": 286,
+      "test_creators": 72,
+      "creator_overlap": 0
+    }
+  },
+  "dry_run_seed_42_arms": {
+    "A": {
+      "train_shape": [
+        5711,
+        7
+      ],
+      "test_shape": [
+        1335,
+        7
+      ],
+      "n_features": 7,
+      "sample_columns": [
+        "post_hour",
+        "post_hour_sin",
+        "post_hour_cos",
+        "post_day_num",
+        "is_weekend",
+        "...",
+        "is_weekend",
+        "vid_duration_sec",
+        "dur_missing"
+      ]
+    },
+    "B": {
+      "train_shape": [
+        5711,
+        27
+      ],
+      "test_shape": [
+        1335,
+        27
+      ],
+      "n_features": 27,
+      "sample_columns": [
+        "post_hour",
+        "post_hour_sin",
+        "post_hour_cos",
+        "post_day_num",
+        "is_weekend",
+        "...",
+        "hashtag_svd_7",
+        "hashtag_svd_8",
+        "hashtag_svd_9"
+      ]
+    },
+    "B_E5": {
+      "train_shape": [
+        5711,
+        391
+      ],
+      "test_shape": [
+        1335,
+        391
+      ],
+      "n_features": 391,
+      "sample_columns": [
+        "post_hour",
+        "post_hour_sin",
+        "post_hour_cos",
+        "post_day_num",
+        "is_weekend",
+        "...",
+        "caption_e5_381",
+        "caption_e5_382",
+        "caption_e5_383"
+      ]
+    },
+    "A+M": {
+      "train_shape": [
+        5711,
+        392
+      ],
+      "test_shape": [
+        1335,
+        392
+      ],
+      "n_features": 392,
+      "sample_columns": [
+        "post_hour",
+        "post_hour_sin",
+        "post_hour_cos",
+        "post_day_num",
+        "is_weekend",
+        "...",
+        "transcript_e5_381",
+        "transcript_e5_382",
+        "transcript_e5_383"
+      ]
+    },
+    "B_E5+M": {
+      "train_shape": [
+        5711,
+        776
+      ],
+      "test_shape": [
+        1335,
+        776
+      ],
+      "n_features": 776,
+      "sample_columns": [
+        "post_hour",
+        "post_hour_sin",
+        "post_hour_cos",
+        "post_day_num",
+        "is_weekend",
+        "...",
+        "transcript_e5_381",
+        "transcript_e5_382",
+        "transcript_e5_383"
+      ]
+    },
+    "A+F": {
+      "train_shape": [
+        5711,
+        8
+      ],
+      "test_shape": [
+        1335,
+        8
+      ],
+      "n_features": 8,
+      "sample_columns": [
+        "post_hour",
+        "post_hour_sin",
+        "post_hour_cos",
+        "post_day_num",
+        "is_weekend",
+        "...",
+        "vid_duration_sec",
+        "dur_missing",
+        "m_nonempty"
+      ]
+    },
+    "B_E5+F": {
+      "train_shape": [
+        5711,
+        392
+      ],
+      "test_shape": [
+        1335,
+        392
+      ],
+      "n_features": 392,
+      "sample_columns": [
+        "post_hour",
+        "post_hour_sin",
+        "post_hour_cos",
+        "post_day_num",
+        "is_weekend",
+        "...",
+        "caption_e5_382",
+        "caption_e5_383",
+        "m_nonempty"
+      ]
+    },
+    "M": {
+      "train_shape": [
+        5711,
+        385
+      ],
+      "test_shape": [
+        1335,
+        385
+      ],
+      "n_features": 385,
+      "sample_columns": [
+        "m_nonempty",
+        "transcript_e5_0",
+        "transcript_e5_1",
+        "transcript_e5_2",
+        "transcript_e5_3",
+        "...",
+        "transcript_e5_381",
+        "transcript_e5_382",
+        "transcript_e5_383"
+      ]
+    }
+  },
+  "benchmarking": {
+    "catboost_1_fit_seconds": 54.79,
+    "e5_batch_64_seconds": 2.18,
+    "bootstrap_200_seconds": 0.2,
+    "estimated_full_pipeline_minutes": 96.2
+  },
+  "elapsed_seconds": 898.55
+}

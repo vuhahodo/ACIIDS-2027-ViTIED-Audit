@@ -1,0 +1,7 @@
+check,count
+has_transcript_vs_nonempty,81
+language_literal_none,1406
+lyrics_flag_vs_script_type,0
+null_transcript_signal_frame_false_high_conf,3
+null_transcript_signal_frame_true_high_conf,0
+null_transcript_signal_frame_true_no_review,0

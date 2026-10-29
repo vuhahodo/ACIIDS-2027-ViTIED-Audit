@@ -1,0 +1,1 @@
+Quarantine violation: bytecode cache present in bundle: D:\HocTap\NCKH_2026\RIVF\paper_upgrade\artifacts\team_data_review\G4c_cache_fixture\__pycache__

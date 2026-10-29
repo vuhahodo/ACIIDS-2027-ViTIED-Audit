@@ -1,0 +1,13 @@
+comparison,field,rows,mismatch,median_abs_diff,max_abs_diff
+same_scrape,vid_nview,7046,42,0.0,9.313225746154785e-10
+same_scrape,vid_nlike,7046,5,0.0,5.820766091346741e-11
+same_scrape,vid_ncomment,7046,0,0.0,0.0
+same_scrape,vid_nshare,7046,2,0.0,1.8189894035458565e-12
+same_scrape,vid_nsave,7046,1,0.0,1.8189894035458565e-12
+same_scrape,vid_duration_sec,7046,1227,0.0,0.0
+latest,vid_nview,7046,42,0.0,9.313225746154785e-10
+latest,vid_nlike,7046,5,0.0,5.820766091346741e-11
+latest,vid_ncomment,7046,0,0.0,0.0
+latest,vid_nshare,7046,2,0.0,1.8189894035458565e-12
+latest,vid_nsave,7046,1,0.0,1.8189894035458565e-12
+latest,vid_duration_sec,7046,1227,0.0,0.0

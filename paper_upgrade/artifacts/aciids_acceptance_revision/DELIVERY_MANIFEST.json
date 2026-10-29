@@ -1,0 +1,30 @@
+{
+  "created": "2026-10-28",
+  "english_pdf_pages": 15,
+  "files": {
+    "paper_upgrade/aciids_lncs_draft/submission_v11.tex": {
+      "sha256": "cb62e6399dcbf25c1dcb60051c3478e9763e7f3bd2f8ad66bf09ed0577ddd242",
+      "bytes": 43074
+    },
+    "paper_upgrade/aciids_lncs_draft/submission_v11.pdf": {
+      "sha256": "4cb496e4a321273c317f7d71f6f354a74d3d76a354686af74f2bd731ff49bc05",
+      "bytes": 161799
+    },
+    "paper_upgrade/ACIIDS_V11_PREVIEW.pdf": {
+      "sha256": "4cb496e4a321273c317f7d71f6f354a74d3d76a354686af74f2bd731ff49bc05",
+      "bytes": 161799
+    },
+    "paper_upgrade/ACIIDS_BAI_BAO_TIENG_VIET_V11.docx": {
+      "sha256": "ba3654f58307478dd784df7ade26c702e256e3b93cf6ea5250f19651b702dd3b",
+      "bytes": 98577
+    },
+    "paper_upgrade/artifacts/aciids_vietnamese/ACIIDS_BAI_BAO_TIENG_VIET_V11_preview.pdf": {
+      "sha256": "aa129a0a48dde676e178a48bdb3375cf23e5727a2c48b5499b435badbb0d13f1",
+      "bytes": 188250
+    },
+    "paper_upgrade/ACIIDS_V11_REPRODUCTION.zip": {
+      "sha256": "0c245373cbc493d5ee31a8130b633557b1eef29ba4706391cb08e26c3090263b",
+      "bytes": 6265013
+    }
+  }
+}

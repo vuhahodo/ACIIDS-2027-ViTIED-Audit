@@ -1,0 +1,25 @@
+============================= test session starts =============================
+platform win32 -- Python 3.10.11, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\Admin\AppData\Local\Programs\Python\Python310\python.exe
+cachedir: .pytest_cache
+SuperClaude: 4.3.0
+rootdir: D:\HocTap\NCKH_2026\RIVF
+plugins: superclaude-4.3.0, anyio-4.13.0, asyncio-1.4.0, cov-7.1.0
+asyncio: mode=strict, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 7 items
+
+paper_upgrade/benchmark_scripts/test_task_b98_part_b.py::test_leakage_in_kmeans_pca_fitting PASSED [ 14%]
+paper_upgrade/benchmark_scripts/test_task_b98_part_b.py::test_creator_disjointness_guard PASSED [ 28%]
+paper_upgrade/benchmark_scripts/test_task_b98_part_b.py::test_treeshap_weight_normalization PASSED [ 42%]
+paper_upgrade/benchmark_scripts/test_task_b98_part_b.py::test_l1_objective_wrapper PASSED [ 57%]
+paper_upgrade/benchmark_scripts/test_task_b98_part_b.py::test_regression_search_objective_uses_oof_split PASSED [ 71%]
+paper_upgrade/benchmark_scripts/test_task_b98_part_b.py::test_part_b_artifacts_word_count PASSED [ 85%]
+paper_upgrade/benchmark_scripts/test_task_b98_part_b.py::test_top_k_precision PASSED [100%]
+
+============================== warnings summary ===============================
+C:\Users\Admin\AppData\Roaming\Python\Python310\site-packages\superclaude\pytest_plugin.py:216
+  C:\Users\Admin\AppData\Roaming\Python\Python310\site-packages\superclaude\pytest_plugin.py:216: PytestUnknownMarkWarning: Unknown pytest.mark.performance - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    item.add_marker(pytest.mark.performance)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 7 passed, 1 warning in 1.70s =========================
+

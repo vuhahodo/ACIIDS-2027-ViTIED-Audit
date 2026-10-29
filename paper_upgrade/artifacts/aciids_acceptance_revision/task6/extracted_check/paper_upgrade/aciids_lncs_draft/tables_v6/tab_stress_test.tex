@@ -1,0 +1,9 @@
+\begin{tabular}{lcccccc}
+\toprule
+Representation & Pooled $\Delta\rho$ [95\% CI] & Covariance $\Delta C_B\,/\,\Delta C_W$ & Within-Creator $\Delta\rho_{\mathrm{cen}}$ [95\% CI] & Retrieval $\Delta\mathrm{NDCG}@10\%$ [95\% CI] & Duration $\Delta_{\mathrm{flag}-\mathrm{drop}}$ [95\% CI] & Outcome Stability\\
+\midrule
+Set A (6 feats) & $\rho = 0.3589$ (base) & $C_B=0.3143\,/\,C_W=0.0446$ & $\rho_{\mathrm{cen}} = 0.0543$ (base) & $\mathrm{NDCG} = 0.7013$ (base) & +0.2814 [+0.2128, +0.3472] & Stable ($0.35$--$0.37$)\\
+Set B vs A (26 vs 6) & +0.0293 [-0.0175, +0.0724] & $+0.0374\,/\,-0.0078$ & -0.0026 [-0.0322, +0.0257] & -0.0042 [-0.0534, +0.0434] & +0.1662 [+0.1165, +0.2162] & + across W0--W4/T1 (CIs span 0)\\
+Set B$_{\mathrm{E5}}$ vs B (390 vs 26) & +0.0412 [+0.0080, +0.0737] & $+0.0430\,/\,-0.0023$ & -0.0050 [-0.0307, +0.0208] & +0.0141 [-0.0184, +0.0457] & +0.1085 [+0.0666, +0.1512] & + across W0--W4/T1 (CIs excl 0)\\
+\bottomrule
+\end{tabular}

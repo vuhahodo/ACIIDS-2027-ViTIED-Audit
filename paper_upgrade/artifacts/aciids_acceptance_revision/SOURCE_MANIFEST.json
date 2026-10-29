@@ -1,0 +1,93 @@
+[
+  {
+    "path": "paper_upgrade/aciids_lncs_draft/submission_v10.tex",
+    "exists": true,
+    "bytes": 40549,
+    "sha256": "8dd069ec112b1ce925b2cd608a62076e56eb33f1f5843c620e6d9cedc8eca815",
+    "mtime": 1793160122.3154867
+  },
+  {
+    "path": "paper_upgrade/ACIIDS_FINAL_FOR_SUBMISSION.pdf",
+    "exists": true,
+    "bytes": 170370,
+    "sha256": "378981a1a08e92b9fff3d4fe279acf1c9744c45871c11cb3c98c17e88c2c09a7",
+    "mtime": 1793160130.4729526
+  },
+  {
+    "path": "paper_upgrade/artifacts/vitied_public_source/training_data.csv",
+    "exists": true,
+    "bytes": 16189863,
+    "sha256": "370234d0358b7103e7574dd7718054e82f53ce5092a6024e1ec5ed288b8b0c10",
+    "mtime": 1792387402.4704006
+  },
+  {
+    "path": "paper_upgrade/artifacts/vitied_public_source/streaming_data.csv",
+    "exists": true,
+    "bytes": 1944254,
+    "sha256": "fa9fe04c9144050f34375b2cc3cfb4e9edc3a0b15b7f36af7c9476e33e8d21da",
+    "mtime": 1792387403.3710687
+  },
+  {
+    "path": "paper_upgrade/artifacts/standard_ab_v2/e2_row_predictions.csv",
+    "exists": true,
+    "bytes": 4010730,
+    "sha256": "c5c04ba67a9b32245b6be7d7d7bf54de4dbd66ad969776692e233a4a32d03dfc",
+    "mtime": 1792623747.9935894
+  },
+  {
+    "path": "paper_upgrade/artifacts/standard_ab_v2/e2_seed_metrics.csv",
+    "exists": true,
+    "bytes": 5963,
+    "sha256": "992d7404d7a60da6d2d27cdddb750a8c896e04c9864b0bb488fdde90b4ab32de",
+    "mtime": 1792623747.7651947
+  },
+  {
+    "path": "paper_upgrade/artifacts/inference_audit/contrast_estimands.csv",
+    "exists": true,
+    "bytes": 3385,
+    "sha256": "c5f8893436f18f50ca13f816fcbbb283563906a44bdc0672d220af620db8fe1f",
+    "mtime": 1793045601.8720305
+  },
+  {
+    "path": "paper_upgrade/artifacts/recording_audit_final/predictions.csv",
+    "exists": true,
+    "bytes": 1033689,
+    "sha256": "6a26aa5b15d450b7dcb7fd84013e7a317c48155f175e6047a81607c4d0c64de4",
+    "mtime": 1793154282.610001
+  },
+  {
+    "path": "paper_upgrade/artifacts/media_matched/s0_manifest.csv",
+    "exists": true,
+    "bytes": 898853,
+    "sha256": "d9637e4e4e65922d4e228b38497b0adc2e564f7aac95384872bd40347133eb98",
+    "mtime": 1793043702.759768
+  },
+  {
+    "path": "paper_upgrade/artifacts/media_matched/s0_join_audit.csv",
+    "exists": true,
+    "bytes": 964,
+    "sha256": "afaa2332a62a7e124a341d30a4e90b7b6a5d81ad108518cc92a8604db43d4d48",
+    "mtime": 1793043702.8077064
+  },
+  {
+    "path": "paper_upgrade/artifacts/media_matched/s0_cohort.json",
+    "exists": true,
+    "bytes": 5039,
+    "sha256": "733c35bc3836d590b58fad69c76f6ac57de3c5b9e8a8abe11db6905fb85d78e0",
+    "mtime": 1793044593.563145
+  },
+  {
+    "path": "paper_upgrade/artifacts/media_matched/SPEC_V3.md",
+    "exists": true,
+    "bytes": 8412,
+    "sha256": "599623bfbfa3c7fe45d1aef89753e9ea119a06cb14a0fa6b2519c410ec30ed95",
+    "mtime": 1793042754.0088973
+  },
+  {
+    "path": "paper_upgrade/ACIIDS_EXECUTION_PLAN.md",
+    "exists": true,
+    "bytes": 26665,
+    "sha256": "19fa5d7290a4d70df1e21c30b4be3ed9da18dc6e9ecfd57649a4cc7754120931",
+    "mtime": 1793199496.277804
+  }
+]

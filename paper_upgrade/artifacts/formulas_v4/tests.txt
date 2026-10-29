@@ -1,0 +1,21 @@
+test_creator_constant_bound_and_ties (test_task_b90_formula_checks.FormulaTests) ... ok
+test_duration_saved_identity_and_marginal_intervals (test_task_b90_formula_checks.FormulaTests) ... ok
+test_interval_known_quantiles (test_task_b90_formula_checks.FormulaTests) ... ok
+test_known_rank_partition (test_task_b90_formula_checks.FormulaTests) ... ok
+test_paired_draws_identical_predictions (test_task_b90_formula_checks.FormulaTests) ... ok
+test_saved_estimands_and_bootstrap_intervals (test_task_b90_formula_checks.FormulaTests) ... ok
+test_saved_rank_decomposition (test_task_b90_formula_checks.FormulaTests) ... ok
+test_ceiling_and_monotone_positive_affine_gain_invariance (test_task_b91_random_baselines.RandomReferenceTests) ... ok
+test_constant_target_and_prediction_conventions (test_task_b91_random_baselines.RandomReferenceTests) ... ok
+test_exhaustive_tied_labels_expectation_and_variance (test_task_b91_random_baselines.RandomReferenceTests) ... ok
+test_saved_data_formula_and_simulation (test_task_b91_random_baselines.RandomReferenceTests) ... ok
+test_seeded_simulation_repeats (test_task_b91_random_baselines.RandomReferenceTests) ... ok
+test_generated_macros_and_manifest (test_task_b92_make_v4_numbers.MacroSelectorTests) ... ok
+test_nonunique_selector_rejected (test_task_b92_make_v4_numbers.MacroSelectorTests) ... ok
+test_table_changes_with_model_and_random_csv_mutations (test_task_b92_make_v4_numbers.MacroSelectorTests) ... ok
+test_wrong_csv_value_changes_every_selected_macro (test_task_b92_make_v4_numbers.MacroSelectorTests) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.350s
+
+OK

@@ -1,0 +1,5 @@
+macro,recomputed,expected_rendered,actual_rendered,matches
+vFourRandomP,0.10026574150038421,0.1003,0.1003,True
+vFourRandomN,0.5079284972412974,0.5079,0.5079,True
+vFourRankBetweenGain,0.043024083178314854,+0.0430,+0.0430,True
+vFourRankWithinGain,-0.002252612544969654,-0.0023,-0.0023,True

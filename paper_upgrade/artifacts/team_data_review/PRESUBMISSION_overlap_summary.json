@@ -1,0 +1,25 @@
+{
+  "v3_pdf_pages": 15,
+  "aicon_pdf_pages": 13,
+  "v3_sentences_min12words": 165,
+  "aicon_sentences_min12words": 154,
+  "exact_normalized_sentences_min12words": 0,
+  "max_sentence_token_similarity": 0.4722222222222222,
+  "max_matching_block_words": 11,
+  "v3_embedded_raster_hashes": 0,
+  "aicon_embedded_raster_hashes": 3,
+  "shared_embedded_raster_hashes": 0,
+  "figure_caption_pages": {
+    "v3": [
+      6,
+      7
+    ],
+    "aicon": [
+      7,
+      9,
+      10
+    ]
+  },
+  "v3_sha256": "d9291e95abf4af3789c4e43a9158d53969309a4c13153a49c59eba50e1dfb329",
+  "aicon_sha256": "5ca6c4146e7fda647115bd672bc105e96d1840f01391ca60ead549bc40f2f62e"
+}

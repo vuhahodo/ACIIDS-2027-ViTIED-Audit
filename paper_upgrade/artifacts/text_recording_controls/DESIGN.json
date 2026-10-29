@@ -1,0 +1,21 @@
+{
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    1010
+  ],
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 106,
+  "n_fits": 30,
+  "controls": [
+    "log_age",
+    "cohort",
+    "scrape_day",
+    "scrape_hour"
+  ],
+  "caption_indicator": "raw source caption missing or whitespace only",
+  "adjustment": "nominal intervals; post-hoc outside primary family",
+  "source": "full public ViTIED; frozen labels verified per seed"
+}

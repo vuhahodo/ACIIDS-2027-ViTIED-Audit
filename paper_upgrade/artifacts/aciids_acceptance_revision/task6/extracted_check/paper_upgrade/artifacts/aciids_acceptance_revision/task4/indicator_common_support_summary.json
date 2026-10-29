@@ -1,0 +1,15 @@
+{
+  "eligible_creator_seed_groups": 236,
+  "all_creator_seed_groups": 385,
+  "eligible_appearances": 5573,
+  "all_appearances": 9096,
+  "mean_f0_rho": 0.128745996971347,
+  "mean_e5_rho": 0.10467510620828598,
+  "mean_e5_minus_f0": -0.024070890763061025,
+  "ci95_e5_minus_f0": [
+    -0.05575996063598002,
+    0.007684540747259489
+  ],
+  "bootstrap_draws": 2000,
+  "scope": "common eligible creator-split groups; excludes constant F0 predictions"
+}

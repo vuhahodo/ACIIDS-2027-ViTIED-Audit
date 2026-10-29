@@ -36,4 +36,8 @@ paper_upgrade/artifacts/standard_ab_v2_review/v2_*_rebuilt.csv
 paper_upgrade/artifacts/review_visual/
 paper_upgrade/aciids_lncs_draft/submission_v2.pdf
 paper_upgrade/aciids_lncs_draft/final_text_dump.txt
-catboost_info/tmp/
+catboost_info/
+data/sample_videos/
+paper_upgrade/*.zip
+*.part
+

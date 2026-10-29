@@ -1,0 +1,20 @@
+metric,value,percent,note
+total_videos,7046.0,100.0,Matched cohort size
+empty_transcripts,1458.0,20.69,len(strip) == 0
+nonempty_transcripts,5588.0,79.31,len(strip) > 0
+char_length_min_nonempty,5.0,,Minimum char length
+char_length_p10_nonempty,85.0,,10th percentile char length
+char_length_p25_nonempty,194.0,,25th percentile char length
+char_length_p50_nonempty,822.0,,Median char length
+char_length_p75_nonempty,1301.0,,75th percentile char length
+char_length_p90_nonempty,1677.3,,90th percentile char length
+char_length_p99_nonempty,2570.9,,99th percentile char length
+char_length_max_nonempty,6903.0,,Maximum char length
+char_length_mean_nonempty,837.57,,Mean char length
+char_length_std_nonempty,663.3,,Std char length
+word_length_p50_nonempty,189.0,,Median word count
+word_length_max_nonempty,1614.0,,Max word count
+e5_tokens_truncated_gt_512,348.0,6.23,4.94% of all cohort videos
+transcript_equals_caption_nonempty,0.0,0.0,Identical nonempty text
+transcript_equals_caption_all,96.0,1.36,Includes 96 cases where both empty
+transcript_contains_creator_username,0.0,0.0,Case-insensitive username match

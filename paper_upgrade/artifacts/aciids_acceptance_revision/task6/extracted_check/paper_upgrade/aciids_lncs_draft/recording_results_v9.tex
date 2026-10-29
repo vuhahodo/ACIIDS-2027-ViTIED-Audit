@@ -1,0 +1,36 @@
+Zero-coded duration is not constant for most creators: \vSevenMixed{} of \nCre{} creators have both recording states, while \vSevenAllZero{} have only zeros and \vSevenNoZero{} have none. Its prevalence spans \vSevenScrapeMin--\vSevenScrapeMax\% across latest scrape days (Fig.~\ref{fig:scrape_days}) and \vSevenAgeMin--\vSevenAgeMax\% across post\mbox{-}age quartiles. The two cohorts have similar overall zero shares (Table~\ref{tab:cohort}); cohort membership alone therefore misses much of this heterogeneity. Scrape logs are needed to distinguish creator composition, post type and recording conditions.
+\begin{figure}[H]
+\centering\includegraphics[width=.93\linewidth]{fig_v8_scrape_days.pdf}
+\caption{Zero-coded duration by latest scrape day, with post counts. Each post contributes once. Day-level differences mix recording conditions and creator/cohort composition.}
+\label{fig:scrape_days}
+\end{figure}
+
+Controls alone reach split-mean $\rho=\vEightControlsRho$, close to set B's \rhocbB{} and above set A's \rhocbA{} on the same splits. This is a joint age/cohort/scrape-time model, not an age-only result. Age also appears in the outcome denominator, so this comparison directly illustrates the retrospective nature of the task. Table~\ref{tab:recording} tests the remaining text increments on a common control background.
+
+Captions are absent for \vSevenCaptionPct\% of posts (initial \vSevenCaptionInitial\%, streaming \vSevenCaptionStreaming\%). An absent caption already yields a zero caption TF--IDF vector, although hashtags may remain. Caption absence adds a small increment to controls alone (\vEightOldPointB{} [\vEightOldLowB{}, \vEightOldHighB{}]); explicit caption-flag fits leave the change in the text gain unresolved. The explicit flag gives the metadata model direct access to caption absence.
+\begin{table}[H]
+\caption{Post-hoc recording diagnostics. Levels are five-split mean $\rho$; gains are original pooled contrasts with nominal 95\% creator-bootstrap intervals (2,000 draws). Each row names its comparator; A/B/E5 retain flag-mode features.}
+\label{tab:recording}\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcc}
+\toprule
+Inputs & Mean $\rho$ & Pooled gain [95\% CI]\\
+\midrule
+\multicolumn{3}{l}{\textit{(a) Recording indicators on controls}}\\
+Controls only & 0.386 & ---\\
+Controls + zero (vs. controls) & 0.469 & +0.088 [+0.049, +0.127]\\
+Controls + caption flag (vs. controls) & 0.400 & +0.018 [+0.005, +0.031]\\
+Controls + both flags (vs. zero arm) & 0.471 & +0.003 [-0.005, +0.010]\\
+\midrule
+\multicolumn{3}{l}{\textit{(b) Text contrasts with controls or caption flags}}\\
+A + controls (vs. controls) & 0.494 & +0.115 [+0.078, +0.154]\\
+B + controls (vs. A + controls) & 0.543 & +0.048 [-0.001, +0.102]\\
+B$_{\mathrm{E5}}$ + controls (vs. B + controls) & 0.572 & +0.031 [+0.005, +0.058]\\
+A + caption flag (vs. A) & 0.361 & -0.001 [-0.006, +0.005]\\
+B + caption flag vs. A + caption flag & 0.389 & +0.031 [-0.013, +0.079]\\
+B vs. A + caption flag & 0.388 & +0.030 [-0.015, +0.078]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The change in B$-$A gain with controls is +0.018 [-0.027, +0.066]. The change in E5$-$B gain with controls is -0.009 [-0.041, +0.022]. The change in B$-$A gain with caption flags in both sets is +0.002 [-0.008, +0.010]. The distinct baseline-only contrast B$-$(A+caption flag) is +0.030 [-0.015, +0.078]. These intervals are too wide to establish stability or rule out attenuation on the scale of the original gains. With creator fixed effects and measured time/cohort controls, the descriptive full-corpus partial rank correlations remain \vSevenZeroPartial{} for zero coding and \vSevenCaptionPartial{} for caption absence. These diagnostics characterize observed associations without identifying a scraper mechanism.

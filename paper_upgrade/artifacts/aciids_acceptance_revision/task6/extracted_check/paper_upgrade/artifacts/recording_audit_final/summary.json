@@ -1,0 +1,22 @@
+{
+  "n": 9114,
+  "creators": 384,
+  "zero_rate": 0.5161290322580645,
+  "caption_missing_rate": 0.08558262014483213,
+  "mixed_creators": 237,
+  "all_zero_creators": 106,
+  "no_zero_creators": 41,
+  "zero_rate_quartiles": [
+    0.125,
+    0.48,
+    1.0
+  ],
+  "age_zero_rho": 0.04584266674179903,
+  "zero_creator_time_partial_rank_r": -0.13920065494424824,
+  "caption_missing_creator_time_partial_rank_r": -0.03652670419596006,
+  "description": "Partial correlations are descriptive full-corpus rank residual correlations; no causal or held-out interpretation.",
+  "source_hashes": {
+    "streaming_data.csv": "fa9fe04c9144050f34375b2cc3cfb4e9edc3a0b15b7f36af7c9476e33e8d21da",
+    "training_data.csv": "370234d0358b7103e7574dd7718054e82f53ce5092a6024e1ec5ed288b8b0c10"
+  }
+}

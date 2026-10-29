@@ -1,0 +1,4 @@
+arm,full_9114_seed_mean_rho,matched_7046_seed_mean_rho,cohort_diff,note
+A,0.3613609995637572,0.3590513969680324,-0.0023096025957248245,Descriptive cross-cohort comparison using the same five seed values and split procedure on different cohorts; not an isolated causal selection effect
+B,0.3880959409102164,0.3731489833315595,-0.014946957578656883,Descriptive cross-cohort comparison using the same five seed values and split procedure on different cohorts; not an isolated causal selection effect
+B_E5,0.42608913789140807,0.418346361001328,-0.007742776890080072,Descriptive cross-cohort comparison using the same five seed values and split procedure on different cohorts; not an isolated causal selection effect

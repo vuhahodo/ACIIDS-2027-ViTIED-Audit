@@ -1,0 +1,4 @@
+budget,indicator_component_boot_mean,value_component_boot_mean,total_boot_mean,ratio_of_bootstrap_means_NOT_mean_ratio,share_interval
+A,0.2346065005782096,0.0468015059208418,0.2814080064990514,0.8336880797988255,UNVERIFIED: joint arm predictions/draws not retained in standard_ab_v2
+B,0.1442119851332319,0.0219592407042718,0.1661712258375037,0.8678517258713286,UNVERIFIED: joint arm predictions/draws not retained in standard_ab_v2
+B_E5,0.0953097649268063,0.0131927161096193,0.1085024810364256,0.8784109267953943,UNVERIFIED: joint arm predictions/draws not retained in standard_ab_v2

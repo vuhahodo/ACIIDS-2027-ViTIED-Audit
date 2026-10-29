@@ -1,0 +1,65 @@
+test,returned,expected,pass_check,detail
+positive_isolated_bundle,True,True,True,"======================================================================
+=== RIVF BENCHMARK SMOKE TEST (Independent Headline & Macro Audit) ===
+======================================================================
+[CANONICAL V2] D:\HocTap\NCKH_2026\RIVF\paper_upgrade\aciids_lncs_draft\numbers_v2.tex (sha256: 3456a14d4867111a7d03f4de8b3088d7c7e9f0b9962ee2712852fc077920a8c4)
+[CANONICAL V3] D:\HocTap\NCKH_2026\RIVF\paper_upgrade\aciids_lncs_draft\tables_v3\numbers_v3.tex (sha256: 1520c550ceaeba8b32ca854b84cf98ac20f0edf82ece00d7a42a387a8061bba5)
+[MIRROR CHECK] Artifact mirror matches canonical numbers_v3.tex: D:\HocTap\NCKH_2026\RIVF\paper_upgrade\artifacts\media_matched\tables_v3\numbers_v3.tex
+Loaded and parsed 314 canonical manuscript macros.
+Loaded 9096 held-out CatBoost prediction rows across 5 seeds.
+[PASS] rhocbA: computed=0.361 matches macro=0.361
+[PASS] rhocbB: computed=0.388 matches macro=0.388
+[PASS] rhocbE: computed=0.426 matches macro=0.426
+[PASS] vOrigPoolDeltaCBBA: computed=+0.030 matches macro=+0.030
+[PASS] vOrigPoolDeltaCBEB: computed=+0.041 matches macro=+0.041
+[PASS] vNAppear: computed=9{,}096 matches macro=9{,}096
+[PASS] vBonfCiCBEB: computed=[+0.003, +0.078] matches macro=[+0.003, +0.078]
+[PASS] vRhoLGBMAFlag: computed=0.344 matches macro=0.344
+[PASS] vRhoLGBMBFlag: computed=0.371 matches macro=0.371
+[PASS] vRhoLGBMEFlag: computed=0.418 matches macro=0.418
+[PASS] Recursive inventory check: zero prohibited media, model weights, or cache files found.
+[PASS] CSV header check: zero hook or hook_* columns found across indexed CSVs.
+======================================================================
+ALL HEADLINE RECOMPUTATIONS MATCHED CANONICAL MANUSCRIPT MACROS EXACTLY!
+======================================================================
+"
+wrong_canonical_override_mirror_correct,False,False,True,"======================================================================
+=== RIVF BENCHMARK SMOKE TEST (Independent Headline & Macro Audit) ===
+======================================================================
+[CANONICAL V2] D:\HocTap\NCKH_2026\RIVF\paper_upgrade\aciids_lncs_draft\numbers_v2.tex (sha256: 3456a14d4867111a7d03f4de8b3088d7c7e9f0b9962ee2712852fc077920a8c4)
+[CANONICAL V3] D:\HocTap\NCKH_2026\RIVF\paper_upgrade\artifacts\team_data_review\G4b_wrong_canonical.tex (sha256: db204e6d6fa5aaf979e8a2b37146794c6f7f4132f736ad6a8e5666df887cfa01)
+Loaded and parsed 314 canonical manuscript macros.
+Loaded 9096 held-out CatBoost prediction rows across 5 seeds.
+[PASS] rhocbA: computed=0.361 matches macro=0.361
+[PASS] rhocbB: computed=0.388 matches macro=0.388
+[PASS] rhocbE: computed=0.426 matches macro=0.426
+FAIL: vOrigPoolDeltaCBBA mismatch: computed +0.030 != macro +0.999
+"
+wrong_prediction,False,False,True,"======================================================================
+=== RIVF BENCHMARK SMOKE TEST (Independent Headline & Macro Audit) ===
+======================================================================
+[CANONICAL V2] D:\HocTap\NCKH_2026\RIVF\paper_upgrade\aciids_lncs_draft\numbers_v2.tex (sha256: 3456a14d4867111a7d03f4de8b3088d7c7e9f0b9962ee2712852fc077920a8c4)
+[CANONICAL V3] D:\HocTap\NCKH_2026\RIVF\paper_upgrade\aciids_lncs_draft\tables_v3\numbers_v3.tex (sha256: 1520c550ceaeba8b32ca854b84cf98ac20f0edf82ece00d7a42a387a8061bba5)
+[MIRROR CHECK] Artifact mirror matches canonical numbers_v3.tex: D:\HocTap\NCKH_2026\RIVF\paper_upgrade\artifacts\media_matched\tables_v3\numbers_v3.tex
+Loaded and parsed 314 canonical manuscript macros.
+Loaded 9096 held-out CatBoost prediction rows across 5 seeds.
+FAIL: rhocbA mismatch: computed 0.306 != macro 0.361
+"
+wrong_macro_in_memory,False,False,True,"======================================================================
+=== RIVF BENCHMARK SMOKE TEST (Independent Headline & Macro Audit) ===
+======================================================================
+[CANONICAL V2] D:\HocTap\NCKH_2026\RIVF\paper_upgrade\aciids_lncs_draft\numbers_v2.tex (sha256: 3456a14d4867111a7d03f4de8b3088d7c7e9f0b9962ee2712852fc077920a8c4)
+[CANONICAL V3] D:\HocTap\NCKH_2026\RIVF\paper_upgrade\aciids_lncs_draft\tables_v3\numbers_v3.tex (sha256: 1520c550ceaeba8b32ca854b84cf98ac20f0edf82ece00d7a42a387a8061bba5)
+[MIRROR CHECK] Artifact mirror matches canonical numbers_v3.tex: D:\HocTap\NCKH_2026\RIVF\paper_upgrade\artifacts\media_matched\tables_v3\numbers_v3.tex
+Loaded and parsed 314 canonical manuscript macros.
+Loaded 9096 held-out CatBoost prediction rows across 5 seeds.
+FAIL: rhocbA mismatch: computed 0.361 != macro 0.999
+"
+wrong_default_canonical_mirror_correct,False,False,True,"======================================================================
+=== RIVF BENCHMARK SMOKE TEST (Independent Headline & Macro Audit) ===
+======================================================================
+[CANONICAL V2] D:\HocTap\NCKH_2026\RIVF\paper_upgrade\artifacts\team_data_review\G4b_draft_fixture\numbers_v2.tex (sha256: 3456a14d4867111a7d03f4de8b3088d7c7e9f0b9962ee2712852fc077920a8c4)
+[CANONICAL V3] D:\HocTap\NCKH_2026\RIVF\paper_upgrade\artifacts\team_data_review\G4b_draft_fixture\tables_v3\numbers_v3.tex (sha256: db204e6d6fa5aaf979e8a2b37146794c6f7f4132f736ad6a8e5666df887cfa01)
+FAIL: Mirror disagreement! Canonical D:\HocTap\NCKH_2026\RIVF\paper_upgrade\artifacts\team_data_review\G4b_draft_fixture\tables_v3\numbers_v3.tex sha (db204e6d6fa5aaf979e8a2b37146794c6f7f4132f736ad6a8e5666df887cfa01) != mirror D:\HocTap\NCKH_2026\RIVF\paper_upgrade\artifacts\media_matched\tables_v3\numbers_v3.tex sha (1520c550ceaeba8b32ca854b84cf98ac20f0edf82ece00d7a42a387a8061bba5)
+"
+actual_bundle_readonly_inventory,exception,exception,True,RuntimeError('READ_ONLY_GUARD: checker attempted directory deletion')

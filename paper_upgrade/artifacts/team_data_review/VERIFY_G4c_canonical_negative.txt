@@ -1,0 +1,11 @@
+======================================================================
+=== RIVF BENCHMARK SMOKE TEST (Independent Headline & Macro Audit) ===
+======================================================================
+[CANONICAL V2] D:\HocTap\NCKH_2026\RIVF\paper_upgrade\aciids_lncs_draft\numbers_v2.tex (sha256: 3456a14d4867111a7d03f4de8b3088d7c7e9f0b9962ee2712852fc077920a8c4)
+[CANONICAL V3] D:\HocTap\NCKH_2026\RIVF\paper_upgrade\artifacts\team_data_review\G4c_wrong_canonical.tex (sha256: db204e6d6fa5aaf979e8a2b37146794c6f7f4132f736ad6a8e5666df887cfa01)
+Loaded and parsed 314 canonical manuscript macros.
+Loaded 9096 held-out CatBoost prediction rows across 5 seeds.
+[PASS] rhocbA: computed=0.361 matches macro=0.361
+[PASS] rhocbB: computed=0.388 matches macro=0.388
+[PASS] rhocbE: computed=0.426 matches macro=0.426
+FAIL: vOrigPoolDeltaCBBA mismatch: computed +0.030 != macro +0.999

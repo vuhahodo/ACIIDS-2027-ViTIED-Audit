@@ -1,0 +1,9 @@
+protocol_or_contrast,type,point_estimate,ci_95_low,ci_95_high,bonferroni_low,bonferroni_high,mean_eligible_creators,secondary_tau,secondary_all_pairs_acc,note
+P1,arm_level,0.04427944879201088,0.002654581769692352,0.08669031677025835,,,109.2,0.03987055938556502,0.5193573598520572,Single protocol macro mean within creator (>=5 posts)
+P2,arm_level,0.06644159646447124,0.019949907101187984,0.11235532768430859,,,109.2,0.05267544590255423,0.5257501129252118,Single protocol macro mean within creator (>=5 posts)
+P3,arm_level,0.01712101783505008,-0.01198326104792543,0.04784306759466088,,,57.0,0.012631091558258598,0.5065963656368486,Single protocol macro mean within creator (>=5 posts)
+P4,arm_level,0.03049032465103101,0.0043781270877583005,0.0562339214413913,,,57.0,0.020777479416692973,0.5106343544806433,Single protocol macro mean within creator (>=5 posts)
+P1 minus P2,paired_within_split_contrast,-0.02216214767246035,-0.06393536339874242,0.01896554364684917,-0.0781728385883051,0.03247913099465732,109.2,-0.012804886516989213,-0.006392753073154417,Paired creator difference under post-random split
+P3 minus P4,paired_within_split_contrast,-0.013369306815980928,-0.043434554876675295,0.016010144126010338,-0.05160754195300583,0.027378864184006025,57.0,-0.008146387858434374,-0.004037988843794568,Paired creator difference under creator-disjoint split
+P1 minus P3,cross_protocol_gap,0.0271584309569608,,,,,,,,Difference of single-arm macro means across different test partitions
+P2 minus P4,cross_protocol_gap,0.03595127181344024,,,,,,,,Difference of single-arm macro means across different test partitions

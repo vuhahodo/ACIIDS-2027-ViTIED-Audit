@@ -1,0 +1,898 @@
+Duration Missingness and Evaluation Unit in
+Retrospective Reach Ranking on ViTIED
+Nga Le-Thi-Thu[0000-0003-3709-1076], Ha Do-Phuc-Vu[0009-0004-8291-3563],
+and Thanh Truong-Cong-Hoang[0009-0005-4436-3799]
+Vietnam–Korea University of Information and Communications Technology,
+The University of Danang, Viet Nam
+{lttnga, hadpv.23ai, thanhtch.22git}@vku.udn.vn
+Abstract. Reach-ranking benchmarks can reward recording artifacts
+and differences between creators rather than information that orders
+posts within a creator. We audit these possibilities using all 9,114 posts
+from 384 creators in the public Vietnamese ViTIED corpus. We compare
+post-random and creator-disjoint evaluation, seven duration treatments,
+and sparse and pretrained dense text representations, with paired uncer-
+tainty estimates obtained by resampling creators. Three findings emerge.
+First, separating creators substantially lowers ranking scores when text
+is used, and this gap persists after text rows are permuted within cre-
+ators. Second, duration is zero-coded for 51.6% of posts, and its recording
+state carries much of the apparent metadata signal. Its prevalence varies
+with creators and scrape dates, and its predictive increment persists after
+measured recording-process controls. Third, dense text shows a modest
+pooled gain over sparse text in the primary setting. Matched-dimension
+and snapshot checks leave its interpretation unresolved, with no evidence
+of within-creator or top-decile gains. The contribution is a reproducible
+audit of evaluation units, recording states and ranking targets. The nu-
+merical effects are specific to this corpus; the audit design applies to
+other scraped-content benchmarks.
+Keywords: Creator-disjoint evaluation · measurement audit · missing meta-
+data · TikTok · reach ranking
+1
+Introduction
+Studies of short-video engagement usually report one score for a pool of posts.
+That score depends on which creators appear on each side of the evaluation,
+on what the outcome measures, and on how reliable the input metadata are. A
+video-random split can place posts by the same creator in both training and test
+data, so it does not directly estimate how a model ranks posts of creators it has
+never seen. Cumulative counts collected at different post ages are retrospective
+observations, not outcomes at a common forecast horizon. Finally, a metadata
+field with silent coding artifacts can look like a predictive signal.
+
+2
+N. Le-Thi-Thu et al.
+We study these three issues on the public Vietnamese ViTIED corpus [3],
+using all 9,114 posts of 384 creators from its two released files and only post
+attributes recorded in the scrapes that describe the post itself: publication time,
+video duration as recorded, and caption and hashtag text. Like every field, du-
+ration was observed at scrape time, so whether it was available when the post
+was published is not established. We deliberately use no machine-generated an-
+notation of video content. The analysis asks four main questions and a post-hoc
+extension of RQ2:
+– RQ1: How much does measured ranking change when evaluation separates
+creators rather than posts?
+– RQ2: How much of the signal in publication metadata is carried by the
+duration field, and in particular by the indicator that the duration is zero-
+coded?
+– RQ2b (post hoc): How do measured recording-process controls and cap-
+tion absence alter the duration and text contrasts?
+– RQ3: Under creator-disjoint evaluation, does caption and hashtag text add
+pooled, within-creator or top-decile ranking information beyond metadata?
+– RQ4: Do the conclusions change when the outcome is view growth between
+scrapes instead of cumulative views per hour?
+Contributions. We contribute (1) a matched evaluation-unit audit with a within-
+creator text permutation control; (2) a duration measurement audit separat-
+ing recorded values from their zero-coded state, extended with creator, time
+and caption-completeness diagnostics; and (3) a ranking assessment that dis-
+tinguishes pooled association, ordering within creators and top-decile retrieval.
+These are benchmark diagnostics on one corpus, rather than a new predictive
+architecture. Their transferable lesson is to audit the observation process and
+the unit of evaluation before interpreting an apparent content gain.
+2
+Related Work
+Content and popularity. Popularity prediction depends on the observation win-
+dow and the target: early-count forecasting [1] and arbitrary-horizon estima-
+tion [2] address different tasks from retrospective rate ranking. Micro-video mod-
+els learn multimodal latent representations [15] or augment predictions with
+retrieved context [16]. Profile-specific Instagram prediction also distinguishes
+the performance of posts within a profile from generic popularity [17]. ViTIED
+provides a Vietnamese TikTok corpus and predictive framework [3]; another
+Vietnamese benchmark studies interactions per view within creator-level tem-
+poral windows [4]. The original ViTIED framework uses a different evaluation
+specification from our complete released-post, creator-disjoint audit. Its scores
+are therefore context for the dataset rather than directly comparable baselines.
+More generally, differences in cohorts, annotations, outcomes and splits preclude
+a direct performance comparison across these studies.
+
+Duration Missingness and Retrospective Reach Ranking
+3
+Cold start and evaluation units. Content-based recommendation uses item at-
+tributes when interaction histories are unavailable [18]; micro-video hashtag rec-
+ommendation similarly considers cold-start users [19]. Our task instead ranks
+posts of creators withheld from model fitting. It uses neither user preference
+histories nor a personalized recommendation outcome. Cross-validation with de-
+pendent observations should match the intended generalization unit [8]; leakage
+studies explain how a favorable split can answer a different question [9,10]. We
+therefore compare post-random and creator-grouped protocols and separately
+assess ordering within held-out creators.
+Measurement and missingness. Views, attention and engagement are different
+constructs: YouTube viewing-duration studies [6], SnapUGC watch-percentage
+measurements [5] and exposure-level short-video behavior [7] use information
+absent from ViTIED. Missing-value methods for prediction can exploit the ob-
+servation pattern [20], but informative missingness can become unstable when
+the recording process changes [14]. Our contribution is an empirical audit of this
+risk in a public short-video corpus, including caption absence as well as duration
+coding.
+3
+Data and Study Design
+3.1
+Corpus and provenance
+ViTIED releases two CSV files of publicly accessible TikTok posts collected
+for academic research [3].1 The released files contain 7,409 initial-cohort and
+1,705 streaming-cohort posts, with disjoint post identifiers and 348 creators in
+common. The initial file has four snapshots per post; streaming has three (two
+for one post). We keep the latest snapshot per post, yielding 9,114 posts from
+384 creators. Scrapes span 23 June–2 July 2025. Cohort is excluded from the
+frozen feature sets and used only in recording-process diagnostics. Streaming
+counts often use rounded display strings: 1,111 latest view counts have this form.
+A common parser converts suﬀixes such as K/M, treats Share as missing, and
+derives duration, cleaned text and publication-time features uniformly across
+files. Rounded counts remain a source limitation. We analyze the public CSVs
+as secondary data; their release does not grant permission to redistribute raw
+videos.
+The duration field is 00:00 or 0 for 4,704 posts (51.6%). All 383 posts with
+a photo-post URL are zero-coded, but so are 49.5% of video-URL posts, and
+1,074 zero-coded posts have a positive duration in another scrape of the same
+post. A zero is therefore a recording state of unknown cause, not a measured
+length; we call these records zero-coded and do not interpret them as zero-length
+or sub-second videos. Table 1 gives the cohort supports.
+1 Public source: https://github.com/dthn-anna/ViTIED/tree/main/Dataset.
+
+4
+N. Le-Thi-Thu et al.
+Table 1. Corpus support (latest snapshot per post). Age is hours from publication to
+that scrape.
+Subset
+Posts
+Creators
+Zero-coded (%)
+Median age (h)
+Entire corpus
+9,114
+384
+51.6
+590.0
+Initial (training file)
+7,409
+372
+51.4
+543
+Streaming (streaming file)
+1,705
+360
+52.6
+877
+3.2
+Outcome definition
+The primary outcome is a retrospective rate proxy with fixed heuristic weights,
+yi = log
+
+1 + min(Wi, qtrain
+.99 )
+max(Ti, 1 h)
+
+,
+Wi = Vi + 3Li + 5Ci + 7Si + 4Fi,
+(1)
+where V, L, C, S, F are observed views, likes, comments, shares and saves, Ti is
+the time from publication to that row’s scrape, the cap is the 99th percentile of
+the outer training fold, and missing shares are filled with the training median.
+The same fixed heuristic weights are used throughout; they are not learned from
+viewers. Views dominate W; across the cohort (cap fitted on all posts for this de-
+scriptive check) the rank correlation of y with uncapped views per hour is 0.9988,
+so we read y as a views-dominated retrospective average-rate proxy, not audience
+retention or satisfaction. Median post age is 590.0 hours (range 30.8–22,403.6
+h), and publication time and age are almost perfectly confounded (Spearman
+ρ = −0.993). A secondary outcome, y(2) = log(1 + Vi/ max(Ti, 1 h)), has no
+cap. For growth (RQ4) we use two scrape-to-scrape targets: log[1 + min{(Vlast −
+Vﬁrst)/∆t, q}] over posts with at least 24 hours between scrapes (9,009 posts),
+and the same quantity to the snapshot closest to 48 hours after the first (1,889
+posts, window 42–54 h). For these targets the duration fields come from the first
+snapshot, so no later-scrape information enters the inputs. Growth is measured
+at unequal initial ages and is not a forecast.
+3.3
+Input feature sets
+Three fixed input sets are compared (Table 2). Set A has six metadata features
+(publication time and recorded duration): duration in seconds, publication hour,
+its sine and cosine, weekday and a weekend indicator. In the primary flag mode
+the duration-missing indicator is one more input column, so the models use 7, 27
+and 391 columns for A, B and BE5 (Table 2). Set B adds text: caption and hash-
+tag strings are each vectorized with a 500-term TF–IDF vocabulary (minimum
+document frequency three) and reduced to ten SVD dimensions, with vectorizers
+and SVD fitted on the outer training fold only. Set BE5 replaces the 20 SVD
+columns with a frozen 384-dimensional multilingual E5-small embedding [12] of
+the combined caption and hashtag text (query: prefix, masked mean pooling,
+L2 normalization, no fine-tuning). E5 was recomputed for all posts; its settings
+and text/embedding hashes are recorded, but its exact model revision was not
+
+Duration Missingness and Retrospective Reach Ranking
+5
+retained. Scrape-time counts (followers, creator totals, music usage, engagement
+counts) and post age are excluded from every set. Because E5 is a pretrained rep-
+resentation, it is reported as a text-representation sensitivity, not as a validated
+measure of content.
+Table 2. Fixed input sets. Scrape-time counts and post age are excluded from all
+sets. Parentheses give the column count in flag mode, which adds the duration-missing
+indicator.
+Set
+Information
+Features
+A
+Publication time and recorded duration
+6 (7)
+B
+A + TF–IDF/SVD of caption and hashtags (10+10)
+26 (27)
+BE5 A + frozen E5-small embedding of caption and hashtags 390 (391)
+Duration handling. Table 4 compares seven treatments. Raw keeps recorded du-
+ration. Flag, the primary setting, replaces zero-coded values with missing and
+adds an indicator; CatBoost handles missing values natively and Ridge uses
+training-median imputation. Drop removes both columns. Repair fills zeros from
+a positive value at another scrape and flags the remaining zeros. This uses later
+information and is a sensitivity only. Photo adds a photo-URL indicator to raw
+duration. Two further arms retain the original zero flag while dropping or repair-
+ing the value. Fig. 1b plots six arms, omitting photo.
+3.4
+Creator variance and top-decile concentration
+A one-way random-effects decomposition of y gives ICC = 0.756, so most mod-
+eled variance lies between creators. Top-decile posts are concentrated: Gini =
+0.781, 49.7% of creators have no top-decile post, and 28 creators account for
+half of them. These are descriptive statistics for this retrospective outcome; they
+do not identify a causal creator effect. They motivate reporting pooled, within-
+creator and top-decile ranking separately.
+4
+Experimental Protocol
+Splits. Five GroupShuffleSplit seeds (42, 123, 456, 789, 1010) partition the 384
+creators into 307 training and 77 test creators with zero overlap in each split.
+Test creators recur across seeds, so five seed scores are not five independent
+samples. Imputation, target caps, text vectorizers and all model fitting use the
+outer training partition only. A separate protocol audit compares KFold(5) over
+posts with GroupKFold(5) over creators. Its grouped mean is 0.375 for set B,
+whereas the main repeated-shuffle benchmark mean is 0.388; gaps are calculated
+only within the matched five-fold audit. Test creators have no training posts
+and account-level totals are excluded, so a creator-history baseline is unavailable
+without test-label leakage; the random references below and the indicator-only
+model in Table 5 serve as simple references.
+
+6
+N. Le-Thi-Thu et al.
+Models. CatBoost [11] uses 500 iterations, learning rate 0.05, depth 6, RMSE
+loss and seed 0. A standardized Ridge model, with its penalty chosen from 20
+log-spaced values by five-fold creator-grouped cross-validation, serves as a linear
+reference for sets A and B. Hyperparameters were fixed without test-fold tuning.
+The CPU implementation uses Python 3.10, CatBoost 1.2 and scikit-learn 1.7; E5
+extraction uses PyTorch and Transformers. Exact installed versions are recorded
+in the reproduction materials. An independent A/B implementation reproduced
+split means within about 0.005 in ρ; this discrepancy is distinct from sampling
+uncertainty.
+Metrics and inference. The primary score is held-out pooled Spearman ρ. We
+also report Spearman after centering the outcome and prediction within each test
+creator with at least two posts and nonconstant values, plus top-decile retrieval.
+Let As contain the test appearances (s, i) in seed s, and A = U
+s As. Labels retain
+their fold-specific training cap. For model/input specification m, let Rm(D) be
+Spearman on D, using average ranks for ties. For candidate c and baseline b,
+b
+∆pool = Rc(A) −Rb(A),
+b
+∆seed = 1
+S
+S
+X
+s=1
+[Rc(As) −Rb(As)].
+(2)
+Three summaries of within-creator ranking are distinct. The main table averages
+creator-centered Spearman over the five splits, centering raw outcomes and pre-
+dictions separately within each creator in each split. A concatenated-appearance
+score instead centers once after joining all test appearances. Macro Spearman
+averages separate per-creator correlations for creators with at least ten held-
+out posts, giving each eligible creator equal weight. We report the first as the
+main within-creator level; the latter two are descriptive diagnostics and need not
+coincide.
+The original estimate is
+b
+∆pool over 9,096 appearances of 6,218 posts by
+264 creators. These appearances are not independent. Each of 2,000 paired
+bootstrap draws resamples unique creators jointly across their seed appear-
+ances, recomputing both scores on the same resampled multiset A∗
+j to obtain
+∆∗
+j = Rc(A∗
+j) −Rb(A∗
+j). We report the original contrast and, where labeled,
+the bootstrap mean. Nominal 95% percentile intervals use the 2.5th and 97.5th
+percentiles of the draws. Bonferroni-adjusted 97.5% intervals (1.25th–98.75th
+percentiles) apply only to the two declared primary pooled-ρ contrasts, B−A
+and BE5−B (CatBoost, primary outcome, flag mode). Other intervals are nomi-
+nal. Inference is exploratory and conditional on the saved fits and reused splits.
+Recording-process diagnostic (post hoc). We summarize zero coding and caption
+absence by creator, cohort, latest scrape day and age quartile. Caption absence
+means a missing or whitespace-only source caption in the benchmark table. Ad-
+ditional CatBoost fits use the same five creator-disjoint splits and training-fold
+target construction. The control inputs are log post age, cohort, scrape day and
+hour, and publication hour and weekday; we add duration and caption-absence
+indicators separately and jointly. All four arms use the fixed main CatBoost
+
+Duration Missingness and Retrospective Reach Ranking
+7
+settings. All recording-process contrasts receive nominal 95% creator-bootstrap
+intervals and lie outside the two primary contrasts; these diagnostics are not
+a second confirmatory family. To test text increments after these controls, we
+also append log age, cohort, scrape day and hour to each original flag-mode
+A/B/E5 set (retaining its publication-time features). Separately, we add an ex-
+plicit caption-absence indicator to each original set without the extra controls.
+We compare B−A and E5−B within each matched specification, and bootstrap
+the change in each gain against the frozen specification using the same resam-
+pled creators. The asymmetric B−(A+caption flag) check asks whether making
+absence explicit in the metadata baseline reduces the apparent text increment.
+A separate full-corpus descriptive check residualizes average outcome and indi-
+cator ranks on creator fixed effects, cohort, scrape day and a cubic spline in
+log age (five knots); their residual correlation summarizes remaining linear rank
+association. These scrape-time controls diagnose the recording process, rather
+than define publication-time inputs.
+Retrieval and random reference. For n test appearances, k = max(1, ⌈0.1n⌉).
+Precision is the overlap of true and predicted top-k sets divided by k. NDCG uses
+min-shifted linear gains gi = yi−min y, logarithmic discounts wr = 1/ log2(r+1)
+and ideal discounted gain Z [13]. It averages predicted-score ties and is zero if
+Z = 0; precision uses NumPy argsort-selected boundary ties. Under uniform
+random ordering, expected precision is k/n and expected NDCG is ¯g Pk
+r=1 wr/Z.
+These reference expectations were checked against seeded permutations.
+5
+Results
+5.1
+RQ1: effect of the evaluation unit
+With five folds in both protocols, post-random and creator-grouped CatBoost
+scores on the primary outcome differ little for metadata alone (set A: 0.355
+versus 0.346, gap +0.01) but strongly with TF–IDF/SVD text (set B: 0.572
+versus 0.375, gap +0.20) and moderately with E5 text (BE5: 0.496 versus 0.413,
+gap +0.08); see Table 3 and Fig. 1a. The held-out posts of the two protocols
+differ, so the gaps are descriptive cross-protocol comparisons, not estimates of
+leakage.
+
+8
+N. Le-Thi-Thu et al.
+0.3
+0.4
+0.5
+0.6
+Spearman ρ
+A
+B
+BE5
+gap +0.01
+gap +0.20
+gap +0.08
+(a) Evaluation unit
+Creator-grouped
+Post-random
+0.1
+0.2
+0.3
+0.4
+Spearman ρ
+Drop both
+Keep flag only
+Repair, clear flag
+Repair, keep flag
+Raw
+Missing + flag
+(b) Duration treatment
+A
+B
+BE5
+Fig. 1. (a) CatBoost ρ under creator-grouped and post-random five-fold protocols; the
+held-out posts differ, so the gap is descriptive. (b) Mean held-out ρ over five creator-
+disjoint splits for the three input sets under six duration treatments (of the seven in
+Table 4, omitting raw + photo-URL flag). Keeping the zero-coded indicator recovers
+most of the value lost by removing the duration field.
+To ask whether the gap reflects post-level text content or creator-level text
+style, we permuted the complete text-feature rows among the posts of the same
+creator, separately in the training and test partitions (three permutation seeds).
+This keeps each creator’s text distribution but removes the alignment with the
+individual post. Post-random ρ falls only to 0.561 for B and 0.484 for BE5, so
+the gaps remain (+0.187 and +0.083), and creator-grouped scores change by
+at most 0.012. The pattern is consistent with text features acting mainly as a
+creator-level signature, but it does not prove that mechanism: creator-level topic,
+audience or quality would behave in the same way.
+Table 3. Post-random versus creator-grouped five-fold CatBoost ρ on the primary
+outcome (flag mode); the held-out sets differ.
+Set Post-random ρ (SD) Creator-grouped ρ (SD) Gap
+A
+0.355 (0.007)
+0.346 (0.051)
++0.01
+B
+0.572 (0.011)
+0.375 (0.046)
++0.20
+BE5
+0.496 (0.014)
+0.413 (0.056)
++0.08
+5.2
+RQ2: duration and its zero-coded indicator
+Duration treatment produces larger score changes than the text-representation
+contrast in these fitted specifications (Table 4). Flag-minus-drop has bootstrap
+mean 0.281 [0.213, 0.347] for A, 0.166 [0.116, 0.216] for B and 0.109 [0.067,
+0.151] for BE5 (95% percentile intervals). These duration summaries are boot-
+strap means, not original pooled estimates. The indicator-only and keep-flag
+treatments distinguish the recording state from the recorded value. These are
+
+Duration Missingness and Retrospective Reach Ranking
+9
+model-dependent ablations rather than causal attributions. Table 5 includes
+indicator-only and time-only baselines. Adding time to the indicator gives split-
+mean −0.000 but bootstrap-mean +0.083 [+0.049, +0.116], preventing a claim of
+extra time signal. An indicator-only fit has only two prediction levels within each
+split. Across splits their fitted levels differ, so concatenation changes cross-split
+ordering and the tie structure before creator resampling. This makes a pooled
+contrast different from an average of within-split contrasts; ties alone have not
+been isolated as the cause of the discrepancy.
+Table 4. Mean held-out ρ (five creator-disjoint splits, CatBoost, primary outcome) un-
+der seven duration treatments. Differences between rows are split-mean differences; the
+text reports paired creator-bootstrap means with 95% intervals, which differ slightly.
+Duration treatment
+A
+B
+BE5
+Raw
+0.362 0.391 0.431
+Flag (primary)
+0.361 0.388 0.426
+Drop value and flag
+0.087 0.223 0.321
+Repair, flag remaining zeros
+0.329 0.354 0.400
+Raw + photo-URL flag
+0.359 0.387 0.430
+Drop value, keep flag
+0.316 0.365 0.414
+Repair value, keep original flag 0.370 0.399 0.431
+Table 5. Zero-duration indicator and time features, CatBoost, primary outcome, mean
+over five splits.
+Inputs
+# Pooled ρ (SD) Centered ρ NDCG@10% P@10%
+Zero-duration indicator only
+1
+0.316 (0.104)
+0.129
+0.596
+0.150
+Time features only
+5
+0.087 (0.027)
+0.024
+0.537
+0.116
+Indicator + time features
+6
+0.316 (0.086)
+0.092
+0.604
+0.191
+Set A (flag mode)
+7
+0.361 (0.070)
+0.114
+0.696
+0.224
+A repair that fills zeros from another scrape and drops the indicator of the re-
+paired posts is worse than the flag treatment (set A: 0.329 versus 0.361); filling
+the same values while keeping the original indicator (last row of Table 4) re-
+stores or slightly exceeds the flag-level scores, which suggests that the loss under
+repair comes from removing the recording state rather than from the repaired
+values, although these treatments cannot test this further. Adding an indicator
+of a photo-post URL, which is read from the post URL, to the raw treatment
+gives no gain (photo minus raw: −0.002 [−0.006, +0.001] for A, −0.004 [−0.010,
++0.002] for B, −0.001 [−0.008, +0.005] for BE5). These results say that most of
+the apparent predictive value of the duration field comes from whether it was
+recorded as zero. They do not say why: the zero-coded state may reflect post
+type, scraping conditions or platform behavior, and the corpus cannot separate
+these.
+
+10
+N. Le-Thi-Thu et al.
+5.3
+RQ3: text, within-creator and top-decile ranking
+Table 6 gives the flag-mode benchmark. Table 7 distinguishes original, split-
+mean and bootstrap centers. B−A has original estimate +0.030; its 95% inter-
+val [−0.018, +0.072] and adjusted interval [−0.026, +0.079] both include zero.
+BE5−B has +0.041; both its 95% interval [+0.008, +0.074] and adjusted inter-
+val [+0.003, +0.078] exclude zero. The secondary outcome retains this interval
+pattern. First-snapshot B−A excludes zero whereas E5−B includes zero. Table 8
+gives the numerical evidence for these secondary checks and the Ridge reference.
+Table 6. Creator-disjoint benchmark, primary outcome, flag mode, latest snapshot;
+mean over five splits (SD of pooled ρ across splits). The random row gives expected
+retrieval scores.
+Model
+Set Pooled ρ (SD) Centered ρ NDCG@10% P@10%
+CatBoost
+A
+0.361 (0.070)
+0.114
+0.696
+0.224
+CatBoost
+B
+0.388 (0.064)
+0.114
+0.680
+0.265
+CatBoost
+BE5 0.426 (0.089)
+0.106
+0.697
+0.276
+Ridge
+A
+0.353 (0.072)
+0.104
+0.686
+0.211
+Ridge
+B
+0.397 (0.077)
+0.088
+0.696
+0.259
+Random order –
+–
+–
+0.508
+0.100
+Random-order expectations average P@10% = 0.1003 and NDCG@10% = 0.5079
+over the five primary test sets (the random-order reference in Methods).
+Table 7. Declared primary contrasts and BE5−A (CatBoost, primary outcome, flag
+mode, latest snapshot). The original estimate is computed once over the pooled test pre-
+dictions; the 97.5% Bonferroni interval is given for the two declared primary contrasts
+only.
+Contrast Original pooled ∆Seed-mean diff. Bootstrap mean
+95% CI
+97.5% Bonferroni CI
+B−A
++0.030
++0.027
++0.029
+[−0.018, +0.072]
+[−0.026, +0.079]
+BE5−B
++0.041
++0.038
++0.041
+[+0.008, +0.074]
+[+0.003, +0.078]
+BE5−A
++0.070
++0.065
++0.070
+[+0.026, +0.111]
+–
+Table 8. Sensitivity to outcome, snapshot and linear model. First-snapshot and Ridge
+rows use the primary outcome. Cells give bootstrap means of pooled-ρ contrasts and
+nominal 95% creator-bootstrap intervals; a dash denotes an unevaluated contrast.
+Specification
+B−A
+BE5−B
+BE5−A
+Views/hour, latest
++0.033 [-0.015,+0.078]
++0.040 [+0.007,+0.075] +0.074 [+0.028,+0.115]
+First snapshot
++0.065 [+0.010,+0.117]
++0.033 [-0.001,+0.067]
++0.097 [+0.045,+0.151]
+Ridge, latest
++0.050 [-0.0002,+0.095]
+—
+—
+For the primary outcome, the paired creator-bootstrap intervals show no
+evidence of within-creator or top-decile improvement. The main table’s creator-
+centered values are split means. For comparison, centering the concatenated
+appearances gives 0.1142, 0.1115 and 0.1059 for A/B/E5; macro within-creator
+Spearman is 0.104, 0.102 and 0.105 over 377 eligible creator–split evaluations.
+These summaries use different weighting and centering units, as defined in the
+protocol.
+
+Duration Missingness and Retrospective Reach Ranking
+11
+A second boosting model. To check that the pattern is not specific to CatBoost,
+we fitted one predeclared LightGBM configuration (500 trees, learning rate 0.05,
+at most 31 leaves and depth 6, minimum 20 samples per leaf, seed 0, four threads,
+no tuning or early stopping) on the same splits, target and inputs. LightGBM
+split-mean ρ is 0.344, 0.371 and 0.418 for A/B/E5. Its original pooled B−A con-
+trast is +0.028 [−0.017, +0.071], and E5−B is +0.051 [+0.020, +0.083], match-
+ing CatBoost’s interval pattern. The duration flag-minus-drop contrasts remain
+positive in both implementations.
+Matched text dimension. At 20 text dimensions, PCA-compressed E5 minus TF–
+IDF/SVD has pooled gain +0.0251 [-0.0045, +0.0544]. Full E5 minus compressed
+E5 gives +0.0161, with Bonferroni interval [-0.0019, +0.0341]. Both adjusted
+comparisons remain inconclusive, so the representation gain cannot be attributed
+to semantic alignment independently of dimension.
+5.4
+RQ4: growth between scrapes
+Table 9 replaces cumulative views per hour by growth between scrapes of the
+same post, with duration fields taken from the first scrape. Contrast centres in
+this subsection are bootstrap means with 95% percentile intervals. With at least
+24 hours between scrapes (9,009 posts) pooled ρ is much higher with text than
+without: B−A is +0.192 [+0.144, +0.238], with NDCG@10% +0.103 [+0.058,
++0.148] and P@10% +0.050 [+0.002, +0.097], while creator-centered ρ gives
++0.004 [−0.033, +0.039]. E5 over TF–IDF/SVD gives pooled −0.003 [−0.025,
++0.019], so there is no evidence of an E5 increment on this target. For growth
+to the scrape nearest 48 hours (1,889 posts) the intervals include zero for B−A
+(+0.072 [−0.019, +0.150]) and for BE5−B (+0.021 [−0.056, +0.101]). The text
+increment is resolved in pooled and top-decile metrics in the variable ≥24-hour
+condition, but not within creators, and it remains inconclusive in the near-48-
+hour condition. These conditions differ in support and initial age, so this is not
+an isolated horizon effect; the pattern is consistent with text again carrying
+creator-level information.
+Table 9. Growth targets between scrapes (CatBoost, flag mode with first-scrape du-
+ration, five creator-disjoint splits).
+Window Set Pooled ρ (SD) Centered ρ NDCG@10% P@10%
+≥24 h
+A
+0.273 (0.025)
+0.047
+0.443
+0.180
+≥24 h
+B
+0.460 (0.027)
+0.053
+0.532
+0.234
+≥24 h
+BE5 0.457 (0.015)
+0.044
+0.525
+0.187
+≈48 h
+A
+0.121 (0.056)
+0.069
+0.360
+0.165
+≈48 h
+B
+0.190 (0.046)
+0.053
+0.410
+0.183
+≈48 h
+BE5 0.207 (0.066)
+0.002
+0.422
+0.197
+
+12
+N. Le-Thi-Thu et al.
+5.5
+RQ2b: recording process and caption completeness
+Zero-coded duration is not constant for most creators: 237 of 384 creators have
+both recording states, while 106 have only zeros and 41 have none. Its preva-
+lence spans 16.7–89.4% across latest scrape days (Fig. 2) and 44.3–61.5% across
+post-age quartiles. The two cohorts have similar overall zero shares (Table 1);
+cohort membership alone therefore misses much of this heterogeneity. Scrape
+logs are needed to distinguish creator composition, post type and recording con-
+ditions.
+0
+25
+50
+75
+100
+Zero-coded duration (%)
+06-25
+06-26
+06-27
+06-28
+06-29
+06-30
+07-01
+Latest scrape day (2025)
+82.1%  (n=95)
+66.2%  (n=2,078)
+89.4%  (n=2,321)
+16.7%  (n=390)
+27.8%  (n=1,282)
+25.6%  (n=988)
+25.6%  (n=1,960)
+Fig. 2. Zero-coded duration by latest scrape day, with post counts. Each post con-
+tributes once. Day-level differences mix recording conditions and creator/cohort com-
+position.
+Controls alone reach split-mean ρ = 0.386, close to set B’s 0.388 and above
+set A’s 0.361 on the same splits. This is a joint age/cohort/scrape-time model,
+not an age-only result. Age also appears in the outcome denominator, so this
+comparison directly illustrates the retrospective nature of the task. Table 10
+tests the remaining text increments on a common control background.
+Captions are absent for 8.6% of posts (initial 8.1%, streaming 10.6%). An
+absent caption already yields a zero caption TF–IDF vector, although hashtags
+may remain. Caption absence adds a small increment to controls alone (+0.018
+[+0.005, +0.031]); explicit caption-flag fits leave the change in the text gain
+unresolved. The explicit flag gives the metadata model direct access to caption
+absence.
+
+Duration Missingness and Retrospective Reach Ranking
+13
+Table 10. Post-hoc recording diagnostics. Levels are five-split mean ρ; gains are origi-
+nal pooled contrasts with nominal 95% creator-bootstrap intervals (2,000 draws). Each
+row names its comparator; A/B/E5 retain flag-mode features.
+Inputs
+Mean ρ
+Pooled gain [95% CI]
+(a) Recording indicators on controls
+Controls only
+0.386
+—
+Controls + zero (vs. controls)
+0.469
++0.088 [+0.049, +0.127]
+Controls + caption flag (vs. controls)
+0.400
++0.018 [+0.005, +0.031]
+Controls + both flags (vs. zero arm)
+0.471
++0.003 [-0.005, +0.010]
+(b) Text contrasts with controls or caption flags
+A + controls (vs. controls)
+0.494
++0.115 [+0.078, +0.154]
+B + controls (vs. A + controls)
+0.543
++0.048 [-0.001, +0.102]
+BE5 + controls (vs. B + controls)
+0.572
++0.031 [+0.005, +0.058]
+A + caption flag (vs. A)
+0.361
+-0.001 [-0.006, +0.005]
+B + caption flag vs. A + caption flag
+0.389
++0.031 [-0.013, +0.079]
+B vs. A + caption flag
+0.388
++0.030 [-0.015, +0.078]
+The change in B−A gain with controls is +0.018 [-0.027, +0.066]. The change
+in E5−B gain with controls is -0.009 [-0.041, +0.022]. The change in B−A gain
+with caption flags in both sets is +0.002 [-0.008, +0.010]. The distinct baseline-
+only contrast B−(A+caption flag) is +0.030 [-0.015, +0.078]. These intervals
+are too wide to establish stability or rule out attenuation on the scale of the
+original gains. With creator fixed effects and measured time/cohort controls, the
+descriptive full-corpus partial rank correlations remain -0.139 for zero coding and
+-0.037 for caption absence. These diagnostics characterize observed associations
+without identifying a scraper mechanism.
+6
+Discussion and Limitations
+What the evidence supports. Three findings emerge. First, creator-disjoint scores
+are lower than post-random scores when text is used, and within-creator text per-
+mutation preserves much of the gap. Creator topic, audience and quality remain
+possible explanations. Second, zero coding carries much of the metadata signal
+and retains an increment after measured time/cohort controls. The recording
+audit documents variation across creators and scrape dates and explicitly checks
+caption absence. Third, the pooled text increment depends on representation
+and snapshot (Table 8); matched-dimension evidence remains inconclusive. The
+gain-change intervals are too wide to establish stability or rule out attenua-
+tion on the scale of the original text gains. Primary-outcome intervals give no
+evidence of within-creator or top-decile improvement, whereas variable-window
+growth shows pooled and retrieval gains for B over A. LightGBM gives a sim-
+ilar primary pattern. These are complementary diagnostics on one corpus, not
+independent replications.
+Construct and measurement limits. The outcome is a views-dominated average
+rate at unequal post ages, without retention, exposure counts or a common
+forecast horizon. Age is almost perfectly confounded with publication time and
+also enters the target denominator. Growth targets reduce, but retain, unequal
+
+14
+N. Le-Thi-Thu et al.
+initial-age dependence; streaming counts are rounded display strings. The associ-
+ations support no causal content-effect or early-virality claim. The cause of zero
+duration remains unknown. Only 1,074 zeros have a positive value at another
+scrape, and later-scrape repair is unavailable as a publication-time input. E5’s
+exact revision was not retained, and its suitability for Vietnamese social-media
+captions was not validated here.
+Statistical limits. The five splits reuse creators. Creator-bootstrap intervals quan-
+tify variation over represented creators, conditional on the saved fits; they do not
+include model-refitting uncertainty. Adjustment applies only to the two declared
+primary contrasts. Recording-process checks and gain-change intervals are post
+hoc and nominal. Creator fixed-effect residual correlations are descriptive full-
+corpus summaries. The study covers two boosting implementations and a linear
+reference, with no test-fold tuning; transportability to other models and cor-
+pora remains open. The text permutation used three seeds rather than the five
+originally specified. A creator-grouped ranking loss or residualized target is a
+follow-up, not an evaluated method here.
+Ethics and reproducibility. We reuse public ViTIED CSVs [3], without additional
+media collection or contact with creators. The source authors describe research
+collection of public posts; their CSV release does not authorize redistribution of
+raw videos. The supplementary archive submitted with this manuscript contains
+code, saved predictions, generated tables and verification instructions. Public
+CSVs remain at the source repository. Full refitting additionally needs the cached
+E5 embeddings and recorded software environment; the missing model revision
+limits exact reconstruction.
+7
+Conclusion
+This ViTIED audit shows that evaluation unit and recording state materially
+change retrospective reach-ranking scores. Zero coding carries much of the ap-
+parent metadata signal; its prevalence varies across creators and scrape days, and
+its increment persists after measured time/cohort controls. The gain-change in-
+tervals remain too wide to establish stability or rule out attenuation on the scale
+of the original text gains. Dense text has a modest primary pooled advantage, but
+dimensionality and snapshot checks limit its interpretation, and within-creator
+and top-decile gains remain unresolved. Short-video benchmarks should report
+recording-state and caption-completeness checks alongside the evaluation unit
+and outcome horizon. The effect sizes remain specific to this corpus and obser-
+vation process.
+References
+1. G. Szabo and B. A. Huberman, “Predicting the popularity of online content,”
+Communications of the ACM, 53(8), 80–88 (2010).
+
+Duration Missingness and Retrospective Reach Ranking
+15
+2. D.
+Haimovich
+et
+al.,
+“Popularity
+prediction
+for
+social
+media
+over
+arbi-
+trary
+time
+horizons,”
+Proc.
+VLDB
+Endow.,
+15(4),
+841–849
+(2022).
+doi:
+10.14778/3503585.3503593.
+3. M. N. Ho et al., “ViTIED: A Vietnamese TikTok influencer engagement dataset
+and big data-driven predictive framework,” in RIVF, 938–943 (2025). doi:
+10.1109/RIVF68649.2025.11365168.
+4. H.-L. Ung and T.-H. Do, “A two-tiered Vietnamese benchmark dataset for TikTok
+engagement prediction in the cosmetics sector,” in RIVF, 534–539 (2025). doi:
+10.1109/RIVF68649.2025.11365035.
+5. D. Li et al., “Delving deep into engagement prediction of short videos,” in ECCV,
+LNCS 15112, 289–306 (2024). doi: 10.1007/978-3-031-72949-2_17.
+6. S. Wu, M.-A. Rizoiu, and L. Xie, “Beyond views: Measuring and predict-
+ing engagement in online videos,” in ICWSM, 12(1), 434–443 (2018). doi:
+10.1609/icwsm.v12i1.15031.
+7. Y. Shang, C. Gao, N. Li, and Y. Li, “A large-scale dataset with behavior, at-
+tributes, and content of mobile short-video platform,” in Companion Proc. ACM
+Web Conference, 793–796 (2025). doi: 10.1145/3701716.3715296.
+8. D. R. Roberts et al., “Cross-validation strategies for data with temporal, spa-
+tial, hierarchical, or phylogenetic structure,” Ecography, 40(8), 913–929 (2017). doi:
+10.1111/ecog.02881.
+9. S. Kaufman et al., “Leakage in data mining: Formulation, detection, and avoid-
+ance,” ACM TKDD, 6(4), 1–21 (2012).
+10. S. Kapoor and A. Narayanan, “Leakage and the reproducibility crisis in
+machine-learning-based science,”
+Patterns, 4(9), article
+100804 (2023). doi:
+10.1016/j.patter.2023.100804.
+11. L. Prokhorenkova et al., “CatBoost: Unbiased boosting with categorical features,”
+in NeurIPS (2018).
+12. L.
+Wang
+et
+al.,
+“Multilingual
+E5
+text
+embeddings:
+A
+technical
+report,”
+arXiv:2402.05672 (2024). doi: 10.48550/arXiv.2402.05672.
+13. K. Järvelin and J. Kekäläinen, “Cumulated gain-based evaluation of IR tech-
+niques,” ACM TOIS, 20(4), 422–446 (2002).
+14. P. Rockenschaub, Z. Xian, A. Zamanian, M. Piperno, O.-A. Ciora, E. Pachl, and
+N. Ahmidi, “Robust prediction under missingness shifts,” arXiv:2406.16484 (2024).
+doi: 10.48550/arXiv.2406.16484.
+15. Y. Zhu, J. Xie, and Z. Chen, “Predicting the popularity of micro-videos with
+multimodal variational encoder-decoder framework,” arXiv:2003.12724 (2020).
+16. Z. Cheng, J. Li, J. Lang, T. Zhong, and F. Zhou, “In-context prompt-augmented
+micro-video popularity prediction,” in AAAI, 39(11), 11527–11535 (2025). doi:
+10.1609/aaai.v39i11.33254.
+17. M. Viola, L. Brunelli, and G. A. Susto, “Instagram images and videos popularity
+prediction: A deep learning-based approach,” in AIABI 2021, CEUR Workshop
+Proceedings, vol. 3102, paper 2.
+18. A. van den Oord, S. Dieleman, and B. Schrauwen, “Deep content-based music
+recommendation,” in NeurIPS, vol. 26 (2013).
+19. S. Bansal, K. Gowda, M. Z. Ur Rehman, C. S. Raghaw, and N. Kumar, “A hybrid
+filtering for micro-video hashtag recommendation using graph-based deep neural
+network,” Engineering Applications of Artificial Intelligence, 138, 109417 (2024).
+doi: 10.1016/j.engappai.2024.109417.
+20. J. Josse, J. M. Chen, N. Prost, E. Scornet, and G. Varoquaux, “On the consistency
+of supervised learning with missing values,” arXiv:1902.06931v5 (2024).

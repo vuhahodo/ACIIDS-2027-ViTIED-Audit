@@ -1,0 +1,12 @@
+{
+  "model": "intfloat/multilingual-e5-small",
+  "n_rows": 7046,
+  "n_nonempty": 5588,
+  "n_empty": 1458,
+  "embedding_dim": 384,
+  "pooling": "masked mean, L2 normalized",
+  "prefix": "query: ",
+  "max_length": 512,
+  "text_sha256": "68b5d4cddd83d7850d5b13633cb7f478d1db26686cb3e15918ceda440be8b9fa",
+  "file_sha256": "b84d2ae45c9ae4cc036045537e940d9f92c4bd54e8262d689ef3d15d35da91fc"
+}

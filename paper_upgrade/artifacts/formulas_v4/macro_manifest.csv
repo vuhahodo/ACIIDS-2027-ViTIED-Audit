@@ -1,0 +1,5 @@
+macro,source,selector,column,value,rendered
+vFourRandomP,random_summary.csv,"{""metric"": ""precision"", ""population"": ""primary_five_split_mean""}",expectation,0.1002657415003842,0.1003
+vFourRandomN,random_summary.csv,"{""metric"": ""ndcg"", ""population"": ""primary_five_split_mean""}",expectation,0.5079284972412974,0.5079
+vFourRankBetweenGain,rank_contrasts.csv,"{""contrast"": ""B_E5_minus_B""}",between_component,0.0430240831783151,+0.0430
+vFourRankWithinGain,rank_contrasts.csv,"{""contrast"": ""B_E5_minus_B""}",within_component,-0.0022526125449696,-0.0023

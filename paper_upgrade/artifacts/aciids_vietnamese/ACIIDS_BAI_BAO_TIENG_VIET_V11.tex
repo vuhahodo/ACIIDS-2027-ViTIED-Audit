@@ -1,0 +1,445 @@
+\documentclass[runningheads,a4paper]{llncs}
+\usepackage{amsmath,amssymb,graphicx,booktabs,url,microtype}
+\usepackage{cite}
+\usepackage{float}
+
+\usepackage[a4paper,pass]{geometry}
+\graphicspath{{figures/}{./}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\begin{document}
+
+
+\title{Thiếu dữ liệu thời lượng và đơn vị đánh giá trong xếp hạng mức tiếp cận hồi cứu trên ViTIED}
+
+\author{Nga Le-Thi-Thu \and Ha Do-Phuc-Vu \and Thanh Truong-Cong-Hoang \and Minh Vo-Le-Quang}
+\maketitle
+
+Trường Đại học Công nghệ Thông tin và Truyền thông Việt--Hàn, Đại học Đà Nẵng, Việt Nam.
+
+Email: \texttt{lttnga@vku.udn.vn; hadpv.23ai@vku.udn.vn; thanhtch.22git@vku.udn.vn; minhvlq.26itb@vku.udn.vn}.
+
+ORCID: Nga Le-Thi-Thu: 0000-0003-3709-1076; Ha Do-Phuc-Vu: 0009-0004-8291-3563; Thanh Truong-Cong-Hoang: 0009-0005-4436-3799; Minh Vo-Le-Quang: 0009-0007-5744-6790.
+
+
+
+\section*{Tóm tắt}
+Các bộ đánh giá xếp hạng mức tiếp cận có thể ghi điểm cao nhờ bất thường ghi nhận dữ liệu và khác biệt giữa người sáng tạo, thay vì thông tin giúp sắp thứ tự bài đăng trong cùng một người. Chúng tôi kiểm toán các khả năng đó trên toàn bộ 9{,}114 bài của 384 người sáng tạo trong bộ ViTIED công khai. Nghiên cứu so sánh chia ngẫu nhiên theo bài với chia tách biệt người sáng tạo, bảy cách xử lý thời lượng, và biểu diễn văn bản thưa với biểu diễn đặc tiền huấn luyện; khoảng bất định được lấy mẫu lại theo người sáng tạo. Có ba phát hiện. Thứ nhất, khi dùng văn bản, điểm giảm đáng kể khi tách biệt người sáng tạo; khoảng cách vẫn còn sau hoán vị hàng văn bản trong từng người. Thứ hai, 51.6\% bài có thời lượng ghi bằng 0 và trạng thái này mang phần lớn tín hiệu siêu dữ liệu biểu kiến. Trong một kiểm tra trực tiếp có chọn lọc, bảy MP4 ghi thời lượng 0 đều có độ dài vật lý dương. Thứ ba, văn bản đặc cao hơn văn bản thưa +0.038 Spearman theo trung bình năm lần chia (khoảng tin cậy 95\%, KTC 95\% [+0.006, +0.067]) trên biến đích chính; kiểm tra khớp số chiều để ngỏ cách diễn giải, chưa có bằng chứng cải thiện xếp hạng trong từng người hoặc nhóm 10\% dẫn đầu. Đáng chú ý, mô hình chỉ dùng biến kiểm soát ghi nhận đạt $\rho=0.386$, xấp xỉ mức 0.388 của văn bản B. Đóng góp là quy trình kiểm toán phương pháp luận minh bạch về đơn vị đánh giá, trạng thái ghi nhận và biến đích xếp hạng. Độ lớn kết quả chỉ thuộc bộ dữ liệu này; thiết kế kiểm toán có thể áp dụng cho bộ dữ liệu thu thập tự động khác.
+
+\paragraph*{Từ khóa:} AI đáng tin cậy; đánh giá tách biệt người sáng tạo; kiểm toán phép đo; siêu dữ liệu thiếu; xếp hạng mức tiếp cận TikTok.
+
+\section{Giới thiệu}
+Các nghiên cứu về tương tác với video ngắn thường báo cáo một điểm số cho toàn bộ tập bài đăng. Điểm số đó phụ thuộc vào những người sáng tạo xuất hiện ở mỗi phía của phép đánh giá, vào đại lượng được đo ở đầu ra và vào độ tin cậy của siêu dữ liệu đầu vào. Chia ngẫu nhiên theo video có thể đặt các bài của cùng một người sáng tạo vào cả tập huấn luyện lẫn tập kiểm tra, nên không trực tiếp ước lượng khả năng xếp hạng bài của những người sáng tạo mà mô hình chưa từng gặp. Các số đếm tích lũy được thu thập khi bài đăng có tuổi khác nhau là quan sát hồi cứu, không phải kết quả tại một chân trời dự báo chung. Ngoài ra, một trường siêu dữ liệu có bất thường mã hóa không được nhận biết có thể trông như một tín hiệu dự đoán.
+
+Chúng tôi nghiên cứu ba vấn đề này trên bộ dữ liệu tiếng Việt công khai ViTIED [3], sử dụng toàn bộ 9{,}114 bài đăng của 384 người sáng tạo từ hai tệp đã công bố. Đầu vào chỉ gồm những thuộc tính mô tả bản thân bài đăng được ghi nhận trong các lần thu thập: thời điểm đăng, thời lượng video theo dữ liệu nguồn, nội dung chú thích và hashtag. Giống các trường khác, thời lượng được quan sát tại thời điểm thu thập; chưa xác lập được trường này có sẵn ngay khi đăng bài hay không. Chúng tôi không sử dụng chú giải nội dung video do máy tạo. Phân tích đặt ra bốn câu hỏi chính và một phần mở rộng hậu nghiệm của RQ2:
+\begin{itemize}
+\item \textbf{RQ1:} Điểm xếp hạng thay đổi bao nhiêu khi phép đánh giá tách biệt người sáng tạo thay vì tách theo bài đăng?
+\item \textbf{RQ2:} Trường thời lượng, đặc biệt là chỉ báo thời lượng được ghi bằng 0, mang bao nhiêu tín hiệu của siêu dữ liệu bài đăng?
+\item \textbf{RQ2b (hậu nghiệm):} Các biến kiểm soát đo được về quá trình ghi nhận và tình trạng thiếu chú thích làm thay đổi các tương phản thời lượng và văn bản như thế nào?
+\item \textbf{RQ3:} Khi đánh giá tách biệt người sáng tạo, nội dung chú thích và hashtag có bổ sung thông tin xếp hạng gộp, xếp hạng trong cùng người sáng tạo hoặc truy xuất nhóm 10\% đứng đầu ngoài siêu dữ liệu hay không?
+\item \textbf{RQ4:} Kết luận có thay đổi khi đầu ra là tăng trưởng lượt xem giữa các lần thu thập, thay cho số lượt xem tích lũy trên giờ hay không?
+\end{itemize}
+\paragraph*{Đóng góp.}
+Nghiên cứu có ba đóng góp: (1) kiểm toán đơn vị đánh giá bằng đối chiếu các giao thức và sử dụng phép hoán vị văn bản trong từng người sáng tạo làm kiểm chứng; (2) kiểm toán phép đo thời lượng, tách giá trị được ghi nhận khỏi trạng thái được ghi bằng 0, đồng thời mở rộng bằng các chẩn đoán theo người sáng tạo, thời gian và mức đầy đủ của chú thích; (3) đánh giá xếp hạng theo cách phân biệt liên hệ thống kê gộp, thứ tự bài trong cùng người sáng tạo và truy xuất nhóm 10\% đứng đầu. Đây là các chẩn đoán cho bộ đánh giá trên một bộ dữ liệu. Bài học có thể áp dụng rộng hơn là cần kiểm toán quá trình quan sát và đơn vị đánh giá trước khi diễn giải một mức tăng điểm biểu kiến là đóng góp thực chất của nội dung.
+
+\section{Các nghiên cứu liên quan}
+\paragraph*{Nội dung và mức độ phổ biến.}
+Dự đoán mức độ phổ biến phụ thuộc vào cửa sổ quan sát và biến đích: dự báo từ số đếm ban đầu [1] và ước lượng tại các chân trời tùy ý [2] giải quyết những bài toán khác với xếp hạng tốc độ hồi cứu. Các mô hình video cực ngắn học biểu diễn tiềm ẩn đa phương thức [15] hoặc bổ sung ngữ cảnh được truy xuất vào dự đoán [16]. Dự đoán trên Instagram theo từng hồ sơ cũng phân biệt hiệu quả của bài đăng trong cùng hồ sơ với mức độ phổ biến nói chung [17]. ViTIED cung cấp bộ dữ liệu TikTok tiếng Việt và một khung dự đoán [3]; một bộ đánh giá tiếng Việt khác nghiên cứu số tương tác trên lượt xem trong các cửa sổ thời gian theo người sáng tạo [4]. Khung ViTIED gốc sử dụng thiết lập đánh giá khác với kiểm toán của chúng tôi trên toàn bộ bài đăng đã công bố và với người sáng tạo tách biệt. Do đó, điểm số của công trình gốc cung cấp bối cảnh cho bộ dữ liệu, không phải các mốc so sánh trực tiếp. Nói rộng hơn, khác biệt về tập bài, chú giải, biến đích và cách chia dữ liệu không cho phép so sánh trực tiếp hiệu năng giữa các nghiên cứu này.
+
+\paragraph*{Khởi đầu lạnh và đơn vị đánh giá.}
+Hệ gợi ý dựa trên nội dung sử dụng thuộc tính của đối tượng khi chưa có lịch sử tương tác [18]; bài toán gợi ý hashtag cho video cực ngắn cũng xem xét người dùng khởi đầu lạnh [19]. Bài toán của chúng tôi là xếp hạng các bài đăng của những người sáng tạo được giữ ngoài quá trình huấn luyện. Nghiên cứu không sử dụng lịch sử sở thích người dùng hoặc một biến đích gợi ý cá nhân hóa. Với dữ liệu có các quan sát phụ thuộc, kiểm định chéo cần phù hợp với đơn vị mà mô hình được kỳ vọng khái quát hóa [8]; các nghiên cứu về rò rỉ dữ liệu giải thích vì sao một phép chia thuận lợi có thể trả lời một câu hỏi khác [9, 10]. Vì vậy, chúng tôi so sánh giao thức chia ngẫu nhiên theo bài và chia nhóm theo người sáng tạo, đồng thời đánh giá riêng thứ tự bài trong những người sáng tạo được giữ lại để kiểm tra.
+
+\paragraph*{Phép đo và dữ liệu thiếu.}
+Lượt xem, sự chú ý và tương tác là những khái niệm khác nhau: nghiên cứu thời lượng xem trên YouTube [6], phép đo tỷ lệ xem của SnapUGC [5] và hành vi xem video ngắn ở mức lần hiển thị [7] sử dụng những thông tin không có trong ViTIED. Các phương pháp dự đoán với dữ liệu thiếu có thể khai thác mẫu hình quan sát [20], nhưng tình trạng thiếu có thông tin có thể trở nên thiếu ổn định khi quá trình ghi nhận thay đổi [14]. Đóng góp của chúng tôi là kiểm toán thực nghiệm rủi ro này trên một bộ dữ liệu video ngắn công khai, bao gồm cả tình trạng thiếu chú thích và cách ghi nhận thời lượng.
+
+\section{Dữ liệu và thiết kế nghiên cứu}
+\subsection{Bộ dữ liệu và nguồn gốc}
+ViTIED công bố hai CSV về các bài TikTok công khai được thu thập cho nghiên cứu [3].\footnote{Nguồn công khai: \url{https://github.com/dthn-anna/ViTIED/tree/main/Dataset}.} Hai tệp có 7{,}409 bài thuộc nhóm ban đầu và 1{,}705 bài thuộc nhóm streaming, ID bài không trùng nhau và có 348 người sáng tạo chung. Tệp ban đầu có bốn lần thu thập mỗi bài; tệp streaming có ba lần (một bài chỉ có hai lần). Giữ lần mới nhất của từng bài cho 9{,}114 bài từ 384 người sáng tạo. Các lần thu thập diễn ra từ 23 tháng 6 đến 2 tháng 7 năm 2025. Chỉ báo về tệp dữ liệu (tệp ban đầu và tệp streaming) không được đưa vào các bộ đặc trưng cố định mà chỉ dùng cho các chẩn đoán quá trình ghi nhận. Số đếm streaming thường ở dạng hiển thị làm tròn: 1{,}111 lượt xem mới nhất ở dạng này. Bộ phân tích chung xử lý hậu tố \texttt{K}/\texttt{M}, coi \texttt{Share} là thiếu (258 bài ở lần mới nhất), rồi tạo thời lượng, văn bản và thời gian đăng đồng nhất. Giờ và thứ đăng lấy từ timestamp gốc UTC+07:00; tuổi bài là hiệu của hai thời điểm UTC. Số đếm làm tròn vẫn là giới hạn dữ liệu. Chúng tôi phân tích CSV công khai như dữ liệu thứ cấp; việc công bố CSV không cho phép phân phối lại video gốc.
+
+Trường thời lượng là \texttt{00:00} hoặc \texttt{0} ở 4{,}704 bài (51.6\%). Tất cả 383 bài có URL dạng ảnh đều được ghi 0, nhưng 49.5\% bài có URL video cũng vậy; 1{,}074 bài ghi 0 có thời lượng dương ở một lần thu thập khác. Do đó số 0 là trạng thái ghi nhận chưa rõ nguyên nhân, không phải độ dài đã đo; chúng tôi gọi là \emph{ghi thời lượng bằng 0} và không xem đó là video dài 0 giây. Chỉ mục phương tiện lưu trữ có MP4 cho 4,348 bài trong bộ dữ liệu, gồm 858 bài video có thời lượng mới nhất ghi 0. Một kiểm tra có chọn lọc đo trực tiếp bảy file ghi 0 và bảy file đối chứng có thời lượng dương từ phần đầu MP4; mẫu này không đại diện cho toàn bộ dữ liệu và không tạo tập huấn luyện mới. Bảng~1 nêu quy mô dữ liệu.
+\begin{table}[H]
+\caption{Bảng 1. Quy mô bộ dữ liệu, lấy lần thu thập mới nhất của mỗi bài. Tuổi bài là số giờ từ khi đăng đến lần thu thập đó.}
+\centering\footnotesize
+
+\begin{tabular}{lrrrr}
+\toprule
+Tập con & Bài đăng & Người sáng tạo & Ghi bằng 0 (\%) & Tuổi trung vị (giờ)\\
+\midrule
+Toàn bộ dữ liệu & 9{,}114 & 384 & 51.6 & 590.0\\
+Ban đầu (tệp training) & 7{,}409 & 372 & 51.4 & 543\\
+Streaming (tệp streaming) & 1{,}705 & 360 & 52.6 & 877\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Định nghĩa biến đích}
+Biến đích chính là một đại lượng đại diện cho tốc độ hồi cứu, sử dụng các trọng số quy ước cố định:
+\begin{equation}
+y_i=\log\!\left(1+\frac{\min(W_i,q_{.99}^{\mathrm{train}})}{\max(T_i,1\,\mathrm{h})}\right),\quad
+W_i=V_i+3L_i+5C_i+7S_i+4F_i,
+
+\qquad (1)
+\end{equation}
+trong đó $V,L,C,S,F$ lần lượt là lượt xem, lượt thích, bình luận, chia sẻ và lưu quan sát được; $T_i$ là thời gian từ khi đăng đến lần thu thập của bản ghi đó; ngưỡng chặn là phân vị 99\% của tập huấn luyện vòng ngoài; số chia sẻ bị thiếu được điền bằng trung vị của tập huấn luyện. Các trọng số quy ước được giữ cố định xuyên suốt và không được học từ người xem. Lượt xem chi phối $W$; trên toàn bộ tập dữ liệu, khi ngưỡng chặn được tính từ tất cả bài chỉ cho kiểm tra mô tả này, tương quan thứ hạng giữa $y$ và lượt xem trên giờ không chặn là 0.9988. Vì vậy, chúng tôi diễn giải $y$ là \emph{đại lượng đại diện cho tốc độ trung bình hồi cứu do lượt xem chi phối}, không phải khả năng giữ chân hoặc mức hài lòng của người xem. Tuổi bài trung vị là 590.0 giờ, khoảng từ 30.8 đến 22{,}403.6 giờ; thời điểm đăng và tuổi bài có tương quan nghịch biến gần như tuyệt đối (Spearman $\rho=-0.993$), gây ra hiện tượng đa cộng tuyến (multicollinearity) chặt chẽ giữa hai biến này. Biến đích phụ $y^{(2)}=\log(1+V_i/\max(T_i,1\,\mathrm{h}))$ không áp dụng ngưỡng chặn. Đối với tăng trưởng (RQ4), chúng tôi dùng hai biến đích giữa các lần thu thập: $\log[1+\min\{(V_{\mathrm{last}}-V_{\mathrm{first}})/\Delta t,q\}]$ trên những bài có ít nhất 24 giờ giữa hai lần thu thập (9{,}009 bài), và cùng đại lượng đó tính đến lần thu thập gần 48 giờ nhất sau lần đầu (1{,}889 bài, cửa sổ 42--54 giờ). Với các biến đích này, trường thời lượng lấy từ lần thu thập đầu tiên, nên không đưa thông tin từ các lần thu thập sau vào đầu vào. Tăng trưởng được đo khi tuổi bài ban đầu không đồng nhất; đây không phải dự báo.
+
+\subsection{Các nhóm đặc trưng đầu vào}
+Chúng tôi so sánh ba bộ đặc trưng đầu vào cố định (Bảng~2). Bộ đặc trưng A gồm sáu biến siêu dữ liệu về thời điểm đăng và thời lượng được ghi nhận: thời lượng theo giây, giờ đăng, sin và cos của giờ đăng, thứ trong tuần và chỉ báo cuối tuần. Trong chế độ gắn cờ chính, chỉ báo thiếu thời lượng được bổ sung làm một cột đầu vào, nên số cột mô hình sử dụng lần lượt là 7, 27 và 391 cho A, B và B$_{\mathrm{E5}}$. Bộ đặc trưng B bổ sung văn bản: chú thích và hashtag được vector hóa riêng bằng TF--IDF với từ vựng 500 phần tử, tần suất tài liệu tối thiểu bằng ba, rồi mỗi phần được giảm xuống mười chiều SVD. Bộ vector hóa và SVD chỉ được khớp trên tập huấn luyện vòng ngoài. Nhóm B$_{\mathrm{E5}}$ thay 20 cột SVD bằng biểu diễn nhúng E5-small đa ngôn ngữ 384 chiều đã cố định [12] của văn bản chú thích ghép với hashtag; cấu hình dùng tiền tố \texttt{query:}, phép gộp trung bình có mặt nạ, chuẩn hóa L2 và không tinh chỉnh. E5 được tính lại cho toàn bộ bài đăng; cấu hình cùng mã băm của văn bản và biểu diễn nhúng được lưu, nhưng không lưu chính xác phiên bản sửa đổi của mô hình. Mọi nhóm đều loại các số đếm tại thời điểm thu thập, gồm người theo dõi, tổng tài khoản, số lần dùng nhạc, số đếm tương tác, và tuổi bài. Vì E5 là biểu diễn tiền huấn luyện, nó được xem như một kiểm tra độ nhạy theo biểu diễn văn bản, không phải một phép đo nội dung đã được thẩm định.
+\begin{table}[H]
+\caption{Bảng 2. Các bộ đặc trưng đầu vào cố định. Mọi bộ đặc trưng đều loại các số đếm tại thời điểm thu thập và tuổi bài. Số trong ngoặc là số cột ở chế độ gắn cờ, có thêm chỉ báo thiếu thời lượng.}
+\centering\footnotesize
+
+\begin{tabular}{llr}
+\toprule
+Nhóm & Thông tin & Đặc trưng\\
+\midrule
+A & Thời điểm đăng và thời lượng được ghi & 6 (7)\\
+B & A + TF--IDF/SVD của chú thích và hashtag (10+10) & 26 (27)\\
+B$_{\mathrm{E5}}$ & A + nhúng E5-small cố định của chú thích và hashtag & 390 (391)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph*{Xử lý thời lượng.}
+Chúng tôi xem xét bảy cách xử lý thời lượng (được đánh giá ở Bảng~4): \emph{Raw} giữ nguyên thời lượng được ghi nhận. \emph{Flag}, thiết lập chính, thay giá trị được ghi bằng 0 thành thiếu và thêm một chỉ báo; CatBoost xử lý dữ liệu thiếu trực tiếp, còn Ridge điền trung vị của tập huấn luyện. \emph{Drop} bỏ cả hai cột. \emph{Repair} điền số 0 bằng thời lượng dương từ một lần thu thập khác, nếu có, và gắn cờ cho những số 0 còn lại. Cách này sử dụng thông tin xuất hiện muộn hơn, nên chỉ là kiểm tra độ nhạy. \emph{Photo} thêm chỉ báo URL bài ảnh vào thiết lập thời lượng gốc. Hai nhánh còn lại giữ cờ số 0 ban đầu trong khi bỏ hoặc sửa giá trị thời lượng. Hình~1b thể hiện sáu nhánh, không gồm nhánh ảnh.
+
+\subsection{Phương sai theo người sáng tạo và sự tập trung của nhóm 10\% đứng đầu}
+Phân rã tác động ngẫu nhiên một chiều của $y$ cho $\text{ICC}=0.756$, cho thấy phần lớn phương sai trong mô hình nằm giữa những người sáng tạo. Các bài thuộc nhóm 10\% đứng đầu tập trung không đều: Gini $=0.781$, 49.7\% người sáng tạo không có bài nào trong nhóm này, và 28 người sáng tạo đóng góp một nửa số bài thuộc nhóm đầu. Đây là các thống kê mô tả của biến đích hồi cứu, không xác định tác động nhân quả của người sáng tạo. Chúng là cơ sở để báo cáo riêng xếp hạng gộp, xếp hạng trong cùng người sáng tạo và truy xuất nhóm 10\% đứng đầu.
+
+\section{Giao thức thực nghiệm}
+\paragraph*{Chia dữ liệu.}
+Năm seed \texttt{GroupShuffleSplit} (42, 123, 456, 789, 1010) chia 384 người sáng tạo thành 307 người cho huấn luyện và 77 người cho kiểm tra, không có người sáng tạo trùng nhau trong từng lần chia. Người sáng tạo kiểm tra có thể xuất hiện lại qua các seed, nên năm điểm số không phải năm mẫu độc lập. Điền dữ liệu thiếu, tính ngưỡng chặn biến đích, khớp bộ vector hóa văn bản và toàn bộ quá trình huấn luyện chỉ dùng tập huấn luyện vòng ngoài. Một kiểm toán giao thức riêng so sánh \texttt{KFold}(5) theo bài với \texttt{GroupKFold}(5) theo người sáng tạo. Trung bình của giao thức chia nhóm này là 0.375 cho B, trong khi trung bình của bộ đánh giá chính với các lần chia ngẫu nhiên theo nhóm lặp lại là 0.388; khoảng cách chỉ được tính trong phép đối chiếu cùng dùng năm nếp. Người sáng tạo kiểm tra không có bài trong tập huấn luyện, và các tổng tài khoản đã bị loại, nên không thể lập mô hình tham chiếu dựa trên lịch sử người sáng tạo mà không rò rỉ nhãn kiểm tra. Các mốc ngẫu nhiên bên dưới và mô hình chỉ dùng chỉ báo ở Bảng~5 đóng vai trò tham chiếu đơn giản.
+\paragraph*{Mô hình.}
+CatBoost [11] dùng 500 vòng lặp, tốc độ học 0.05, độ sâu 6, hàm mất mát RMSE và seed 0. Mô hình hồi quy Ridge chuẩn hóa [21] đóng vai trò tham chiếu tuyến tính cho các bộ đặc trưng A và B; hệ số phạt được chọn từ 20 giá trị cách đều trên thang log bằng kiểm định chéo năm nếp chia nhóm theo người sáng tạo. Siêu tham số được cố định mà không tinh chỉnh trên nếp kiểm tra. Triển khai CPU dùng Python 3.10, CatBoost 1.2 và scikit-learn 1.7; trích xuất E5 dùng PyTorch và Transformers. Phiên bản cài đặt chính xác được ghi trong tài liệu tái lập. Một triển khai A/B độc lập tái tạo trung bình qua các lần chia với sai khác khoảng 0.005 về $\rho$; sai khác triển khai này khác với độ bất định do lấy mẫu.
+\paragraph*{Chỉ số đánh giá và suy luận.}
+Tương phản điểm chính là trung bình các hiệu Spearman $\rho$ trên dữ liệu kiểm tra của năm lần chia tách biệt người sáng tạo. Chúng tôi cũng báo cáo Spearman sau khi trừ trung bình biến đích và dự đoán trong từng người sáng tạo kiểm tra có ít nhất hai bài và giá trị không hằng, cùng chỉ số truy xuất nhóm 10\% đầu. Gọi $\mathcal A_s$ là tập các lần xuất hiện kiểm tra $(s,i)$ ở seed $s$, và $\mathcal A=\biguplus_s\mathcal A_s$. Nhãn giữ ngưỡng chặn theo tập huấn luyện của từng lần chia. Với thiết lập $m$, $R_m(D)$ là Spearman trên $D$, dùng hạng trung bình khi bằng nhau. Với phương án $c$ và tham chiếu $b$:
+\begin{equation}
+\widehat\Delta_{\mathrm{pool}}=R_c(\mathcal A)-R_b(\mathcal A),\qquad
+\widehat\Delta_{\mathrm{seed}}=\frac1S\sum_{s=1}^S[R_c(\mathcal A_s)-R_b(\mathcal A_s)].
+
+\qquad (2)
+\end{equation}
+Ba cách tổng hợp xếp hạng trong người sáng tạo là khác nhau. Bảng chính lấy trung bình Spearman đã trừ trung bình theo người sáng tạo qua năm lần chia; biến đích gốc và dự đoán được trừ trung bình riêng trong từng người sáng tạo của mỗi lần chia. Điểm trên các lần xuất hiện đã nối lại thì chỉ thực hiện phép trừ trung bình một lần sau khi ghép toàn bộ dữ liệu kiểm tra. Spearman vĩ mô lấy trung bình tương quan riêng của những người sáng tạo có ít nhất mười bài kiểm tra, gán trọng số bằng nhau cho mỗi người đủ điều kiện. Chúng tôi dùng cách thứ nhất làm mức xếp hạng trong người sáng tạo chính; hai cách sau là chẩn đoán mô tả và không nhất thiết trùng nhau.
+
+Tương phản trung bình năm lần chia $\widehat\Delta_{\mathrm{seed}}$ là đại lượng kiểm toán chính; $\widehat\Delta_{\mathrm{pool}}$ trên 9{,}096 lần xuất hiện của 6{,}218 bài từ 264 người là chẩn đoán riêng. Việc chuyển sang ưu tiên trung bình các lần chia được quyết định sau khi kiểm toán phân tích gộp ban đầu (do thang đo dự đoán giữa các nếp chia không đồng nhất), do đó các khoảng tin cậy mang tính chất khám phá/thăm dò và không được đăng ký trước. Phép gộp đo thứ tự qua các lần xuất hiện, còn trung bình lần chia tổng hợp các mô hình được huấn luyện riêng. Thang dự đoán và ngưỡng chặn biến đích khác nhau giữa các lần chia có thể ảnh hưởng thứ tự gộp. Các lần xuất hiện không độc lập. Mỗi trong 2,000 lần bootstrap ghép cặp lấy mẫu lại người sáng tạo từ hợp của các tập kiểm tra và dùng cùng số lần lặp của họ qua mọi seed. Chúng tôi tính hiệu ghép cặp trong từng lần chia rồi lấy trung bình năm hiệu ở mỗi mẫu bootstrap. Khoảng phân vị danh nghĩa 95\% dùng phân vị 2.5 và 97.5. Khoảng Bonferroni 97.5\% dùng phân vị 1.25 và 98.75 cho hai tương phản chính B$-$A và B$_{\mathrm{E5}}-$B (CatBoost, biến đích chính, chế độ gắn cờ). Các khoảng khác từ kết quả đã lưu trước đây được tính cho tương phản gộp và được ghi rõ. Suy luận mang tính khám phá, có điều kiện trên mô hình đã huấn luyện và các lần chia được tái sử dụng.
+
+\paragraph*{Chẩn đoán quá trình ghi nhận (hậu nghiệm).}
+Chúng tôi tổng hợp tình trạng thời lượng được ghi bằng 0 và thiếu chú thích theo người sáng tạo, tập dữ liệu, ngày thu thập mới nhất và tứ phân vị tuổi bài. Thiếu chú thích được định nghĩa là trường chú thích nguồn bị thiếu hoặc chỉ có khoảng trắng trong bảng đánh giá. Các mô hình CatBoost bổ sung dùng cùng năm lần chia tách biệt người sáng tạo và cùng quy trình xây dựng biến đích theo tập huấn luyện. Các đầu vào kiểm soát gồm log tuổi bài, nhãn tập dữ liệu, ngày và giờ thu thập, giờ đăng và thứ đăng; chúng tôi bổ sung riêng lẻ rồi đồng thời chỉ báo thời lượng và chỉ báo thiếu chú thích. Cả bốn nhánh dùng cấu hình CatBoost chính đã cố định. Mọi tương phản quá trình ghi nhận nhận khoảng bootstrap theo người sáng tạo 95\% danh nghĩa và nằm ngoài hai tương phản chính; các chẩn đoán này không tạo thành một họ xác nhận thứ hai. Để kiểm tra phần tăng thêm của văn bản sau các kiểm soát này, chúng tôi bổ sung log tuổi bài, nhãn tập dữ liệu, ngày và giờ thu thập vào từng nhóm A/B/E5 gốc ở chế độ gắn cờ, giữ các đặc trưng thời điểm đăng của nhóm đó. Riêng một phân tích khác thêm chỉ báo thiếu chú thích tường minh vào từng nhóm gốc mà không thêm các biến kiểm soát. Chúng tôi so sánh B$-$A và E5$-$B trong từng thiết lập tương ứng, đồng thời bootstrap mức thay đổi của mỗi lợi ích so với thiết lập đã cố định bằng cùng các người sáng tạo được lấy mẫu lại. Kiểm tra bất đối xứng B$-$(A+cờ chú thích) xét xem việc cung cấp tường minh tình trạng thiếu chú thích cho tham chiếu siêu dữ liệu có làm giảm phần tăng thêm biểu kiến của văn bản hay không. Một kiểm tra mô tả riêng trên toàn bộ dữ liệu lấy phần dư của hạng trung bình biến đích và chỉ báo sau khi hồi quy theo tác động cố định người sáng tạo, nhãn tập dữ liệu, ngày thu thập và spline bậc ba của log tuổi bài với năm nút; hệ số tương quan của phần dư phản ánh mức độ liên hệ tuyến tính giữa các biến sau khi đã loại trừ các nguồn biến thiên nói trên. Các biến kiểm soát tại thời điểm thu thập phục vụ chẩn đoán quá trình ghi nhận, không xác lập đầu vào có sẵn khi đăng bài.
+
+\paragraph*{Truy xuất và mốc ngẫu nhiên.}
+Với $n$ lần xuất hiện kiểm tra, $k=\max(1,\lceil0.1n\rceil)$. Precision là số phần tử giao nhau giữa hai tập top-$k$ thực tế và dự đoán, chia cho $k$. NDCG dùng lợi ích tuyến tính đã trừ giá trị nhỏ nhất $g_i=y_i-\min y$, trọng số chiết khấu logarit $w_r=1/\log_2(r+1)$ và tổng lợi ích chiết khấu lý tưởng $Z$ [13]. Chỉ số này lấy trung bình khi điểm dự đoán bằng nhau và bằng 0 nếu $Z=0$; precision xử lý các trường hợp bằng nhau ở ranh giới theo phần tử do argsort của NumPy chọn. Dưới thứ tự ngẫu nhiên đều, precision kỳ vọng là $k/n$ và NDCG kỳ vọng là $\bar g\sum_{r=1}^k w_r/Z$. Các kỳ vọng tham chiếu này đã được kiểm tra bằng các phép hoán vị có seed.
+
+\section{Kết quả}
+\subsection{RQ1: Ảnh hưởng của đơn vị đánh giá}
+Khi cả hai giao thức đều dùng năm nếp, điểm CatBoost trên biến đích chính của cách chia ngẫu nhiên theo bài và cách chia nhóm theo người sáng tạo khác nhau ít khi chỉ dùng siêu dữ liệu: A đạt 0.355 so với 0.346, chênh lệch +0.01. Khác biệt lớn khi dùng TF--IDF/SVD: B đạt 0.572 so với 0.375, chênh lệch +0.20; và ở mức trung gian khi dùng E5: B$_{\mathrm{E5}}$ đạt 0.496 so với 0.413, chênh lệch +0.08. Xem Bảng~3 và Hình~1a. Các bài kiểm tra của hai giao thức không giống nhau, nên khoảng cách là so sánh mô tả giữa giao thức, không phải ước lượng mức rò rỉ dữ liệu.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{fig_v9_main.png}
+\caption{Hình 1. (a) Spearman $\rho$ của CatBoost theo giao thức năm nếp chia nhóm theo người sáng tạo và chia ngẫu nhiên theo bài; tập bài kiểm tra khác nhau nên khoảng cách mang tính mô tả. (b) Spearman $\rho$ kiểm tra trung bình qua năm lần chia tách biệt người sáng tạo của ba nhóm đầu vào theo sáu cách xử lý thời lượng, trong bảy cách ở Bảng~4, không gồm giá trị gốc kèm cờ URL bài ảnh. Các ký hiệu được dịch nhẹ theo chiều dọc để dễ nhìn; giữ chỉ báo số 0 khôi phục phần lớn giá trị bị mất.}
+
+\end{figure}
+
+Để xét khoảng cách phản ánh nội dung văn bản của từng bài hay phong cách văn bản ở mức người sáng tạo, chúng tôi hoán vị nguyên hàng đặc trưng văn bản giữa các bài của cùng một người, thực hiện riêng trong tập huấn luyện và tập kiểm tra với ba seed hoán vị. Cách này giữ phân phối văn bản của mỗi người nhưng phá vỡ sự tương ứng với từng bài. Spearman $\rho$ khi chia ngẫu nhiên theo bài chỉ giảm xuống 0.561 đối với B và 0.484 đối với B$_{\mathrm{E5}}$, nên khoảng cách vẫn còn, lần lượt +0.187 và +0.083; điểm chia nhóm theo người sáng tạo thay đổi nhiều nhất 0.012. Mẫu hình phù hợp với khả năng đặc trưng văn bản chủ yếu đóng vai trò dấu hiệu ở mức người sáng tạo, nhưng không chứng minh cơ chế đó: chủ đề, khán giả hoặc chất lượng ở mức người sáng tạo cũng có thể tạo ra cùng kết quả.
+\begin{table}[H]
+\caption{Bảng 3. Spearman $\rho$ của CatBoost với chia ngẫu nhiên theo bài và chia nhóm theo người sáng tạo, cùng năm nếp, biến đích chính, chế độ gắn cờ; các tập kiểm tra khác nhau.}
+\centering\footnotesize
+\begin{tabular}{lccc}
+\toprule
+Nhóm & $\rho$ ngẫu nhiên theo bài (SD) & $\rho$ nhóm người sáng tạo (SD) & Chênh lệch\\
+\midrule
+A & 0.355 (0.007) & 0.346 (0.051) & +0.01\\
+B & 0.572 (0.011) & 0.375 (0.046) & +0.20\\
+B$_{\mathrm{E5}}$ & 0.496 (0.014) & 0.413 (0.056) & +0.08\\
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+
+\subsection{RQ2: Thời lượng và chỉ báo thời lượng được ghi bằng 0}
+Cách xử lý thời lượng tạo ra thay đổi điểm lớn hơn tương phản giữa các biểu diễn văn bản trong những thiết lập mô hình này (Bảng~4). Chênh lệch giữa gắn cờ và loại bỏ có trung bình bootstrap 0.281 [0.213, 0.347] cho A, 0.166 [0.116, 0.216] cho B và 0.109 [0.067, 0.151] cho B$_{\mathrm{E5}}$, kèm khoảng phân vị 95\%. Các số tổng hợp thời lượng này là trung bình bootstrap, không phải ước lượng gộp ban đầu. Các nhánh chỉ dùng chỉ báo và giữ cờ giúp phân biệt trạng thái ghi nhận với giá trị được ghi. Đây là phân tích loại bỏ đặc trưng phụ thuộc mô hình, không phải quy kết nhân quả. Bảng~5 có các tham chiếu chỉ dùng chỉ báo và chỉ dùng thời gian. Thêm thời gian vào chỉ báo cho hiệu trung bình qua lần chia $-$0.000, nhưng trung bình bootstrap là +0.083 [+0.049, +0.116], nên chưa thể khẳng định có thêm tín hiệu thời gian. Mô hình chỉ dùng chỉ báo có hai mức dự đoán trong từng lần chia. Các mức được khớp này khác nhau giữa các lần chia, nên việc nối dữ liệu thay đổi thứ tự xuyên lần chia và cấu trúc các giá trị bằng nhau trước khi lấy mẫu lại người sáng tạo. Vì vậy, tương phản gộp khác với trung bình các tương phản trong từng lần chia; chưa tách riêng được các giá trị bằng nhau là nguyên nhân của sai khác.
+
+\begin{table}[H]
+\caption{Bảng 4. Spearman $\rho$ kiểm tra trung bình qua năm lần chia tách biệt người sáng tạo, với CatBoost và biến đích chính, theo bảy cách xử lý thời lượng. Hiệu giữa các dòng là hiệu trung bình qua lần chia; phần văn bản báo cáo trung bình bootstrap ghép cặp theo người sáng tạo cùng khoảng 95\%, có sai khác nhỏ.}
+\centering\footnotesize
+\begin{tabular}{lccc}
+\toprule
+Xử lý thời lượng & A & B & B$_{\mathrm{E5}}$\\
+\midrule
+Gốc & 0.362 & 0.391 & 0.431\\
+Gắn cờ (chính) & 0.361 & 0.388 & 0.426\\
+Bỏ giá trị và cờ & 0.087 & 0.223 & 0.321\\
+Sửa, gắn cờ số 0 còn lại & 0.329 & 0.354 & 0.400\\
+Gốc + cờ URL bài ảnh & 0.359 & 0.387 & 0.430\\
+Bỏ giá trị, giữ cờ & 0.316 & 0.365 & 0.414\\
+Sửa giá trị, giữ cờ ban đầu & 0.370 & 0.399 & 0.431\\
+\bottomrule
+\end{tabular}
+
+\end{table}
+\begin{table}[H]
+\caption{Bảng 5. Chỉ báo thời lượng bằng 0 và đặc trưng thời gian, CatBoost, biến đích chính, trung bình qua năm lần chia.}
+\centering\footnotesize
+
+\begin{tabular}{lccccc}
+\toprule
+Đầu vào & \# & $\rho$ gộp (SD) & $\rho$ đã trừ TB (trung bình) theo người & NDCG@10\% & P@10\%\\
+\midrule
+Chỉ báo thời lượng bằng 0 & 1 & 0.316 (0.104) & 0.129 & 0.596 & 0.150\\
+Chỉ đặc trưng thời gian & 5 & 0.087 (0.027) & 0.024 & 0.537 & 0.116\\
+Chỉ báo + đặc trưng thời gian & 6 & 0.316 (0.086) & 0.092 & 0.604 & 0.191\\
+Bộ đặc trưng A (chế độ gắn cờ) & 7 & 0.361 (0.070) & 0.114 & 0.696 & 0.224\\
+\bottomrule
+\end{tabular}
+
+\end{table}
+Sửa số 0 từ một lần thu thập khác và bỏ chỉ báo của các bài đã sửa cho kết quả kém hơn cách gắn cờ: nhóm A đạt 0.329 so với 0.361. Điền cùng các giá trị đó nhưng giữ chỉ báo ban đầu, ở dòng cuối Bảng~4, khôi phục hoặc nhỉnh hơn điểm của cách gắn cờ. Điều này gợi ý mức giảm khi sửa có thể do loại trạng thái ghi nhận thay vì do giá trị đã sửa, dù các nhánh này không kiểm tra sâu hơn được. Thêm chỉ báo URL bài ảnh, đọc từ URL của bài, vào thiết lập gốc không đem lại cải thiện; tương phản ảnh trừ gốc là $-$0.002 [$-$0.006, +0.001] cho A, $-$0.004 [$-$0.010, +0.002] cho B và $-$0.001 [$-$0.008, +0.005] cho B$_{\mathrm{E5}}$. Những kết quả này cho thấy phần lớn giá trị dự đoán biểu kiến của trường thời lượng đến từ việc nó được ghi bằng 0 hay không. Chúng không giải thích nguyên nhân: trạng thái số 0 có thể phản ánh loại bài, điều kiện thu thập hoặc hành vi nền tảng, và bộ dữ liệu không tách được những khả năng này.
+
+Kiểm tra trực tiếp các MP4 lưu trữ được chọn cho thấy cả bảy bài video ghi thời lượng 0 dài 15.883--69.567 giây; bảy file đối chứng ghi thời lượng dương lệch không quá 0.938 giây so với số giây nguyên trong CSV. Điều này xác nhận một số bản ghi 0 không phải video dài 0 giây thật. Chỉ mục có 858 bài video ghi 0 tải thành công, tương đương 18.2\% toàn bộ bài ghi 0, nhưng chỉ 14 file đã đo; vì vậy chưa xác định được tỷ lệ toàn bộ hay hiệu năng mô hình khi thay thời lượng bằng media.
+
+\subsection{RQ3: Văn bản, xếp hạng trong người sáng tạo và nhóm 10\% đứng đầu}
+Bảng~6 nêu điểm đánh giá ở chế độ gắn cờ. Bảng~7 dùng đại lượng trung bình năm lần chia cho hai tương phản chính và chỉ hiển thị điểm gộp như chẩn đoán. B$-$A là +0.027 (KTC 95\% [$-$0.019, +0.073], KTC hiệu chỉnh [$-$0.024, +0.080]); cả hai khoảng đều chứa 0. B$_{\mathrm{E5}}-$B là +0.038 (KTC 95\% [+0.006, +0.067], KTC hiệu chỉnh [+0.002, +0.072]); cả hai loại trừ 0. Các kiểm tra phụ theo tương phản gộp cho E5$-$B +0.040 [+0.007, +0.075] trên lượt xem/giờ, B$-$A +0.065 [+0.010, +0.117] và E5$-$B +0.033 [$-$0.001, +0.067] ở lần thu thập đầu, cùng Ridge B$-$A +0.050 [$-$0.000, +0.095] ở lần mới nhất. Đây là các khoảng danh nghĩa với đại lượng đích khác.
+\begin{table}[H]
+\caption{Bảng 6. Bộ đánh giá tách biệt người sáng tạo, biến đích chính, chế độ gắn cờ, lần thu thập mới nhất; trung bình qua năm lần chia, kèm độ lệch chuẩn của Spearman $\rho$ gộp giữa các lần chia. Dòng ngẫu nhiên là điểm truy xuất kỳ vọng.}
+\centering\footnotesize
+\begin{tabular}{llcccc}
+\toprule
+Mô hình & Nhóm & $\rho$ gộp (SD) & $\rho$ đã trừ TB (trung bình) theo người & NDCG@10\% & P@10\%\\
+\midrule
+CatBoost & A & 0.361 (0.070) & 0.114 & 0.696 & 0.224\\
+CatBoost & B & 0.388 (0.064) & 0.114 & 0.680 & 0.265\\
+CatBoost & B$_{\mathrm{E5}}$ & 0.426 (0.089) & 0.106 & 0.697 & 0.276\\
+Ridge & A & 0.353 (0.072) & 0.104 & 0.686 & 0.211\\
+Ridge & B & 0.397 (0.077) & 0.088 & 0.696 & 0.259\\
+\midrule
+Thứ tự ngẫu nhiên & -- & -- & -- & 0.508 & 0.100\\
+\bottomrule
+\end{tabular}
+
+\par\smallskip Kỳ vọng thứ tự ngẫu nhiên trung bình là $P@10\%=0.1003$ và $NDCG@10\%=0.5079$ trên năm tập kiểm tra chính; xem mốc thứ tự ngẫu nhiên ở mục Giao thức thực nghiệm (Mục 4).
+\end{table}
+\begin{table}[H]
+\caption{Bảng 7. Hai tương phản chính của CatBoost trên biến đích chính ở lần thu thập mới nhất. Các khoảng được lấy mẫu lại theo người sáng tạo và tính lại trung bình hiệu của năm lần chia; cột chẩn đoán gộp là ước lượng điểm trên các lần xuất hiện nối lại. Khoảng Bonferroni áp dụng cho họ gồm hai tương phản này.}
+\centering\scriptsize
+
+\begin{tabular}{lccccc}
+\toprule
+Tương phản & $\Delta$ trung bình năm lần chia & Trung bình bootstrap & KTC 95\% & KTC Bonferroni 97.5\% & $\Delta$ chẩn đoán gộp\\
+\midrule
+B$-$A & +0.027 & +0.027 & [$-$0.019, +0.073] & [$-$0.024, +0.080] & +0.030 \\
+B$_{\mathrm{E5}}-$B & +0.038 & +0.037 & [+0.006, +0.067] & [+0.002, +0.072] & +0.041 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+Đối với biến đích chính, các khoảng bootstrap ghép cặp theo người sáng tạo chưa cho thấy bằng chứng cải thiện xếp hạng trong người sáng tạo hoặc truy xuất nhóm 10\% đứng đầu. Các giá trị đã trừ trung bình theo người sáng tạo trong bảng chính là trung bình qua các lần chia. Để đối chiếu, trừ trung bình sau khi nối các lần xuất hiện cho 0.1142, 0.1115 và 0.1059 đối với A/B/E5; Spearman vĩ mô trong người sáng tạo là 0.104, 0.102 và 0.105 trên 377 cặp người sáng tạo--lần chia đủ điều kiện. Trên 236 cặp người sáng tạo--lần chia có cả dự đoán chỉ báo số 0 và E5 biến thiên (5,573 lần xuất hiện), hiệu Spearman đã trừ trung bình E5 trừ chỉ báo là $-$0.024 (KTC 95\% [$-$0.056, +0.008]); khoảng chứa 0. Các tổng hợp này khác nhau về trọng số và đơn vị trừ trung bình, như định nghĩa trong giao thức.
+
+\paragraph*{Mô hình boosting thứ hai.}
+Để kiểm tra mẫu hình có phụ thuộc riêng vào CatBoost hay không, chúng tôi huấn luyện một cấu hình LightGBM đã xác định trước [22] trên cùng các lần chia, biến đích và đầu vào: 500 cây, tốc độ học 0.05, tối đa 31 lá và độ sâu 6, ít nhất 20 mẫu mỗi lá, seed 0, bốn luồng, không tinh chỉnh hoặc dừng sớm. Spearman $\rho$ trung bình qua lần chia của LightGBM là 0.344, 0.371 và 0.418 cho A/B/E5. Tương phản gộp ban đầu B$-$A là +0.028 [$-$0.017, +0.071], còn E5$-$B là +0.051 [+0.020, +0.083], có mẫu hình khoảng giống CatBoost. Các tương phản thời lượng gắn cờ trừ loại bỏ vẫn dương trong cả hai triển khai.
+
+\paragraph*{Khớp số chiều văn bản.}
+Khi cùng có 20 chiều văn bản, E5 nén bằng PCA trừ TF--IDF/SVD có mức tăng điểm gộp +0.0251 [$-$0.0045, +0.0544]. E5 đầy đủ trừ E5 đã nén cho +0.0161, với khoảng Bonferroni 97.5\% [$-$0.0019, +0.0341]. Khoảng thứ nhất là khoảng danh nghĩa 95\%; khoảng thứ hai được hiệu chỉnh trong họ kiểm tra số chiều riêng. Do đó, chưa thể quy mức tăng của biểu diễn cho sự phù hợp ngữ nghĩa một cách độc lập với số chiều.
+
+\subsection{RQ4: Tăng trưởng giữa các lần thu thập}
+Bảng~8 thay số lượt xem tích lũy trên giờ bằng tăng trưởng giữa các lần thu thập của cùng bài, với trường thời lượng lấy ở lần thu thập đầu tiên. Các giá trị trung tâm của tương phản trong mục này là trung bình bootstrap kèm khoảng phân vị 95\%. Khi hai lần thu thập cách nhau ít nhất 24 giờ, gồm 9{,}009 bài, Spearman $\rho$ gộp cao hơn nhiều khi có văn bản: B$-$A đạt +0.192 [+0.144, +0.238], NDCG@10\% đạt +0.103 [+0.058, +0.148] và P@10\% đạt +0.050 [+0.002, +0.097], trong khi $\rho$ sau khi trừ trung bình theo người sáng tạo cho +0.004 [$-$0.033, +0.039]. E5 so với TF--IDF/SVD có tương phản gộp $-$0.003 [$-$0.025, +0.019], nên chưa có bằng chứng về phần tăng thêm của E5 trên biến đích này. Với tăng trưởng đến lần thu thập gần 48 giờ nhất, gồm 1{,}889 bài, khoảng tin cậy chứa 0 cho cả B$-$A (+0.072 [$-$0.019, +0.150]) và B$_{\mathrm{E5}}-$B (+0.021 [$-$0.056, +0.101]). Phần tăng thêm của văn bản được ghi nhận rõ ở các chỉ số gộp và truy xuất nhóm đầu trong điều kiện cửa sổ biến thiên $\ge$24 giờ, nhưng chưa rõ trong người sáng tạo và vẫn chưa kết luận được ở điều kiện gần 48 giờ. Các điều kiện khác nhau về số bài và tuổi bài ban đầu, nên đây không phải tác động riêng đã tách biệt của chân trời thời gian; mẫu hình tiếp tục phù hợp với khả năng văn bản mang thông tin ở mức người sáng tạo.
+\begin{table}[H]
+\caption{Bảng 8. Các biến đích tăng trưởng giữa các lần thu thập: CatBoost, chế độ gắn cờ với thời lượng ở lần thu thập đầu tiên, năm lần chia tách biệt người sáng tạo.}
+\centering\footnotesize
+\begin{tabular}{llcccc}
+\toprule
+Cửa sổ & Nhóm & $\rho$ gộp (SD) & $\rho$ đã trừ TB (trung bình) theo người & NDCG@10\% & P@10\%\\
+\midrule
+$\geq$24 h & A & 0.273 (0.025) & 0.047 & 0.443 & 0.180\\
+$\geq$24 h & B & 0.460 (0.027) & 0.053 & 0.532 & 0.234\\
+$\geq$24 h & B$_{\mathrm{E5}}$ & 0.457 (0.015) & 0.044 & 0.525 & 0.187\\
+\midrule
+$\approx$48 h & A & 0.121 (0.056) & 0.069 & 0.360 & 0.165\\
+$\approx$48 h & B & 0.190 (0.046) & 0.053 & 0.410 & 0.183\\
+$\approx$48 h & B$_{\mathrm{E5}}$ & 0.207 (0.066) & 0.002 & 0.422 & 0.197\\
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+\subsection{RQ2b: Quá trình ghi nhận và mức đầy đủ của chú thích}
+Trạng thái thời lượng ghi 0 không cố định ở phần lớn người sáng tạo: 237 trong 384 người có cả hai trạng thái, 106 chỉ có bài ghi 0 và 41 không có bài nào ghi 0. Tỷ lệ này trải từ 16.7 đến 89.4\% giữa các ngày thu thập mới nhất và từ 44.3 đến 61.5\% giữa các tứ phân vị tuổi bài. Hai nhóm dữ liệu có tỷ lệ tổng thể gần nhau (Bảng~1), nên chỉ nhóm dữ liệu không mô tả đủ sự khác biệt. Cần nhật ký thu thập để phân biệt thành phần người sáng tạo, loại bài và điều kiện ghi nhận.
+
+Chỉ dùng các biến kiểm soát đạt Spearman $\rho$ trung bình qua lần chia bằng 0.386, gần nhóm B với 0.388 và cao hơn nhóm A với 0.361 trên cùng các lần chia. Đây là mô hình kết hợp tuổi bài, nhãn tập và thời điểm thu thập, không phải kết quả chỉ dùng tuổi bài. Tuổi bài cũng xuất hiện ở mẫu số của biến đích, nên so sánh này trực tiếp minh họa tính hồi cứu của bài toán. Bảng~9 kiểm tra phần tăng thêm của văn bản còn lại trên cùng một nền biến kiểm soát.
+
+Có 8.6\% bài thiếu chú thích, với tỷ lệ 8.1\% ở tập ban đầu và 10.6\% ở tập streaming. Chú thích thiếu vốn đã cho vector TF--IDF chú thích bằng 0, dù hashtag có thể vẫn còn. Tình trạng thiếu chú thích bổ sung một mức tăng nhỏ so với chỉ dùng biến kiểm soát: +0.018 [+0.005, +0.031]. Các mô hình có cờ chú thích tường minh chưa làm rõ mức thay đổi của lợi ích văn bản. Cờ tường minh cung cấp trực tiếp tình trạng thiếu chú thích cho mô hình siêu dữ liệu.
+\begin{table}[H]
+\caption{Bảng 9. Chẩn đoán ghi nhận hậu nghiệm. Mức điểm là Spearman $\rho$ trung bình qua năm lần chia; mức tăng là tương phản gộp ban đầu kèm khoảng bootstrap theo người sáng tạo 95\% danh nghĩa, 2,000 lần lấy mẫu. Mỗi dòng nêu rõ tham chiếu; A/B/E5 giữ đặc trưng ở chế độ gắn cờ.}
+\centering\scriptsize
+
+\begin{tabular}{lcc}
+\toprule
+Đầu vào & $\rho$ trung bình & Mức tăng gộp [KTC 95\%]\\
+\midrule
+\multicolumn{3}{l}{\textit{(a) Các chỉ báo ghi nhận trên nền biến kiểm soát}}\\
+Chỉ các biến kiểm soát & 0.386 & ---\\
+Kiểm soát + cờ số 0 (so với kiểm soát) & 0.469 & +0.088 [+0.049, +0.127]\\
+Kiểm soát + cờ chú thích (so với kiểm soát) & 0.400 & +0.018 [+0.005, +0.031]\\
+Kiểm soát + hai cờ (so với nhánh cờ số 0) & 0.471 & +0.003 [$-$0.005, +0.010]\\
+\midrule
+\multicolumn{3}{l}{\textit{(b) Tương phản văn bản khi có kiểm soát hoặc cờ chú thích}}\\
+A + kiểm soát (so với kiểm soát) & 0.494 & +0.115 [+0.078, +0.154]\\
+B + kiểm soát (so với A + kiểm soát) & 0.543 & +0.048 [$-$0.001, +0.102]\\
+B$_{\mathrm{E5}}$ + kiểm soát (so với B + kiểm soát) & 0.572 & +0.031 [+0.005, +0.058]\\
+A + cờ chú thích (so với A) & 0.361 & $-$0.001 [$-$0.006, +0.005]\\
+B + cờ chú thích so với A + cờ chú thích & 0.389 & +0.031 [$-$0.013, +0.079]\\
+B so với A + cờ chú thích & 0.388 & +0.030 [$-$0.015, +0.078]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Mức thay đổi của lợi ích B$-$A khi có các biến kiểm soát là +0.018 [−0.027, +0.066]. Mức thay đổi của lợi ích E5$-$B khi có các biến kiểm soát là −0.009 [−0.041, +0.022]. Mức thay đổi của lợi ích B$-$A khi cả hai nhóm đều có cờ chú thích là +0.002 [−0.008, +0.010]. Tương phản riêng chỉ đổi tham chiếu, B$-$(A+cờ chú thích), là +0.030 [−0.015, +0.078]. Các khoảng này quá rộng để xác lập tính ổn định hoặc loại trừ sự suy giảm có độ lớn tương đương lợi ích văn bản ban đầu. Sau khi xét tác động cố định người sáng tạo cùng các biến kiểm soát thời gian và tập dữ liệu đo được, tương quan hạng riêng phần mô tả trên toàn bộ dữ liệu còn -0.139 cho trạng thái số 0 và -0.037 cho tình trạng thiếu chú thích. Các chẩn đoán mô tả liên hệ quan sát được, không xác định cơ chế của công cụ thu thập.
+
+
+\paragraph*{Độ nhạy kiểm soát tuổi bài (hậu nghiệm).}
+Giữ cùng các biến kiểm soát tệp dữ liệu, ngày/giờ thu thập và giờ/thứ đăng, mức tăng điểm trung bình năm lần chia của chỉ báo thời lượng ghi 0 là +0.068 (KTC 95\% [+0.036, +0.101]) khi bỏ log tuổi bài, và +0.083 ([+0.046, +0.120]) khi có tuổi bài. Mức thay đổi ghép cặp là +0.016 ([$-$0.007, +0.037]). Phần tăng tồn tại ở cả hai cấu hình nhưng khoảng của thay đổi chứa 0. Các đặc trưng lịch trong chẩn đoán bổ trợ này dùng múi giờ UTC; bộ đánh giá chính sử dụng múi giờ gốc UTC+07:00 theo dữ liệu thu thập. Hai cấu hình chẩn đoán đều chứa biến tại lúc thu thập nên không phải mô hình dùng ngay lúc đăng.
+
+\paragraph*{Độ nhạy chuỗi ký tự Share (hậu nghiệm).}
+Nếu coi 258 chuỗi \texttt{Share} ở lần thu thập mới nhất là số 0 thay vì thiếu và thay bằng trung vị tập huấn luyện, rồi huấn luyện lại CatBoost trên cùng năm lần chia, tương phản chính B$-$A thành +0.030 (KTC 95\% [$-$0.017, +0.074]) và E5$-$B thành +0.039 ([+0.005, +0.069]). Thay đổi ghép cặp so với cấu hình gốc lần lượt là +0.003 ([$-$0.003, +0.010]) và +0.001 ([$-$0.008, +0.009]). Các khoảng khám phá này không giải thích được \texttt{Share} thật sự có nghĩa gì; chúng cho thấy cách mã hóa này ít làm đổi tương phản văn bản chính.
+
+\section{Thảo luận và hạn chế}
+\paragraph*{Những kết luận được bằng chứng hỗ trợ.}
+Có ba phát hiện. Thứ nhất, điểm tách biệt người sáng tạo thấp hơn chia ngẫu nhiên theo bài khi dùng văn bản, và hoán vị văn bản trong từng người giữ phần lớn khoảng cách. Chủ đề, khán giả và chất lượng người sáng tạo vẫn là những cách giải thích có thể có. Thứ hai, trạng thái thời lượng ghi 0 mang phần lớn tín hiệu siêu dữ liệu và còn phần tăng thêm sau kiểm soát thời gian/nhóm dữ liệu đo được. Kiểm toán ghi nhận cho thấy khác biệt theo người sáng tạo và ngày thu thập, đồng thời xét thiếu chú thích. Thứ ba, mức tăng của văn bản phụ thuộc biểu diễn và lần thu thập; kết quả khớp số chiều chưa rõ. Khoảng của thay đổi mức tăng quá rộng để xác lập tính ổn định hoặc loại trừ suy giảm lớn ngang mức tăng gốc. KTC biến đích chính chưa cho thấy cải thiện trong từng người hoặc nhóm đầu, trong khi tăng trưởng ở cửa sổ thời gian biến thiên cho thấy cải thiện điểm gộp và truy xuất của B so với A. LightGBM có mẫu hình tương tự. Đây là các chẩn đoán bổ trợ trên một bộ dữ liệu, không phải xác nhận độc lập.
+
+\paragraph*{Giới hạn về khái niệm đo lường và phép đo.}
+Biến đích là tỷ lệ bình quân hồi cứu bị lượt xem chi phối, ở các tuổi bài khác nhau; không có thời gian xem, số lần hiển thị hay cùng chân trời dự báo. Tuổi bài có tương quan nghịch biến gần như tuyệt đối với thời gian đăng (gây đa cộng tuyến) và nằm ở mẫu số biến đích. Biến tăng trưởng giữa các lần thu thập giảm nhưng không xóa phụ thuộc vào tuổi ban đầu; số đếm streaming ở dạng hiển thị làm tròn. Các liên hệ quan sát được không cho phép khẳng định tác động nhân quả của nội dung hay dự báo lan truyền sớm. Nguyên nhân thời lượng ghi 0 còn chưa rõ. Chỉ 1{,}074 trường hợp ghi 0 có thời lượng dương ở lần thu thập khác; việc sửa bằng dữ liệu thu thập sau không phải đầu vào khi đăng bài. Kiểm tra MP4 có chọn lọc xác nhận bảy trường hợp dài hơn 0 nhưng không xác minh toàn bộ file lưu trữ hoặc tạo tập sửa thời lượng đại diện. Vì vậy chưa chạy thí nghiệm mô hình bốn nhánh thay thế thời lượng media. Không lưu được phiên bản sửa đổi chính xác của E5; tính phù hợp của nó với chú thích mạng xã hội tiếng Việt chưa được xác nhận.
+
+\paragraph*{Giới hạn thống kê.}
+Năm lần chia tái sử dụng người sáng tạo. Các khoảng bootstrap theo người sáng tạo định lượng biến thiên giữa những người có mặt trong dữ liệu, có điều kiện trên các mô hình đã lưu; chúng không bao gồm độ bất định do huấn luyện lại mô hình. Các hiệu chỉnh riêng chỉ bao phủ họ tương phản chính và họ khớp số chiều. Thứ tự giữa các mô hình ảnh hưởng suy luận gộp, như minh họa bằng chẩn đoán chỉ báo. Các kiểm tra quá trình ghi nhận và khoảng tin cậy của mức thay đổi lợi ích là phân tích hậu nghiệm và mang tính danh nghĩa (chưa qua hiệu chỉnh đa so sánh). Tương quan phần dư sau tác động cố định người sáng tạo là tổng hợp mô tả trên toàn bộ dữ liệu. Nghiên cứu bao gồm hai triển khai boosting và một tham chiếu tuyến tính, không tinh chỉnh trên nếp kiểm tra; khả năng áp dụng sang mô hình hoặc bộ dữ liệu khác còn bỏ ngỏ. Do chi phí tính toán, kiểm định hoán vị văn bản được thực hiện trên ba hạt giống ngẫu nhiên lặp lại. Hàm mất mát xếp hạng theo nhóm người sáng tạo hoặc biến đích đã lấy phần dư là hướng tiếp theo, chưa phải phương pháp được đánh giá ở đây.
+
+\paragraph*{Đạo đức và khả năng tái lập.}
+Chúng tôi tái sử dụng các tệp CSV công khai của ViTIED [3] và một chỉ mục gồm 4,348 video từ kho lưu trữ nghiên cứu học thuật thu thập trước đây từ các URL bài đăng công khai của tập dữ liệu này. Trong số các bài ghi thời lượng bằng 0, chỉ có 18.2% (858 bài) có tệp MP4 tải thành công, cho thấy tập con này bị lệch chọn lọc nghiêm trọng; vì vậy, chúng tôi không dùng nó để huấn luyện lại mô hình mà chỉ chọn ngẫu nhiên 14 tệp MP4 đại diện để kiểm tra trực tiếp phần đầu container. Video gốc không được phân phối lại kèm theo nghiên cứu. Toàn bộ mã nguồn thực thi, các hạt giống ngẫu nhiên, phân chia fold, dự đoán đã lưu và hướng dẫn kiểm chứng được cung cấp đầy đủ trong tài liệu bổ sung trực tuyến. Bộ nhớ đệm biểu diễn nhúng E5 không đính kèm do dung lượng lớn; người dùng có thể tạo lại embedding bằng mô hình E5-small đa ngôn ngữ công khai, tuy nhiên do không lưu mã băm phiên bản sửa đổi (git commit revision) chính xác của mô hình nên việc tái tạo từ đầu có thể tồn tại sai khác số học nhỏ.
+
+\section{Kết luận}
+Kiểm toán ViTIED cho thấy đơn vị đánh giá và trạng thái ghi nhận làm thay đổi đáng kể điểm xếp hạng mức tiếp cận hồi cứu. Trạng thái thời lượng ghi 0 mang phần lớn tín hiệu siêu dữ liệu biểu kiến; bảy MP4 được kiểm tra đều dài hơn 0, và phần tăng điểm của chỉ báo còn xuất hiện cả khi có hoặc không có kiểm soát log tuổi bài. Khoảng của thay đổi lợi ích vẫn quá rộng để xác lập tính ổn định hay loại trừ suy giảm ngang mức tăng gốc. Văn bản đặc có lợi thế khiêm tốn theo trung bình năm lần chia ở biến đích chính, kể cả dưới giả định Share bằng 0; kiểm tra số chiều và lần thu thập hạn chế diễn giải, còn lợi ích trong từng người và nhóm đầu chưa rõ. Bộ đánh giá video ngắn nên báo cáo trạng thái ghi nhận và thiếu chú thích cùng đơn vị đánh giá và chân trời biến đích. Độ lớn hiệu ứng chỉ thuộc bộ dữ liệu và quá trình quan sát này.
+
+\section*{Tài liệu tham khảo}
+
+
+
+\par\noindent [1]  G.~Szabo and B.~A. Huberman, ``Predicting the popularity of online content,'' \emph{Communications of the ACM}, 53(8), 80--88 (2010).
+\par\noindent [2]  D.~Haimovich et al., ``Popularity prediction for social media over arbitrary time horizons,'' \emph{Proc. VLDB Endow.}, 15(4), 841--849 (2022). doi: 10.14778/3503585.3503593.
+\par\noindent [3]  M.~N. Ho et al., ``ViTIED: A Vietnamese TikTok influencer engagement dataset and big data-driven predictive framework,'' in \emph{RIVF}, 938--943 (2025). doi: 10.1109/RIVF68649.2025.11365168.
+\par\noindent [4]  H.-L. Ung and T.-H. Do, ``A two-tiered Vietnamese benchmark dataset for TikTok engagement prediction in the cosmetics sector,'' in \emph{RIVF}, 534--539 (2025). doi: 10.1109/RIVF68649.2025.11365035.
+\par\noindent [5]  D.~Li et al., ``Delving deep into engagement prediction of short videos,'' in \emph{ECCV}, LNCS 15112, 289--306 (2024). doi: 10.1007/978-3-031-72949-2\_17.
+\par\noindent [6]  S.~Wu, M.-A. Rizoiu, and L.~Xie, ``Beyond views: Measuring and predicting engagement in online videos,'' in \emph{ICWSM}, 12(1), 434--443 (2018). doi: 10.1609/icwsm.v12i1.15031.
+\par\noindent [7]  Y.~Shang, C.~Gao, N.~Li, and Y.~Li, ``A large-scale dataset with behavior, attributes, and content of mobile short-video platform,'' in \emph{Companion Proc. ACM Web Conference}, 793--796 (2025). doi: 10.1145/3701716.3715296.
+\par\noindent [8]  D.~R. Roberts et al., ``Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure,'' \emph{Ecography}, 40(8), 913--929 (2017). doi: 10.1111/ecog.02881.
+\par\noindent [9]  S.~Kaufman et al., ``Leakage in data mining: Formulation, detection, and avoidance,'' \emph{ACM TKDD}, 6(4), 1--21 (2012).
+\par\noindent [10]  S.~Kapoor and A.~Narayanan, ``Leakage and the reproducibility crisis in machine-learning-based science,'' \emph{Patterns}, 4(9), article 100804 (2023). doi: 10.1016/j.patter.2023.100804.
+\par\noindent [11]  L.~Prokhorenkova et al., ``CatBoost: Unbiased boosting with categorical features,'' in \emph{NeurIPS} (2018).
+\par\noindent [12]  L.~Wang et al., ``Multilingual E5 text embeddings: A technical report,'' arXiv:2402.05672 (2024). doi: 10.48550/arXiv.2402.05672.
+\par\noindent [13]  K.~J\"arvelin and J.~Kek\"al\"ainen, ``Cumulated gain-based evaluation of IR techniques,'' \emph{ACM TOIS}, 20(4), 422--446 (2002).
+\par\noindent [14]  P.~Rockenschaub, Z.~Xian, A.~Zamanian, M.~Piperno, O.-A.~Ciora, E.~Pachl, and N.~Ahmidi, ``Robust prediction under missingness shifts,'' arXiv:2406.16484 (2024). doi: 10.48550/arXiv.2406.16484.
+
+\par\noindent [15]  Y.~Zhu, J.~Xie, and Z.~Chen, ``Predicting the popularity of micro-videos with multimodal variational encoder-decoder framework,'' arXiv:2003.12724 (2020).
+\par\noindent [16]  Z.~Cheng, J.~Li, J.~Lang, T.~Zhong, and F.~Zhou, ``In-context prompt-augmented micro-video popularity prediction,'' in \emph{AAAI}, 39(11), 11527--11535 (2025). doi: 10.1609/aaai.v39i11.33254.
+\par\noindent [17]  M.~Viola, L.~Brunelli, and G.~A. Susto, ``Instagram images and videos popularity prediction: A deep learning-based approach,'' in \emph{AIABI 2021}, CEUR Workshop Proceedings, vol.~3102, paper~2.
+\par\noindent [18]  A.~van den Oord, S.~Dieleman, and B.~Schrauwen, ``Deep content-based music recommendation,'' in \emph{NeurIPS}, vol.~26 (2013).
+\par\noindent [19]  S.~Bansal, K.~Gowda, M.~Z. Ur Rehman, C.~S. Raghaw, and N.~Kumar, ``A hybrid filtering for micro-video hashtag recommendation using graph-based deep neural network,'' \emph{Engineering Applications of Artificial Intelligence}, 138, 109417 (2024). doi: 10.1016/j.engappai.2024.109417.
+\par\noindent [20]  J.~Josse, J.~M. Chen, N.~Prost, E.~Scornet, and G.~Varoquaux, ``On the consistency of supervised learning with missing values,'' arXiv:1902.06931v5 (2024).
+\par\noindent [21]  F.~Pedregosa et al., ``Scikit-learn: Machine learning in Python,'' \emph{JMLR}, 12, 2825--2830 (2011).
+\par\noindent [22]  G.~Ke et al., ``LightGBM: A highly efficient gradient boosting decision tree,'' in \emph{NeurIPS}, 30, 3146--3154 (2017).
+
+\end{document}
+
+
+

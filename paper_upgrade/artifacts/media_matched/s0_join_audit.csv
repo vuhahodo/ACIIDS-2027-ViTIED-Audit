@@ -1,0 +1,18 @@
+metric,value,note
+package_input_rows,7046,dataset_7046_full_unfiltered.parquet
+package_unique_ids,7046,100% unique IDs
+public_source_unique_videos,9114,Latest snapshot in training+streaming CSVs
+public_source_unique_creators,384,Total public universe creators
+matched_videos,7046,Exact 1-to-1 inner join on URL ID
+matched_creators,358,358 expected
+is_one_to_one_join,True,Verified bijection
+package_ids_unmatched,0,Zero package IDs dropped
+public_ids_unmatched,2068,Public videos outside package cohort
+views_filtering,None,No threshold on view count; all views kept
+transcript_filtering,None,Empty transcripts kept
+quality_filtering,None,Quality flag for stratification only
+seed_42_creator_overlap,0,"train_cr=286, test_cr=72"
+seed_123_creator_overlap,0,"train_cr=286, test_cr=72"
+seed_456_creator_overlap,0,"train_cr=286, test_cr=72"
+seed_789_creator_overlap,0,"train_cr=286, test_cr=72"
+seed_1010_creator_overlap,0,"train_cr=286, test_cr=72"

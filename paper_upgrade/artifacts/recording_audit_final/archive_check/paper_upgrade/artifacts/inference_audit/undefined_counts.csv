@@ -1,0 +1,20 @@
+context,snapshot,target,column,total_evaluations,defined_evaluations,undefined_count,pct_undefined,reason_details
+per_creator_correlation,first,y1,pred_CatBoost_A,385,385,0,0.0,"less_than_2_vids=0, zero_var_true=0, zero_var_pred=0, all_nan_pred=0"
+per_creator_correlation,first,y1,pred_CatBoost_B,385,385,0,0.0,"less_than_2_vids=0, zero_var_true=0, zero_var_pred=0, all_nan_pred=0"
+per_creator_correlation,first,y1,pred_CatBoost_B_E5,385,385,0,0.0,"less_than_2_vids=0, zero_var_true=0, zero_var_pred=0, all_nan_pred=0"
+per_creator_correlation,first,y1,pred_Ridge_A,385,0,385,100.0,"less_than_2_vids=0, zero_var_true=0, zero_var_pred=0, all_nan_pred=385"
+per_creator_correlation,first,y1,pred_Ridge_B,385,0,385,100.0,"less_than_2_vids=0, zero_var_true=0, zero_var_pred=0, all_nan_pred=385"
+per_creator_correlation,latest,y1,pred_CatBoost_A,385,385,0,0.0,"less_than_2_vids=0, zero_var_true=0, zero_var_pred=0, all_nan_pred=0"
+per_creator_correlation,latest,y1,pred_CatBoost_B,385,385,0,0.0,"less_than_2_vids=0, zero_var_true=0, zero_var_pred=0, all_nan_pred=0"
+per_creator_correlation,latest,y1,pred_CatBoost_B_E5,385,385,0,0.0,"less_than_2_vids=0, zero_var_true=0, zero_var_pred=0, all_nan_pred=0"
+per_creator_correlation,latest,y1,pred_Ridge_A,385,385,0,0.0,"less_than_2_vids=0, zero_var_true=0, zero_var_pred=0, all_nan_pred=0"
+per_creator_correlation,latest,y1,pred_Ridge_B,385,385,0,0.0,"less_than_2_vids=0, zero_var_true=0, zero_var_pred=0, all_nan_pred=0"
+per_creator_correlation,latest,y2,pred_CatBoost_A,385,385,0,0.0,"less_than_2_vids=0, zero_var_true=0, zero_var_pred=0, all_nan_pred=0"
+per_creator_correlation,latest,y2,pred_CatBoost_B,385,385,0,0.0,"less_than_2_vids=0, zero_var_true=0, zero_var_pred=0, all_nan_pred=0"
+per_creator_correlation,latest,y2,pred_CatBoost_B_E5,385,385,0,0.0,"less_than_2_vids=0, zero_var_true=0, zero_var_pred=0, all_nan_pred=0"
+per_creator_correlation,latest,y2,pred_Ridge_A,385,0,385,100.0,"less_than_2_vids=0, zero_var_true=0, zero_var_pred=0, all_nan_pred=385"
+per_creator_correlation,latest,y2,pred_Ridge_B,385,0,385,100.0,"less_than_2_vids=0, zero_var_true=0, zero_var_pred=0, all_nan_pred=385"
+threshold_filtering_min_2,latest,y1,user_name_eligibility,385,385,0,0.0,creators with < 2 test videos (0 excluded videos out of 9096)
+threshold_filtering_min_5,latest,y1,user_name_eligibility,385,381,4,1.0389610389610389,creators with < 5 test videos (15 excluded videos out of 9096)
+threshold_filtering_min_10,latest,y1,user_name_eligibility,385,377,8,2.0779220779220777,creators with < 10 test videos (40 excluded videos out of 9096)
+bootstrap_resampling_primary_contrast,latest,y1,CatBoost_B_minus_A_bootstrap_draws,2000,2000,0,0.0,paired creator-cluster bootstrap draws producing NaN correlation

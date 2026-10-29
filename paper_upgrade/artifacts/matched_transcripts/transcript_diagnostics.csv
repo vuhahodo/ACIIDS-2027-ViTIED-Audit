@@ -1,0 +1,10 @@
+diagnostic,count,share,mean,std,min,p25,median,p75,max,note
+char_length,5588,1.0,837.5717609162491,663.2965894163707,5.0,194.0,822.0,1301.0,6903.0,Character length distribution across non-empty transcripts
+token_length,5588,1.0,193.4733357193987,153.85571137433485,1.0,44.0,189.0,300.0,1614.0,Whitespace token length distribution across non-empty transcripts
+contains_creator_username,0,0.0,,,,,,,,Share of non-empty transcripts containing literal creator username
+contains_creator_handle,0,0.0,,,,,,,,Share of non-empty transcripts containing @username handle
+equals_post_caption,0,0.0,,,,,,,,Share of non-empty transcripts exactly equal to raw post caption
+contains_post_caption,39,0.006979241231209735,,,,,,,,Share of non-empty transcripts containing raw post caption (len>=3)
+caption_contains_transcript,0,0.0,,,,,,,,Share of non-empty transcripts where caption contains transcript (len>=3)
+duplicated_across_creators,21,0.0037580529706513956,,,,,,,,Share of non-empty transcripts identical across multiple creators
+gt_50pct_non_letter_chars,6,0.0010737294201861132,,,,,,,,Share of non-empty transcripts with >50% non-letter characters

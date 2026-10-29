@@ -1,0 +1,6 @@
+seed,comparator_H1,comparator_H1_oof_ndcg,comparator_H2,comparator_H2_oof_crho
+42,ridge_stacking,0.6942779118823289,ridge_stacking,0.14270416647967638
+123,best_single_ndcg,0.7100409804473947,best_single_crho,0.13376660746334412
+456,best_single_ndcg,0.6982626701731489,best_single_crho,0.13980760787233704
+789,best_single_ndcg,0.6959652922908802,equal_weights,0.1362175626934568
+1010,ridge_stacking,0.6888831553102114,best_single_crho,0.1444875510587581

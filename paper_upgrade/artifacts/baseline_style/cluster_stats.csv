@@ -1,0 +1,11 @@
+cluster_id,n_videos,share_of_corpus,creator_purity,note
+0,836,0.09172701338599956,0.022727272727272728,P4 train-only clustering representation on full corpus
+1,970,0.10642966864165021,0.021649484536082474,P4 train-only clustering representation on full corpus
+2,1623,0.17807768268597762,0.015403573629081947,P4 train-only clustering representation on full corpus
+3,335,0.03675663813912662,0.07462686567164178,P4 train-only clustering representation on full corpus
+4,1181,0.12958086460390608,0.02032176121930567,P4 train-only clustering representation on full corpus
+5,196,0.021505376344086023,0.09693877551020408,P4 train-only clustering representation on full corpus
+6,791,0.08678955453149001,0.029077117572692796,P4 train-only clustering representation on full corpus
+7,1132,0.12420452051788457,0.019434628975265017,P4 train-only clustering representation on full corpus
+8,878,0.09633530831687513,0.02619589977220957,P4 train-only clustering representation on full corpus
+9,1172,0.12859337283300418,0.01877133105802048,P4 train-only clustering representation on full corpus

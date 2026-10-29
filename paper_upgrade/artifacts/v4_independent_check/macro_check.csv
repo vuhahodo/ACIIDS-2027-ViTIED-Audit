@@ -1,0 +1,5 @@
+macro,printed_value,recomputed_value,recomputed_raw,displayed_format,match,status
+vFourRandomP,0.1003,0.1003,0.10026574150038421,4 decimal places,yes,VERIFIED
+vFourRandomN,0.5079,0.5079,0.5079284972412974,4 decimal places,yes,VERIFIED
+vFourRankBetweenGain,+0.0430,+0.0430,0.04302408317831513,signed 4 decimal places,yes,VERIFIED
+vFourRankWithinGain,-0.0023,-0.0023,-0.0022526125449696607,signed 4 decimal places,yes,VERIFIED
