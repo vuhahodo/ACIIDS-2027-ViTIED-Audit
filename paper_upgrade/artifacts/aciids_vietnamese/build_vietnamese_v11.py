@@ -262,7 +262,7 @@ doc.core_properties.subject = 'Toàn văn tiếng Việt theo template Springer 
 doc.core_properties.author = 'Nga Le-Thi-Thu; Ha Do-Phuc-Vu; Thanh Truong-Cong-Hoang; Minh Vo-Le-Quang'
 
 REFERENCES_VI = [
-    "Szabo, G., Huberman, B.A.: Predicting the popularity of online content. Communications of the ACM 53(8), 80–88 (2010). https://doi.org/10.1145/1806918.1806935",
+    "Szabo, G., Huberman, B.A.: Predicting the popularity of online content. Communications of the ACM 53(8), 80–88 (2010). https://doi.org/10.1145/1787234.1787254",
     "Haimovich, D., Karamshuk, D., Leeper, T.J., Riabenko, E., Vojnovic, M.: Popularity prediction for social media over arbitrary time horizons. Proceedings of the VLDB Endowment 15(4), 841–849 (2022). https://doi.org/10.14778/3503585.3503593",
     "Ho, M.N., Duong, N.T.H., Le, P.N.T., Nguyen, A.T.H., Do, T.H.: ViTIED: A Vietnamese TikTok influencer engagement dataset and big data-driven predictive framework. In: 2025 IEEE RIVF International Conference on Computing and Communication Technologies (RIVF), pp. 938–943. IEEE (2025). https://doi.org/10.1109/RIVF68649.2025.11365168",
     "Ung, H.L., Do, T.H.: A two-tiered Vietnamese benchmark dataset for TikTok engagement prediction in the cosmetics sector. In: 2025 IEEE RIVF International Conference on Computing and Communication Technologies (RIVF), pp. 534–539. IEEE (2025). https://doi.org/10.1109/RIVF68649.2025.11365035",
@@ -276,7 +276,7 @@ REFERENCES_VI = [
     "Wang, L., Yang, N., Huang, X., Yang, L., Majumder, R., Wei, F.: Multilingual E5 text embeddings: A technical report. arXiv preprint arXiv:2402.05672 (2024). https://doi.org/10.48550/arXiv.2402.05672",
     "Järvelin, K., Kekäläinen, J.: Cumulated gain-based evaluation of IR techniques. ACM Transactions on Information Systems (TOIS) 20(4), 422–446 (2002). https://doi.org/10.1145/582415.582418",
     "Rockenschaub, P., Xian, Z., Zamanian, A., Piperno, M., Ciora, O.A., Pachl, E., Ahmidi, N.: Robust prediction under missingness shifts. arXiv preprint arXiv:2406.16484 (2024). https://doi.org/10.48550/arXiv.2406.16484",
-    "Zhu, Y., Xie, J., Chen, Z., et al.: Predicting the popularity of micro-videos with multimodal variational encoder-decoder framework. In: Companion Proceedings of the Web Conference 2020 (WWW '20), pp. 2542–2548. ACM (2020). https://doi.org/10.1145/3366423.3380004",
+    "Xie, J., Zhu, Y., Zhang, Z., Peng, J., Yi, J., Hu, Y., Liu, H., Chen, Z.: A multimodal variational encoder-decoder framework for micro-video popularity prediction. In: Proceedings of The Web Conference 2020 (WWW '20), pp. 2542–2548. ACM (2020). https://doi.org/10.1145/3366423.3380004",
     "Cheng, Z., Li, J., Lang, J., Zhong, T., Zhou, F.: In-context prompt-augmented micro-video popularity prediction. In: Proceedings of the 39th AAAI Conference on Artificial Intelligence (AAAI-25), vol. 39, no. 11, pp. 11527–11535 (2025). https://doi.org/10.1609/aaai.v39i11.33254",
     "Viola, M., Brunelli, L., Susto, G.A.: Instagram images and videos popularity prediction: A deep learning-based approach. In: Proceedings of the AIxIA 2021 Workshop on Artificial Intelligence and Big Data (AIABI 2021), CEUR Workshop Proceedings, vol. 3102, paper 2 (2021).",
     "van den Oord, A., Dieleman, S., Schrauwen, B.: Deep content-based music recommendation. In: Advances in Neural Information Processing Systems (NeurIPS 2013), vol. 26, pp. 2643–2651 (2013).",
