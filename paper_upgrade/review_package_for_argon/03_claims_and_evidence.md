@@ -1,3 +1,9 @@
+---
+permalink: aciids/paper-upgrade/review-package-for-argon/03-claims-and-evidence
+title: 03_claims_and_evidence
+type: note
+---
+
 # Claims and Evidence Matrix
 
 Bảng dưới đây đối soát từng luận điểm nêu trong phần Tóm tắt (Abstract) và Kết luận (Conclusion) của bài báo với bằng chứng thực nghiệm cụ thể, mức độ hỗ trợ và các giới hạn đi kèm.

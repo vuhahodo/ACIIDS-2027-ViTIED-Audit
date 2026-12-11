@@ -42,3 +42,15 @@ paper_upgrade/*.zip
 *.part
 ~$*
 
+# Local CITA workspace artifacts kept outside ACIIDS git repo (moved to separate CITA/IEA-AIE repos)
+.research_cache/
+output/
+notes/
+sessions/
+memory_sessions/
+research_memory/
+research_sessions/
+research-memories/
+research-memory/
+reference_source/
+

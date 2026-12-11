@@ -1,3 +1,9 @@
+---
+permalink: aciids/paper-upgrade/review-package-for-argon/06-questions-for-argon
+title: 06_questions_for_Argon
+type: note
+---
+
 # Targeted Questions for Argon & Review Template
 
 Kính gửi Argon, dưới đây là 12 câu hỏi gợi ý phản biện chuyên sâu. Ý kiến đóng góp của bạn sẽ giúp bài báo đạt độ sắc bén và hoàn thiện cao nhất trước khi nộp.

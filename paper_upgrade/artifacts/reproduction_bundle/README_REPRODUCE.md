@@ -1,3 +1,9 @@
+---
+permalink: aciids/paper-upgrade/artifacts/reproduction-bundle/readme-reproduce
+title: README_REPRODUCE
+type: note
+---
+
 # Reproduction Guide: RIVF / ACIIDS 2027 Benchmark Suite
 
 This bundle provides an **in-repository MANIFEST and verification check suite** for empirical tables, figures, statistical tests, and sensitivity analyses reported in:

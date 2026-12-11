@@ -1,3 +1,9 @@
+---
+permalink: aciids/paper-upgrade/review-package-for-argon/02-summary-vi
+title: 02_summary_vi
+type: note
+---
+
 # Tóm Tắt Nghiên Cứu (Executive Summary)
 
 **Tên bài báo:** *A Retrospective Audit of Duration Coding and Creator-Disjoint Reach Ranking on ViTIED*  

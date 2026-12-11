@@ -1,3 +1,9 @@
+---
+permalink: aciids/paper-upgrade/artifacts/dimension-control/design
+title: DESIGN
+type: note
+---
+
 # G16: Same-Dimension Text Control Study Design
 
 ## 1. Study Objective

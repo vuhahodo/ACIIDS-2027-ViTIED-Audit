@@ -1,3 +1,9 @@
+---
+permalink: aciids/paper-upgrade/artifacts/acceptance-audit/claim-issues
+title: claim_issues
+type: note
+---
+
 # Ranked Scientific and Statistical Claim Issues
 
 **Audit Target:** `aciids_lncs_draft/submission_lncs.tex`, `numbers_v2.tex`, `tables_v2/`  

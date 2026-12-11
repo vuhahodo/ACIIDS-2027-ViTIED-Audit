@@ -1,3 +1,9 @@
+---
+permalink: aciids/paper-upgrade/review-package-for-argon/05-changes-since-first-draft
+title: 05_changes_since_first_draft
+type: note
+---
+
 # Concise Version History
 
 Tài liệu này ghi lại quá trình hoàn thiện bài báo qua các phiên bản chính (tập trung vào nội dung khoa học, không đề cập danh xưng kỹ thuật nội bộ).

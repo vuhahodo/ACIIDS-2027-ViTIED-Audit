@@ -1,3 +1,9 @@
+---
+permalink: aciids/paper-upgrade/review-package-for-argon/07-limitations-and-open-items
+title: 07_limitations_and_open_items
+type: note
+---
+
 # Limitations and Owner Open Items Checklist
 
 Tài liệu này tổng hợp trung thực các giới hạn phương pháp luận của bài báo và danh mục các mục mở cần nhóm tác giả/chủ nhiệm đề tài xác nhận trước khi nộp.

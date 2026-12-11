@@ -1,3 +1,9 @@
+---
+permalink: aciids/paper-upgrade/review-package-for-argon/04-formulas-explained-vi
+title: 04_formulas_explained_vi
+type: note
+---
+
 # Giải Thích Các Công Thức Toán Học Trong Bài Báo (Formulas Explained)
 
 Tài liệu này giải thích 4 hệ thống phương trình cốt lõi trong bản thảo `submission_v5.tex` bằng tiếng Việt, đi kèm ví dụ số học tính toán cụ thể (*toy examples*).

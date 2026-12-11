@@ -1,3 +1,9 @@
+---
+permalink: aciids/paper-upgrade/review-package-for-argon/00-readme-argon
+title: 00_README_Argon
+type: note
+---
+
 # Review Package for Argon
 
 **Intended reader:** Argon (role and relationship to the authors UNVERIFIED; review requested by the project owner).  
